@@ -1,36 +1,39 @@
 
 <!-- README.md is generated from README.Rmd. Please edit that file -->
 
-# A template R workflow for general data analysis
+# The impact of digital school models on primary schools and its implications on Seychelles: A rapid literature review
 
 <!-- badges: start -->
 
 <!-- badges: end -->
 
-This repository is a template for a
-[`docker`](https://www.docker.com/get-started)-containerised,
-[`{targets}`](https://docs.ropensci.org/targets/)-based,
+This repository is a
+[`{targets}`](https://docs.ropensci.org/targets/)-based and
 [`{renv}`](https://rstudio.github.io/renv/articles/renv.html)-enabled
-[`R`](https://cran.r-project.org/) workflow for general data analysis.
+[`R`](https://cran.r-project.org/) workflow for a rapid literature
+review on the impact of digital school models on primary schools and its
+implications on Seychelles.
 
-## About the Project
+## About the ATLAS project
 
 \[A DESCRIPTION OF THE PROJECT GOES HERE\]
+
+## The ATLAS-Primary School Digital Education Models (ATLAS-PRISM)
 
 ## Repository Structure
 
 The project repository is structured as follows:
 
-    ihtm-targets-template
+    atlas-prism
         |-- .github/
-        |-- R/
-        |-- data-raw/
         |-- data/
+        |-- data-raw/
         |-- outputs/
+        |-- R/
         |-- renv/
         |-- reports/
-        |-- .Rprofile
         |-- _targets.R
+        |-- .Rprofile
         |-- packages.R
         |-- renv.lock
 
@@ -38,16 +41,16 @@ The project repository is structured as follows:
   workflows via continuous integration and continuous deployment (CI/CD)
   using Github Actions.
 
-- `R/` contains functions developed/created specifically for use in this
+- `data/` contains intermediate and final data outputs produced by the
   workflow.
 
 - `data-raw/` contains raw datasets, usually either downloaded from
   source or added manually, that are used in the project.
 
-- `data/` contains intermediate and final data outputs produced by the
+- `outputs/` contains compiled reports and figures produced by the
   workflow.
 
-- `outputs/` contains compiled reports and figures produced by the
+- `R/` contains functions developed/created specifically for use in this
   workflow.
 
 - `renv/` contains `renv` package specific files and directories used by
@@ -60,13 +63,13 @@ The project repository is structured as follows:
 - `reports/` contains literate code for R Markdown and/or Quarto reports
   rendered in the workflow.
 
+- `_targets.R` file defines the steps in the workflow’s data ingest,
+  data processing, data analysis, and reporting pipeline.
+
 - `.Rprofile` file is a project R profile generated when initiating
   `renv` for the first time. This file is run automatically every time R
   is run within this project, and `renv` uses it to configure the R
   session to use the `renv` project library.
-
-- `_targets.R` file defines the steps in the workflow’s data ingest,
-  data processing, data analysis, and reporting pipeline.
 
 - `packages.R` file lists out all R package dependencies required by the
   workflow.
