@@ -1,4 +1,4 @@
-name: test targets workflow
+name: articles download workflow
 
 on:
   push:
@@ -8,18 +8,23 @@ on:
   workflow_dispatch:
 
 jobs:
-  test-targets-workflow:
+  articles-download-workflow:
     runs-on: ubuntu-latest
     container: rocker/tidyverse:4.6.2
+    timeout-minutes: 90
+
     env:
-      GIT_CRYPT_KEY64: ${{ secrets.GIT_CRYPT_KEY64 }}
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      ZOTERO_API_KEY: ${{ secrets.ZOTERO_API_KEY }}
+    
     steps:
       - uses: actions/checkout@v6
       
       - name: Install system dependencies
         run: |
           apt-get update && apt-get install -y --no-install-recommends \
-          libxt6 libglpk-dev libuv1-dev cmake
+          libxt6 libglpk-dev libpoppler-cpp-dev cmake poppler-data \
+          libmagick++-dev
           
       - name: Trust git repo
         run: |
@@ -39,7 +44,7 @@ jobs:
         
       - name: Run workflow
         run: |
-          targets::tar_make()
+          targets::tar_make(zotero_prism_downloads)
         shell: Rscript {0}
         
         

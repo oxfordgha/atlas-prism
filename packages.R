@@ -15,3 +15,27 @@ library(openxlsx)
 library(ggplot2)
 library(quarto)
 
+
+## Web/API interfaces ----
+
+library(httr2)
+
+
+## LLM interfaces ----
+
+library(ellmer)
+library(ragnar)
+
+
+## Text extraction ----
+
+library(pdftools)
+library(magick)
+library(tidytext)
+
+
+## Packages for reporting and theming ----
+
+library(oxthema)
+library(xaringan)
+library(xaringanthemer)
