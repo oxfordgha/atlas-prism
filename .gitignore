@@ -12,3 +12,6 @@ README.html
 
 *.docx
 *.pdf
+
+data/studies/*.md
+
