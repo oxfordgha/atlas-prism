@@ -110,6 +110,17 @@ project is being initiated for the first time by a user.
 The current workflow has the following steps:
 
 ``` mermaid
+graph LR
+  style Graph fill:#FFFFFF00,stroke:#000000;
+  subgraph Graph
+    direction LR
+    xddb3fc04bdee3c7e(["zotero_prism_metadata"]):::skipped --> xcb941f0996e8b5d2(["zotero_prism_download_keys"]):::skipped
+    xcb941f0996e8b5d2(["zotero_prism_download_keys"]):::skipped --> xab5d98523a9d7272["zotero_prism_downloads"]:::skipped
+    x8d3e01198b067400(["zotero_prism_id"]):::skipped --> xab5d98523a9d7272["zotero_prism_downloads"]:::skipped
+    x8d3e01198b067400(["zotero_prism_id"]):::skipped --> xddb3fc04bdee3c7e(["zotero_prism_metadata"]):::skipped
+    x1a53107f15848636(["local_gemma_embedding_model"]):::skipped
+    xba597cd142706396(["local_gemma_model"]):::skipped
+  end
 ```
 
 ## Authors
