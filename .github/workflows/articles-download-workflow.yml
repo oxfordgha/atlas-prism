@@ -44,7 +44,7 @@ jobs:
         
       - name: Run workflow
         run: |
-          targets::tar_make(zotero_prism_downloads)
+          targets::tar_make(zotero_prism_metadata)
         shell: Rscript {0}
         
         
