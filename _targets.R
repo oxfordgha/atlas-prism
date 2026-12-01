@@ -12,7 +12,43 @@ llm_targets <- tar_plan(
   local_gemma_model = "gemma4:31b",
 
   ### Local gemma model for embedding ----
-  local_gemma_embedding_model = "embeddinggemma-2:740m"
+  local_gemma_embedding_model = "embeddinggemma-2:740m",
+
+  ### Prompt for text extraction ----
+  tar_target(
+    name = text_extraction_prompt,
+    command = ellmer::interpolate_file("prompts/text_extraction_prompt.md"),
+    cue = tar_cue("always")
+  ),
+
+  ### Prompt for text to markdown format ----
+  tar_target(
+    name = format_to_markdown_prompt,
+    command = ellmer::interpolate_file("prompts/format_to_markdown_prompt.md"),
+    cue = tar_cue("always")
+  ),
+
+  ### Create gemma extractor ----
+  tar_target(
+    name = gemma_extractor,
+    command = ellmer::chat_ollama(
+      system_prompt = text_extraction_prompt, 
+      model = local_gemma_model,
+      params = params(reasoning_effort = "none"),
+      echo = "none"
+    )
+  ),
+
+  ### Create gemma markdown formatter ----
+  tar_target(
+    name = gemma_formatter,
+    command = ellmer::chat_ollama(
+      system_prompt = format_to_markdown_prompt, 
+      model = local_gemma_model,
+      params = params(reasoning_effort = "none"),
+      echo = "none"
+    )
+  )
 )
 
 
@@ -24,7 +60,8 @@ data_targets <- tar_plan(
   ### Retrieve ATLAS-PRISM items metadata ----
   tar_target(
     name = zotero_prism_metadata,
-    command = zotero_get_item_meta(zotero_group_id = zotero_prism_id)
+    command = zotero_get_item_meta(zotero_group_id = zotero_prism_id),
+    cue = tar_cue("always")
   ),
 
   ### Get ATLAS-PRISM items key ----
@@ -49,13 +86,72 @@ data_targets <- tar_plan(
 
 ## Text extraction targets ----
 text_targets <- tar_plan(
+  ### Extract text from downloads ----
+  tar_target(
+    name = study_text,
+    command = extract_text(
+      file_name = zotero_prism_downloads, file_type = "word",
+      extractor = gemma_extractor
+    ),
+    pattern = map(zotero_prism_downloads),
+    iteration = "list"
+  ),
 
+  ### Format text with markdown ----
+  tar_target(
+    name = study_markdown,
+    command = format_text_to_markdown(
+      text = study_text, formatter = gemma_formatter
+    ),
+    pattern = map(study_text),
+    iteration = "list"
+  ),
+
+  ### Create study markdown file ----
+  tar_target(
+    name = study_markdown_file,
+    command = create_markdown_doc(
+      markdown_text = study_markdown,
+      study_file = zotero_prism_downloads,
+      directory = "data/studies"
+    ),
+    pattern = map(study_markdown, zotero_prism_downloads)
+  )
 )
 
 
-## Processing targets ----
-processing_targets <- tar_plan(
-  
+## Retrieval-augmented generation (RAG) targets ----
+rag_targets <- tar_plan(
+  ## Specify PRISM store location ----
+  prism_store_location = "prism-store.duckdb",
+
+  ## Add origin to study markdowns ----
+  tar_target(
+    name = study_markdown_origins,
+    command = create_markdown_ragnar(
+      text = study_markdown, study_file = zotero_prism_downloads
+    ),
+    pattern = map(study_markdown, zotero_prism_downloads),
+    iteration = "list"
+  ),
+
+  ## Chunk up study markdowns ----
+  tar_target(
+    name = study_markdown_chunks,
+    command = ragnar::markdown_chunk(md = study_markdown_origins),
+    pattern = map(study_markdown_origins),
+    iteration = "list"
+  ),
+
+  ## Create PRISM store and insert markdown chunks to PRISM store ----
+  tar_target(
+    name = prism_store,
+    command = create_document_store(
+      chunks = study_markdown_chunks, location = prism_store_location,
+      model = local_gemma_embedding_model, overwrite = FALSE
+    ),
+    format = "file"
+  )  
 )
 
 

@@ -12,6 +12,8 @@ README.html
 
 *.docx
 *.pdf
+*.duckdb
+*.duckdb.wal
 
 data/studies/*.md
 
