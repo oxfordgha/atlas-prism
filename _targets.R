@@ -198,46 +198,6 @@ rag_targets <- tar_plan(
     iteration = "list"
   ),
 
-  ### Teacher performance query prompt ----
-  tar_target(
-    name = query_teacher_performance_prompt,
-    command = ellmer::interpolate_file(
-      path = "prompts/query_teacher_performance_prompt.md",
-      study_title = zotero_prism_download_titles
-    )
-  ),
-
-  ### Teacher performance query retrieval ----
-  tar_target(
-    name = query_teacher_performance_response,
-    command = query_prism_store(
-      query = query_teacher_performance_prompt, retriever = gemma_retriever,
-      store_path = prism_store_location, top_k = 10
-    ),
-    pattern = map(query_teacher_performance_prompt),
-    iteration = "list"
-  ),
-
-  ### Student performance query prompt ----
-  tar_target(
-    name = query_student_performance_prompt,
-    command = ellmer::interpolate_file(
-      path = "prompts/query_student_performance_prompt.md",
-      study_title = zotero_prism_download_titles
-    )
-  ),
-
-  ### Student performance query retrieval ----
-  tar_target(
-    name = query_student_performance_response,
-    command = query_prism_store(
-      query = query_student_performance_prompt, retriever = gemma_retriever,
-      store_path = prism_store_location, top_k = 10
-    ),
-    pattern = map(query_student_performance_prompt),
-    iteration = "list"
-  ),
-
   ### Performance query prompt ----
   tar_target(
     name = query_performance_prompt,
@@ -294,8 +254,23 @@ rag_targets <- tar_plan(
       query = query_swot_prompt, retriever = gemma_retriever,
       store_path = prism_store_location, top_k = 10
     ),
-    pattern = slice(query_swot_prompt, 1:2),
+    pattern = map(query_swot_prompt),
     iteration = "list"
+  ),
+
+  ### Concatenate the responses ----
+  tar_target(
+    name = query_responses,
+    command = concatenate_query_responses(
+      country = query_country_response,
+      tools = query_digital_tool_response,
+      performance = query_performance_response,
+      swot = query_swot_response
+    ),
+    pattern = map(
+      query_country_response, query_digital_tool_response,
+      query_performance_response, query_swot_response
+    )
   )
 )
 
