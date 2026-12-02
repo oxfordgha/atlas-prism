@@ -5,6 +5,11 @@
 
 <!-- badges: start -->
 
+[![Project Status: WIP – Initial development is in progress, but there
+has not yet been a stable, usable release suitable for the
+public.](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip)
+[![articles download
+workflow](https://github.com/oxfordgha/atlas-prism/actions/workflows/articles-download-workflow.yml/badge.svg)](https://github.com/oxfordgha/atlas-prism/actions/workflows/articles-download-workflow.yml)
 <!-- badges: end -->
 
 This repository is a
@@ -114,12 +119,50 @@ graph LR
   style Graph fill:#FFFFFF00,stroke:#000000;
   subgraph Graph
     direction LR
-    xddb3fc04bdee3c7e(["zotero_prism_metadata"]):::skipped --> xcb941f0996e8b5d2(["zotero_prism_download_keys"]):::skipped
-    xcb941f0996e8b5d2(["zotero_prism_download_keys"]):::skipped --> xab5d98523a9d7272["zotero_prism_downloads"]:::skipped
-    x8d3e01198b067400(["zotero_prism_id"]):::skipped --> xab5d98523a9d7272["zotero_prism_downloads"]:::skipped
+    xff6363dd91e64840(["text_extraction_prompt"]):::queued --> xbdacf1efe57d11ba(["gemma_extractor"]):::queued
+    xba597cd142706396(["local_gemma_model"]):::skipped --> xbdacf1efe57d11ba(["gemma_extractor"]):::queued
+    x6390f6fe62a59357(["format_to_markdown_prompt"]):::queued --> x27176b5902005e16(["gemma_formatter"]):::queued
+    xba597cd142706396(["local_gemma_model"]):::skipped --> x27176b5902005e16(["gemma_formatter"]):::queued
+    x8842019bf013918c(["text_retrieval_prompt"]):::completed --> x4b92330182f1db6e(["gemma_retriever"]):::skipped
+    xba597cd142706396(["local_gemma_model"]):::skipped --> x4b92330182f1db6e(["gemma_retriever"]):::skipped
+    xb3673c2e967d65fb(["prism_store_location"]):::skipped --> x05203fe0667f0da2(["prism_store"]):::queued
+    x1a53107f15848636(["local_gemma_embedding_model"]):::queued --> x05203fe0667f0da2(["prism_store"]):::queued
+    xae064552bef96c28["study_markdown_chunks"]:::queued --> x05203fe0667f0da2(["prism_store"]):::queued
+    x145580be8cb8c0d2(["zotero_prism_download_titles"]):::skipped --> x2303275eefa30be8(["query_country_prompt"]):::skipped
+    x2303275eefa30be8(["query_country_prompt"]):::skipped --> x6c59f012695205e7["query_country_response"]:::queued
+    xb3673c2e967d65fb(["prism_store_location"]):::skipped --> x6c59f012695205e7["query_country_response"]:::queued
+    x4b92330182f1db6e(["gemma_retriever"]):::skipped --> x6c59f012695205e7["query_country_response"]:::queued
+    x145580be8cb8c0d2(["zotero_prism_download_titles"]):::skipped --> xd9c04979e22ca748(["query_digital_tool_prompt"]):::skipped
+    xd9c04979e22ca748(["query_digital_tool_prompt"]):::skipped --> xc67d07beac446f5d["query_digital_tool_response"]:::completed
+    x4b92330182f1db6e(["gemma_retriever"]):::skipped --> xc67d07beac446f5d["query_digital_tool_response"]:::completed
+    xb3673c2e967d65fb(["prism_store_location"]):::skipped --> xc67d07beac446f5d["query_digital_tool_response"]:::completed
+    x145580be8cb8c0d2(["zotero_prism_download_titles"]):::skipped --> x7f77344cce6a3d6f(["query_performance_prompt"]):::skipped
+    xb3673c2e967d65fb(["prism_store_location"]):::skipped --> x7310293124ee3c04["query_performance_response"]:::dispatched
+    x4b92330182f1db6e(["gemma_retriever"]):::skipped --> x7310293124ee3c04["query_performance_response"]:::dispatched
+    x7f77344cce6a3d6f(["query_performance_prompt"]):::skipped --> x7310293124ee3c04["query_performance_response"]:::dispatched
+    xc67d07beac446f5d["query_digital_tool_response"]:::completed --> xd43b5ba4757d2d8e["query_responses"]:::queued
+    xe1ceade1c50cb6a1["query_swot_response"]:::queued --> xd43b5ba4757d2d8e["query_responses"]:::queued
+    x7310293124ee3c04["query_performance_response"]:::dispatched --> xd43b5ba4757d2d8e["query_responses"]:::queued
+    x6c59f012695205e7["query_country_response"]:::queued --> xd43b5ba4757d2d8e["query_responses"]:::queued
+    x145580be8cb8c0d2(["zotero_prism_download_titles"]):::skipped --> xb70340da73056706(["query_swot_prompt"]):::skipped
+    x4b92330182f1db6e(["gemma_retriever"]):::skipped --> xe1ceade1c50cb6a1["query_swot_response"]:::queued
+    xb70340da73056706(["query_swot_prompt"]):::skipped --> xe1ceade1c50cb6a1["query_swot_response"]:::queued
+    xb3673c2e967d65fb(["prism_store_location"]):::skipped --> xe1ceade1c50cb6a1["query_swot_response"]:::queued
+    x6eba5a4f0f05f2bc["study_text"]:::queued --> x8950dc8310d000b7["study_markdown"]:::queued
+    x27176b5902005e16(["gemma_formatter"]):::queued --> x8950dc8310d000b7["study_markdown"]:::queued
+    x52f8ae6b5446a6b3["study_markdown_origins"]:::queued --> xae064552bef96c28["study_markdown_chunks"]:::queued
+    xab5d98523a9d7272["zotero_prism_downloads"]:::queued --> xc0e2c12e139caabf["study_markdown_file"]:::queued
+    x8950dc8310d000b7["study_markdown"]:::queued --> xc0e2c12e139caabf["study_markdown_file"]:::queued
+    x8950dc8310d000b7["study_markdown"]:::queued --> x52f8ae6b5446a6b3["study_markdown_origins"]:::queued
+    xab5d98523a9d7272["zotero_prism_downloads"]:::queued --> x52f8ae6b5446a6b3["study_markdown_origins"]:::queued
+    xbdacf1efe57d11ba(["gemma_extractor"]):::queued --> x6eba5a4f0f05f2bc["study_text"]:::queued
+    xab5d98523a9d7272["zotero_prism_downloads"]:::queued --> x6eba5a4f0f05f2bc["study_text"]:::queued
+    xddb3fc04bdee3c7e(["zotero_prism_metadata"]):::skipped --> xcb941f0996e8b5d2(["zotero_prism_download_keys"]):::queued
+    xddb3fc04bdee3c7e(["zotero_prism_metadata"]):::skipped --> x145580be8cb8c0d2(["zotero_prism_download_titles"]):::skipped
+    xcb941f0996e8b5d2(["zotero_prism_download_keys"]):::queued --> xab5d98523a9d7272["zotero_prism_downloads"]:::queued
+    x8d3e01198b067400(["zotero_prism_id"]):::skipped --> xab5d98523a9d7272["zotero_prism_downloads"]:::queued
     x8d3e01198b067400(["zotero_prism_id"]):::skipped --> xddb3fc04bdee3c7e(["zotero_prism_metadata"]):::skipped
-    x1a53107f15848636(["local_gemma_embedding_model"]):::skipped
-    xba597cd142706396(["local_gemma_model"]):::skipped
+    
   end
 ```
 

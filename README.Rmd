@@ -14,6 +14,8 @@ knitr::opts_chunk$set(
 # The impact of digital school models on primary schools and its implications on Seychelles: A rapid literature review
 
 <!-- badges: start -->
+[![Project Status: WIP – Initial development is in progress, but there has not yet been a stable, usable release suitable for the public.](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip)
+[![articles download workflow](https://github.com/oxfordgha/atlas-prism/actions/workflows/articles-download-workflow.yml/badge.svg)](https://github.com/oxfordgha/atlas-prism/actions/workflows/articles-download-workflow.yml)
 <!-- badges: end -->
 
 This repository is a [`{targets}`](https://docs.ropensci.org/targets/)-based and [`{renv}`](https://rstudio.github.io/renv/articles/renv.html)-enabled [`R`](https://cran.r-project.org/) workflow for a rapid literature review on the impact of digital school models on primary schools and its implications on Seychelles.
