@@ -1,0 +1,1 @@
+In what country is the study entitled **{{study_title}}** set in?
