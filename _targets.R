@@ -138,7 +138,9 @@ rag_targets <- tar_plan(
   ## Chunk up study markdowns ----
   tar_target(
     name = study_markdown_chunks,
-    command = ragnar::markdown_chunk(md = study_markdown_origins),
+    command = ragnar::markdown_chunk(
+      md = study_markdown_origins, segment_by_heading_levels = 1
+    ),
     pattern = map(study_markdown_origins),
     iteration = "list"
   ),
