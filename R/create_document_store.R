@@ -16,6 +16,10 @@
 #' 
 
 create_document_store <- function(chunks, location, model, overwrite = FALSE) {
+  ## Shutdown any existing connection to prism_store ----
+  duckdb::duckdb_shutdown(drv = duckdb::duckdb(dbdir = location))
+  on.exit(duckdb::duckdb_shutdown(drv = duckdb::duckdb(dbdir = location)))
+
   ## If document store doesn't exist or overwrite ----
   if (overwrite | !file.exists(location)) {
     prism_store <- ragnar::ragnar_store_create(
@@ -53,10 +57,7 @@ create_document_store <- function(chunks, location, model, overwrite = FALSE) {
 
   ## Build store index ----
   ragnar::ragnar_store_build_index(store = prism_store)
-  
-  ## Shutdown connection to sc_policy_store on exit ----
-  on.exit(duckdb::duckdb_shutdown(drv = duckdb::duckdb(dbdir = location)))
 
-  ## Return path to sc-policy-store.duckdb ----
+  ## Return path to prism-store.duckdb ----
   location
 }

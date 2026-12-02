@@ -3,7 +3,7 @@
 #' 
 #' 
 
-query_prism_country <- function(query, retriever, store_path, top_k = 10) {
+query_prism_store <- function(query, store_path, retriever, top_k = 10) {
   ## Shutdown any existing connection to prism_store ----
   duckdb::duckdb_shutdown(drv = duckdb::duckdb(dbdir = store_path))
   on.exit(duckdb::duckdb_shutdown(drv = duckdb::duckdb(dbdir = store_path)))

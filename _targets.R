@@ -78,8 +78,7 @@ data_targets <- tar_plan(
   ### Retrieve ATLAS-PRISM items metadata ----
   tar_target(
     name = zotero_prism_metadata,
-    command = zotero_get_item_meta(zotero_group_id = zotero_prism_id),
-    cue = tar_cue("always")
+    command = zotero_get_item_meta(zotero_group_id = zotero_prism_id)
   ),
 
   ### Get ATLAS-PRISM items key ----
@@ -191,11 +190,111 @@ rag_targets <- tar_plan(
   ### Country query retrieval ----
   tar_target(
     name = query_country_response,
-    command = query_prism_country(
+    command = query_prism_store(
       query = query_country_prompt, retriever = gemma_retriever,
-      store_path = prism_store, top_k = 10
+      store_path = prism_store_location, top_k = 10
     ),
     pattern = map(query_country_prompt),
+    iteration = "list"
+  ),
+
+  ### Teacher performance query prompt ----
+  tar_target(
+    name = query_teacher_performance_prompt,
+    command = ellmer::interpolate_file(
+      path = "prompts/query_teacher_performance_prompt.md",
+      study_title = zotero_prism_download_titles
+    )
+  ),
+
+  ### Teacher performance query retrieval ----
+  tar_target(
+    name = query_teacher_performance_response,
+    command = query_prism_store(
+      query = query_teacher_performance_prompt, retriever = gemma_retriever,
+      store_path = prism_store_location, top_k = 10
+    ),
+    pattern = map(query_teacher_performance_prompt),
+    iteration = "list"
+  ),
+
+  ### Student performance query prompt ----
+  tar_target(
+    name = query_student_performance_prompt,
+    command = ellmer::interpolate_file(
+      path = "prompts/query_student_performance_prompt.md",
+      study_title = zotero_prism_download_titles
+    )
+  ),
+
+  ### Student performance query retrieval ----
+  tar_target(
+    name = query_student_performance_response,
+    command = query_prism_store(
+      query = query_student_performance_prompt, retriever = gemma_retriever,
+      store_path = prism_store_location, top_k = 10
+    ),
+    pattern = map(query_student_performance_prompt),
+    iteration = "list"
+  ),
+
+  ### Performance query prompt ----
+  tar_target(
+    name = query_performance_prompt,
+    command = ellmer::interpolate_file(
+      path = "prompts/query_performance_prompt.md",
+      study_title = zotero_prism_download_titles
+    )
+  ),
+
+  ### Performance query retrieval ----
+  tar_target(
+    name = query_performance_response,
+    command = query_prism_store(
+      query = query_performance_prompt, retriever = gemma_retriever,
+      store_path = prism_store_location, top_k = 10
+    ),
+    pattern = map(query_performance_prompt),
+    iteration = "list"
+  ),
+
+  ### Digital or technological tool query prompt ----
+  tar_target(
+    name = query_digital_tool_prompt,
+    command = ellmer::interpolate_file(
+      path = "prompts/query_digital_tool_prompt.md",
+      study_title = zotero_prism_download_titles
+    )
+  ),
+
+  ### Digital or technological tool query retrieval ----
+  tar_target(
+    name = query_digital_tool_response,
+    command = query_prism_store(
+      query = query_digital_tool_prompt, retriever = gemma_retriever,
+      store_path = prism_store_location, top_k = 10
+    ),
+    pattern = map(query_digital_tool_prompt),
+    iteration = "list"
+  ),
+
+  ### SWOT query prompt ----
+  tar_target(
+    name = query_swot_prompt,
+    command = ellmer::interpolate_file(
+      path = "prompts/query_swot_prompt.md",
+      study_title = zotero_prism_download_titles
+    )
+  ),
+
+  ### SWOT query retrieval ----
+  tar_target(
+    name = query_swot_response,
+    command = query_prism_store(
+      query = query_swot_prompt, retriever = gemma_retriever,
+      store_path = prism_store_location, top_k = 10
+    ),
+    pattern = slice(query_swot_prompt, 1:2),
     iteration = "list"
   )
 )
