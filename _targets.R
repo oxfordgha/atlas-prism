@@ -28,6 +28,13 @@ llm_targets <- tar_plan(
     cue = tar_cue("always")
   ),
 
+  ### Prompt for relevant text retrieval ----
+  tar_target(
+    name = text_retrieval_prompt,
+    command = ellmer::interpolate_file("prompts/text_retrieval_prompt.md"),
+    cue = tar_cue("always")
+  ),
+
   ### Create gemma extractor ----
   tar_target(
     name = gemma_extractor,
@@ -44,6 +51,17 @@ llm_targets <- tar_plan(
     name = gemma_formatter,
     command = ellmer::chat_ollama(
       system_prompt = format_to_markdown_prompt, 
+      model = local_gemma_model,
+      params = params(reasoning_effort = "none"),
+      echo = "none"
+    )
+  ),
+
+  ### Create gemma retriever ----
+  tar_target(
+    name = gemma_retriever,
+    command = ellmer::chat_ollama(
+      system_prompt = text_retrieval_prompt,
       model = local_gemma_model,
       params = params(reasoning_effort = "none"),
       echo = "none"
@@ -68,6 +86,12 @@ data_targets <- tar_plan(
   tar_target(
     name = zotero_prism_download_keys,
     command = zotero_get_download_keys(metadata = zotero_prism_metadata)
+  ),
+
+  ### Get ATLAS-PRISM items title ----
+  tar_target(
+    name = zotero_prism_download_titles,
+    command = zotero_get_title(metadata = zotero_prism_metadata)
   ),
 
   ### Download article PDFs ----
@@ -122,10 +146,10 @@ text_targets <- tar_plan(
 
 ## Retrieval-augmented generation (RAG) targets ----
 rag_targets <- tar_plan(
-  ## Specify PRISM store location ----
+  ### Specify PRISM store location ----
   prism_store_location = "prism-store.duckdb",
 
-  ## Add origin to study markdowns ----
+  ### Add origin to study markdowns ----
   tar_target(
     name = study_markdown_origins,
     command = create_markdown_ragnar(
@@ -135,7 +159,7 @@ rag_targets <- tar_plan(
     iteration = "list"
   ),
 
-  ## Chunk up study markdowns ----
+  ### Chunk up study markdowns ----
   tar_target(
     name = study_markdown_chunks,
     command = ragnar::markdown_chunk(
@@ -145,7 +169,7 @@ rag_targets <- tar_plan(
     iteration = "list"
   ),
 
-  ## Create PRISM store and insert markdown chunks to PRISM store ----
+  ### Create PRISM store and insert markdown chunks to PRISM store ----
   tar_target(
     name = prism_store,
     command = create_document_store(
@@ -153,7 +177,27 @@ rag_targets <- tar_plan(
       model = local_gemma_embedding_model, overwrite = FALSE
     ),
     format = "file"
-  )  
+  ),
+
+  ### Country query prompt ----
+  tar_target(
+    name = query_country_prompt,
+    command = ellmer::interpolate_file(
+      path = "prompts/query_country_prompt.md",
+      study_title = zotero_prism_download_titles
+    )
+  ),
+
+  ### Country query retrieval ----
+  tar_target(
+    name = query_country_response,
+    command = query_prism_country(
+      query = query_country_prompt, retriever = gemma_retriever,
+      store_path = prism_store, top_k = 10
+    ),
+    pattern = map(query_country_prompt),
+    iteration = "list"
+  )
 )
 
 

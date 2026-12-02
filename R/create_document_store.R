@@ -54,8 +54,8 @@ create_document_store <- function(chunks, location, model, overwrite = FALSE) {
   ## Build store index ----
   ragnar::ragnar_store_build_index(store = prism_store)
   
-  ## Shutdown connection to sc_policy_store ----
-  duckdb::duckdb_shutdown(drv = duckdb::duckdb(dbdir = location))
+  ## Shutdown connection to sc_policy_store on exit ----
+  on.exit(duckdb::duckdb_shutdown(drv = duckdb::duckdb(dbdir = location)))
 
   ## Return path to sc-policy-store.duckdb ----
   location
