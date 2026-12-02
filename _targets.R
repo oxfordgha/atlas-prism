@@ -261,16 +261,19 @@ rag_targets <- tar_plan(
   ### Concatenate the responses ----
   tar_target(
     name = query_responses,
-    command = concatenate_query_responses(
+    command = concatenate_query_response(
+      title = zotero_prism_download_titles,
       country = query_country_response,
       tools = query_digital_tool_response,
       performance = query_performance_response,
       swot = query_swot_response
     ),
     pattern = map(
+      zotero_prism_download_titles,
       query_country_response, query_digital_tool_response,
       query_performance_response, query_swot_response
-    )
+    ),
+    iteration = "list"
   )
 )
 
