@@ -2,7 +2,7 @@
 #' Flattened the extracted review data
 #' 
 
-flatten_review_data <- function(review_data) {
+flatten_review_data <- function(review_data, study_title) {
   review_data |>
     tidyr::unnest_wider(digital_tools, names_sep = "_") |>
     tidyr::unnest_wider(performance, names_sep = "_") |>
@@ -41,6 +41,7 @@ flatten_review_data <- function(review_data) {
             unlist()
         }
       )
-    )
+    ) |>
+    dplyr::mutate(study_title = study_title, .before = country)
 }
 
