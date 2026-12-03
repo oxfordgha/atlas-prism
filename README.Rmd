@@ -23,7 +23,17 @@ This repository is a [`{targets}`](https://docs.ropensci.org/targets/)-based, [`
 
 ## About the ATLAS project
 
+## About ATLAS
 
+Evidence is fundamental to addressing the world's most pressing health challenges. Yet the availability, nature and distribution of health research evidence vary considerably across countries, populations and health priorities. Understanding these differences is essential to directing research efforts where they are most needed.
+
+ATLAS is a global health research initiative established to systematically map the landscape of health research evidence in low- and middle-income countries (LMICs).
+
+Through a portfolio of topic-specific projects, ATLAS examines the nature, extent, characteristics and distribution of existing research evidence, identifying areas of established knowledge, underexplored research questions and critical evidence gaps.
+
+By making the health research landscape more visible and accessible, ATLAS seeks to support researchers, policymakers, practitioners and research funders in identifying opportunities for future research and making informed decisions about research priorities.
+
+Our overarching ambition is to contribute to a more responsive, coordinated and equitable global health research ecosystem — one in which research efforts are informed by existing knowledge and aligned with the health needs of populations in low- and middle-income countries.
 
 
 ## The ATLAS-Primary School Digital Education Models (ATLAS-PRISM)
