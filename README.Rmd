@@ -18,12 +18,12 @@ knitr::opts_chunk$set(
 [![articles download workflow](https://github.com/oxfordgha/atlas-prism/actions/workflows/articles-download-workflow.yml/badge.svg)](https://github.com/oxfordgha/atlas-prism/actions/workflows/articles-download-workflow.yml)
 <!-- badges: end -->
 
-This repository is a [`{targets}`](https://docs.ropensci.org/targets/)-based and [`{renv}`](https://rstudio.github.io/renv/articles/renv.html)-enabled [`R`](https://cran.r-project.org/) workflow for a rapid literature review on the impact of digital school models on primary schools and its implications on Seychelles.
+This repository is a [`{targets}`](https://docs.ropensci.org/targets/)-based, [`{renv}`](https://rstudio.github.io/renv/articles/renv.html)-enabled [`R`](https://cran.r-project.org/), and large language model-assisted workflow for a rapid literature review on the impact of digital school models on primary schools and its implications on Seychelles.
 
 
 ## About the ATLAS project
 
-[A DESCRIPTION OF THE PROJECT GOES HERE]
+
 
 
 ## The ATLAS-Primary School Digital Education Models (ATLAS-PRISM)
@@ -39,6 +39,7 @@ atlas-prism
     |-- data/
     |-- data-raw/
     |-- outputs/
+    |-- prompts/
     |-- R/
     |-- renv/
     |-- reports/
@@ -55,6 +56,8 @@ atlas-prism
 * `data-raw/` contains raw datasets, usually either downloaded from source or added manually, that are used in the project.
 
 * `outputs/` contains compiled reports and figures produced by the workflow.
+
+* `prompts/` contains prompt templates used to interact with large language models (LLMs) in the workflow.
 
 * `R/` contains functions developed/created specifically for use in this workflow.
 

@@ -16,4 +16,5 @@ README.html
 *.duckdb.wal
 
 data/studies/*.md
+outputs/summaries/*.md
 

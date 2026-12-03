@@ -13,15 +13,13 @@ workflow](https://github.com/oxfordgha/atlas-prism/actions/workflows/articles-do
 <!-- badges: end -->
 
 This repository is a
-[`{targets}`](https://docs.ropensci.org/targets/)-based and
+[`{targets}`](https://docs.ropensci.org/targets/)-based,
 [`{renv}`](https://rstudio.github.io/renv/articles/renv.html)-enabled
-[`R`](https://cran.r-project.org/) workflow for a rapid literature
-review on the impact of digital school models on primary schools and its
-implications on Seychelles.
+[`R`](https://cran.r-project.org/), and large language model-assisted
+workflow for a rapid literature review on the impact of digital school
+models on primary schools and its implications on Seychelles.
 
 ## About the ATLAS project
-
-\[A DESCRIPTION OF THE PROJECT GOES HERE\]
 
 ## The ATLAS-Primary School Digital Education Models (ATLAS-PRISM)
 
@@ -34,6 +32,7 @@ The project repository is structured as follows:
         |-- data/
         |-- data-raw/
         |-- outputs/
+        |-- prompts/
         |-- R/
         |-- renv/
         |-- reports/
@@ -54,6 +53,9 @@ The project repository is structured as follows:
 
 - `outputs/` contains compiled reports and figures produced by the
   workflow.
+
+- `prompts/` contains prompt templates used to interact with large
+  language models (LLMs) in the workflow.
 
 - `R/` contains functions developed/created specifically for use in this
   workflow.
@@ -119,42 +121,50 @@ graph LR
   style Graph fill:#FFFFFF00,stroke:#000000;
   subgraph Graph
     direction LR
+    xea44bcc0c6a71dac(["data_extraction_prompt"]):::completed --> x27c7f37ebe74263d(["gemma_data_extractor"]):::skipped
+    xba597cd142706396(["local_gemma_model"]):::skipped --> x27c7f37ebe74263d(["gemma_data_extractor"]):::skipped
     xff6363dd91e64840(["text_extraction_prompt"]):::queued --> xbdacf1efe57d11ba(["gemma_extractor"]):::queued
     xba597cd142706396(["local_gemma_model"]):::skipped --> xbdacf1efe57d11ba(["gemma_extractor"]):::queued
-    x6390f6fe62a59357(["format_to_markdown_prompt"]):::queued --> x27176b5902005e16(["gemma_formatter"]):::queued
     xba597cd142706396(["local_gemma_model"]):::skipped --> x27176b5902005e16(["gemma_formatter"]):::queued
-    x8842019bf013918c(["text_retrieval_prompt"]):::completed --> x4b92330182f1db6e(["gemma_retriever"]):::skipped
+    x6390f6fe62a59357(["format_to_markdown_prompt"]):::queued --> x27176b5902005e16(["gemma_formatter"]):::queued
     xba597cd142706396(["local_gemma_model"]):::skipped --> x4b92330182f1db6e(["gemma_retriever"]):::skipped
-    xb3673c2e967d65fb(["prism_store_location"]):::skipped --> x05203fe0667f0da2(["prism_store"]):::queued
+    x8842019bf013918c(["text_retrieval_prompt"]):::completed --> x4b92330182f1db6e(["gemma_retriever"]):::skipped
     x1a53107f15848636(["local_gemma_embedding_model"]):::queued --> x05203fe0667f0da2(["prism_store"]):::queued
     xae064552bef96c28["study_markdown_chunks"]:::queued --> x05203fe0667f0da2(["prism_store"]):::queued
+    xb3673c2e967d65fb(["prism_store_location"]):::skipped --> x05203fe0667f0da2(["prism_store"]):::queued
     x145580be8cb8c0d2(["zotero_prism_download_titles"]):::skipped --> x2303275eefa30be8(["query_country_prompt"]):::skipped
-    x2303275eefa30be8(["query_country_prompt"]):::skipped --> x6c59f012695205e7["query_country_response"]:::queued
-    xb3673c2e967d65fb(["prism_store_location"]):::skipped --> x6c59f012695205e7["query_country_response"]:::queued
-    x4b92330182f1db6e(["gemma_retriever"]):::skipped --> x6c59f012695205e7["query_country_response"]:::queued
+    xb3673c2e967d65fb(["prism_store_location"]):::skipped --> x6c59f012695205e7["query_country_response"]:::skipped
+    x4b92330182f1db6e(["gemma_retriever"]):::skipped --> x6c59f012695205e7["query_country_response"]:::skipped
+    x2303275eefa30be8(["query_country_prompt"]):::skipped --> x6c59f012695205e7["query_country_response"]:::skipped
     x145580be8cb8c0d2(["zotero_prism_download_titles"]):::skipped --> xd9c04979e22ca748(["query_digital_tool_prompt"]):::skipped
-    xd9c04979e22ca748(["query_digital_tool_prompt"]):::skipped --> xc67d07beac446f5d["query_digital_tool_response"]:::completed
-    x4b92330182f1db6e(["gemma_retriever"]):::skipped --> xc67d07beac446f5d["query_digital_tool_response"]:::completed
-    xb3673c2e967d65fb(["prism_store_location"]):::skipped --> xc67d07beac446f5d["query_digital_tool_response"]:::completed
+    xd9c04979e22ca748(["query_digital_tool_prompt"]):::skipped --> xc67d07beac446f5d["query_digital_tool_response"]:::skipped
+    x4b92330182f1db6e(["gemma_retriever"]):::skipped --> xc67d07beac446f5d["query_digital_tool_response"]:::skipped
+    xb3673c2e967d65fb(["prism_store_location"]):::skipped --> xc67d07beac446f5d["query_digital_tool_response"]:::skipped
     x145580be8cb8c0d2(["zotero_prism_download_titles"]):::skipped --> x7f77344cce6a3d6f(["query_performance_prompt"]):::skipped
-    xb3673c2e967d65fb(["prism_store_location"]):::skipped --> x7310293124ee3c04["query_performance_response"]:::dispatched
-    x4b92330182f1db6e(["gemma_retriever"]):::skipped --> x7310293124ee3c04["query_performance_response"]:::dispatched
-    x7f77344cce6a3d6f(["query_performance_prompt"]):::skipped --> x7310293124ee3c04["query_performance_response"]:::dispatched
-    xc67d07beac446f5d["query_digital_tool_response"]:::completed --> xd43b5ba4757d2d8e["query_responses"]:::queued
-    xe1ceade1c50cb6a1["query_swot_response"]:::queued --> xd43b5ba4757d2d8e["query_responses"]:::queued
-    x7310293124ee3c04["query_performance_response"]:::dispatched --> xd43b5ba4757d2d8e["query_responses"]:::queued
-    x6c59f012695205e7["query_country_response"]:::queued --> xd43b5ba4757d2d8e["query_responses"]:::queued
+    xb3673c2e967d65fb(["prism_store_location"]):::skipped --> x7310293124ee3c04["query_performance_response"]:::skipped
+    x7f77344cce6a3d6f(["query_performance_prompt"]):::skipped --> x7310293124ee3c04["query_performance_response"]:::skipped
+    x4b92330182f1db6e(["gemma_retriever"]):::skipped --> x7310293124ee3c04["query_performance_response"]:::skipped
+    x7310293124ee3c04["query_performance_response"]:::skipped --> xd43b5ba4757d2d8e["query_responses"]:::skipped
+    x6c59f012695205e7["query_country_response"]:::skipped --> xd43b5ba4757d2d8e["query_responses"]:::skipped
+    xe1ceade1c50cb6a1["query_swot_response"]:::skipped --> xd43b5ba4757d2d8e["query_responses"]:::skipped
+    x145580be8cb8c0d2(["zotero_prism_download_titles"]):::skipped --> xd43b5ba4757d2d8e["query_responses"]:::skipped
+    xc67d07beac446f5d["query_digital_tool_response"]:::skipped --> xd43b5ba4757d2d8e["query_responses"]:::skipped
     x145580be8cb8c0d2(["zotero_prism_download_titles"]):::skipped --> xb70340da73056706(["query_swot_prompt"]):::skipped
-    x4b92330182f1db6e(["gemma_retriever"]):::skipped --> xe1ceade1c50cb6a1["query_swot_response"]:::queued
-    xb70340da73056706(["query_swot_prompt"]):::skipped --> xe1ceade1c50cb6a1["query_swot_response"]:::queued
-    xb3673c2e967d65fb(["prism_store_location"]):::skipped --> xe1ceade1c50cb6a1["query_swot_response"]:::queued
-    x6eba5a4f0f05f2bc["study_text"]:::queued --> x8950dc8310d000b7["study_markdown"]:::queued
+    xb3673c2e967d65fb(["prism_store_location"]):::skipped --> xe1ceade1c50cb6a1["query_swot_response"]:::skipped
+    x4b92330182f1db6e(["gemma_retriever"]):::skipped --> xe1ceade1c50cb6a1["query_swot_response"]:::skipped
+    xb70340da73056706(["query_swot_prompt"]):::skipped --> xe1ceade1c50cb6a1["query_swot_response"]:::skipped
+    xd43b5ba4757d2d8e["query_responses"]:::skipped --> xfc5eb6193c5ab41a["study_extraction_summaries"]:::queued
+    xab5d98523a9d7272["zotero_prism_downloads"]:::queued --> xfc5eb6193c5ab41a["study_extraction_summaries"]:::queued
     x27176b5902005e16(["gemma_formatter"]):::queued --> x8950dc8310d000b7["study_markdown"]:::queued
+    x6eba5a4f0f05f2bc["study_text"]:::queued --> x8950dc8310d000b7["study_markdown"]:::queued
     x52f8ae6b5446a6b3["study_markdown_origins"]:::queued --> xae064552bef96c28["study_markdown_chunks"]:::queued
-    xab5d98523a9d7272["zotero_prism_downloads"]:::queued --> xc0e2c12e139caabf["study_markdown_file"]:::queued
     x8950dc8310d000b7["study_markdown"]:::queued --> xc0e2c12e139caabf["study_markdown_file"]:::queued
-    x8950dc8310d000b7["study_markdown"]:::queued --> x52f8ae6b5446a6b3["study_markdown_origins"]:::queued
+    xab5d98523a9d7272["zotero_prism_downloads"]:::queued --> xc0e2c12e139caabf["study_markdown_file"]:::queued
     xab5d98523a9d7272["zotero_prism_downloads"]:::queued --> x52f8ae6b5446a6b3["study_markdown_origins"]:::queued
+    x8950dc8310d000b7["study_markdown"]:::queued --> x52f8ae6b5446a6b3["study_markdown_origins"]:::queued
+    x53c2e0caf28b8ef8(["data_extraction_type"]):::skipped --> x2e458a6ffdab53e6["study_review_data"]:::dispatched
+    x27c7f37ebe74263d(["gemma_data_extractor"]):::skipped --> x2e458a6ffdab53e6["study_review_data"]:::dispatched
+    xd43b5ba4757d2d8e["query_responses"]:::skipped --> x2e458a6ffdab53e6["study_review_data"]:::dispatched
     xbdacf1efe57d11ba(["gemma_extractor"]):::queued --> x6eba5a4f0f05f2bc["study_text"]:::queued
     xab5d98523a9d7272["zotero_prism_downloads"]:::queued --> x6eba5a4f0f05f2bc["study_text"]:::queued
     xddb3fc04bdee3c7e(["zotero_prism_metadata"]):::skipped --> xcb941f0996e8b5d2(["zotero_prism_download_keys"]):::queued
