@@ -28,10 +28,17 @@ llm_targets <- tar_plan(
     cue = tar_cue("always")
   ),
 
-  ### Prompt for relevant text retrieval ----
+  ### Prompt for relevant data extraction ----
   tar_target(
     name = text_retrieval_prompt,
     command = ellmer::interpolate_file("prompts/text_retrieval_prompt.md"),
+    cue = tar_cue("always")
+  ),
+
+  ### Prompt for relevant data extraction ----
+  tar_target(
+    name = data_extraction_prompt,
+    command = ellmer::interpolate_file("prompts/data_extraction_prompt.md"),
     cue = tar_cue("always")
   ),
 
@@ -62,6 +69,17 @@ llm_targets <- tar_plan(
     name = gemma_retriever,
     command = ellmer::chat_ollama(
       system_prompt = text_retrieval_prompt,
+      model = local_gemma_model,
+      params = params(reasoning_effort = "none"),
+      echo = "none"
+    )
+  ),
+
+  ### Create gemma data extractor ----
+  tar_target(
+    name = gemma_data_extractor,
+    command = ellmer::chat_ollama(
+      system_prompt = data_extraction_prompt,
       model = local_gemma_model,
       params = params(reasoning_effort = "none"),
       echo = "none"
@@ -274,6 +292,35 @@ rag_targets <- tar_plan(
       query_performance_response, query_swot_response
     ),
     iteration = "list"
+  ),
+
+  ### Create study summaries ----
+  tar_target(
+    name = study_extraction_summaries,
+    command = create_markdown_doc(
+      markdown_text = query_responses,
+      study_file = zotero_prism_downloads,
+      directory = "outputs/summaries"
+    ),
+    pattern = map(query_responses, zotero_prism_downloads),
+    format = "file"
+  ),
+
+  ### Extracted data structure ----
+  tar_target(
+    name = data_extraction_type,
+    command = create_data_extraction_type()
+  ),
+
+  ### Extract structured data from summaries ----
+  tar_target(
+    name = study_review_data,
+    command = extract_data(
+      data_extractor = gemma_data_extractor,
+      study_summary = query_responses,
+      type = data_extraction_type
+    ),
+    pattern = map(query_responses)
   )
 )
 
