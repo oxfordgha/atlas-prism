@@ -314,7 +314,10 @@ rag_targets <- tar_plan(
   ### Flatten study review data ----
   tar_target(
     name = study_review_data_flattened,
-    command = flatten_review_data(study_review_data)
+    command = flatten_review_data(
+      review_data = study_review_data,
+      study_title = zotero_prism_download_titles
+    )
   )
 )
 
