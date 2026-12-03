@@ -294,18 +294,6 @@ rag_targets <- tar_plan(
     iteration = "list"
   ),
 
-  ### Create study summaries ----
-  tar_target(
-    name = study_extraction_summaries,
-    command = create_markdown_doc(
-      markdown_text = query_responses,
-      study_file = zotero_prism_downloads,
-      directory = "outputs/summaries"
-    ),
-    pattern = map(query_responses, zotero_prism_downloads),
-    format = "file"
-  ),
-
   ### Extracted data structure ----
   tar_target(
     name = data_extraction_type,
@@ -321,6 +309,12 @@ rag_targets <- tar_plan(
       type = data_extraction_type
     ),
     pattern = map(query_responses)
+  ),
+
+  ### Flatten study review data ----
+  tar_target(
+    name = study_review_data_flattened,
+    command = flatten_review_data(study_review_data)
   )
 )
 
@@ -333,7 +327,37 @@ analysis_targets <- tar_plan(
 
 ## Output targets ----
 output_targets <- tar_plan(
-  
+  ### Create study summaries ----
+  tar_target(
+    name = study_extraction_summaries,
+    command = create_markdown_doc(
+      markdown_text = query_responses,
+      study_file = zotero_prism_downloads,
+      directory = "outputs/summaries"
+    ),
+    pattern = map(query_responses, zotero_prism_downloads),
+    format = "file"
+  ),
+
+  ### Output flattened review data to CSV ----
+  tar_target(
+    name = study_review_data_flattened_csv,
+    command = output_to_csv(
+      df = study_review_data_flattened,
+      file_path = "data/study_review_data.xlsx"
+    ),
+    format = "file"
+  ),
+
+  ### Output flattened review data to XLSX ----
+  tar_target(
+    name = study_review_data_flattened_xlsx,
+    command = output_to_xlsx(
+      df = study_review_data_flattened, 
+      file_path = "data/study_review_data.xlsx"
+    ),
+    format = "file"
+  )
 )
 
 
