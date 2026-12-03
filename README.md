@@ -19,9 +19,9 @@ This repository is a
 workflow for a rapid literature review on the impact of digital school
 models on primary schools and its implications on Seychelles.
 
-## About the ATLAS project
+## About the ATLAS initiative
 
-## About ATLAS
+### About ATLAS
 
 Evidence is fundamental to addressing the world’s most pressing health
 challenges. Yet the availability, nature and distribution of health
@@ -29,13 +29,13 @@ research evidence vary considerably across countries, populations and
 health priorities. Understanding these differences is essential to
 directing research efforts where they are most needed.
 
-ATLAS is a global health research initiative established to
-systematically map the landscape of health research evidence in low- and
-middle-income countries (LMICs).
+ATLAS is a global health research initiative established by the [Oxford
+Global Health Advisory](https://oxgha.org) to systematically map the
+landscape of health and health-related research evidence.
 
 Through a portfolio of topic-specific projects, ATLAS examines the
 nature, extent, characteristics and distribution of existing research
-evidence, identifying areas of established knowledge, underexplored
+evidence, identifying areas of established knowledge, under-explored
 research questions and critical evidence gaps.
 
 By making the health research landscape more visible and accessible,
@@ -44,12 +44,52 @@ research funders in identifying opportunities for future research and
 making informed decisions about research priorities.
 
 Our overarching ambition is to contribute to a more responsive,
-coordinated and equitable global health research ecosystem — one in
-which research efforts are informed by existing knowledge and aligned
-with the health needs of populations in low- and middle-income
-countries.
+coordinated and equitable global health research ecosystem in which
+research efforts are informed by existing knowledge and aligned with the
+health needs of populations in low- and middle-income countries.
 
-## The ATLAS-Primary School Digital Education Models (ATLAS-PRISM)
+### The ATLAS-Primary School Digital Education Models (ATLAS-PRISM)
+
+Digital technologies are increasingly shaping how teachers teach and how
+children learn. Across the world, governments, educational institutions
+and development organisations are exploring and implementing a diverse
+range of digital technologies and information and communication
+technology (ICT) tools to strengthen primary education and improve
+learning outcomes.
+
+However, the introduction of technology into educational settings does
+not necessarily translate into improved teaching practices or better
+learning achievements. Understanding how different digital education
+models are designed, implemented and evaluated, and the conditions under
+which they produce meaningful educational outcomes, is essential to
+informing their effective use.
+
+ATLAS-PRISM (Primary School Digital Education Models) is a project
+within the ATLAS initiative that seeks to systematically map and
+characterise the landscape of research evidence on the use of digital
+technologies and ICT tools in primary education worldwide.
+
+The project examines the nature, extent, characteristics and
+distribution of existing research evidence across different
+technologies, pedagogical approaches, educational settings and
+implementation models. It seeks to understand what has been studied,
+what is known about teaching and learning outcomes, how contextual
+factors influence implementation and effectiveness, and where important
+evidence gaps remain.
+
+By bringing this evidence together, ATLAS-PRISM aims to generate
+insights that inform the development and implementation of digital
+education policies, programmes and practices, while identifying
+opportunities for future research.
+
+The project is guided by the principle that the integration of digital
+technologies into primary education should be informed by research
+evidence, educational objectives and an understanding of the diverse
+contexts in which teachers teach and children learn.
+
+The work presented in this repository is our initial effort towards this
+global aim in partnership with our colleagues at the Seychelles Ministry
+of Education.
 
 ## Repository Structure
 
@@ -166,25 +206,25 @@ graph LR
     x2303275eefa30be8(["query_country_prompt"]):::skipped --> x6c59f012695205e7["query_country_response"]:::skipped
     x145580be8cb8c0d2(["zotero_prism_download_titles"]):::skipped --> xd9c04979e22ca748(["query_digital_tool_prompt"]):::skipped
     x4b92330182f1db6e(["gemma_retriever"]):::skipped --> xc67d07beac446f5d["query_digital_tool_response"]:::skipped
-    xd9c04979e22ca748(["query_digital_tool_prompt"]):::skipped --> xc67d07beac446f5d["query_digital_tool_response"]:::skipped
     xb3673c2e967d65fb(["prism_store_location"]):::skipped --> xc67d07beac446f5d["query_digital_tool_response"]:::skipped
+    xd9c04979e22ca748(["query_digital_tool_prompt"]):::skipped --> xc67d07beac446f5d["query_digital_tool_response"]:::skipped
     x145580be8cb8c0d2(["zotero_prism_download_titles"]):::skipped --> x7f77344cce6a3d6f(["query_performance_prompt"]):::skipped
-    xb3673c2e967d65fb(["prism_store_location"]):::skipped --> x7310293124ee3c04["query_performance_response"]:::skipped
     x4b92330182f1db6e(["gemma_retriever"]):::skipped --> x7310293124ee3c04["query_performance_response"]:::skipped
+    xb3673c2e967d65fb(["prism_store_location"]):::skipped --> x7310293124ee3c04["query_performance_response"]:::skipped
     x7f77344cce6a3d6f(["query_performance_prompt"]):::skipped --> x7310293124ee3c04["query_performance_response"]:::skipped
     xc67d07beac446f5d["query_digital_tool_response"]:::skipped --> xd43b5ba4757d2d8e["query_responses"]:::skipped
     x145580be8cb8c0d2(["zotero_prism_download_titles"]):::skipped --> xd43b5ba4757d2d8e["query_responses"]:::skipped
+    xe1ceade1c50cb6a1["query_swot_response"]:::skipped --> xd43b5ba4757d2d8e["query_responses"]:::skipped
     x6c59f012695205e7["query_country_response"]:::skipped --> xd43b5ba4757d2d8e["query_responses"]:::skipped
     x7310293124ee3c04["query_performance_response"]:::skipped --> xd43b5ba4757d2d8e["query_responses"]:::skipped
-    xe1ceade1c50cb6a1["query_swot_response"]:::skipped --> xd43b5ba4757d2d8e["query_responses"]:::skipped
     x145580be8cb8c0d2(["zotero_prism_download_titles"]):::skipped --> xb70340da73056706(["query_swot_prompt"]):::skipped
-    x4b92330182f1db6e(["gemma_retriever"]):::skipped --> xe1ceade1c50cb6a1["query_swot_response"]:::skipped
-    xb3673c2e967d65fb(["prism_store_location"]):::skipped --> xe1ceade1c50cb6a1["query_swot_response"]:::skipped
     xb70340da73056706(["query_swot_prompt"]):::skipped --> xe1ceade1c50cb6a1["query_swot_response"]:::skipped
-    xab5d98523a9d7272["zotero_prism_downloads"]:::queued --> xfc5eb6193c5ab41a["study_extraction_summaries"]:::queued
+    xb3673c2e967d65fb(["prism_store_location"]):::skipped --> xe1ceade1c50cb6a1["query_swot_response"]:::skipped
+    x4b92330182f1db6e(["gemma_retriever"]):::skipped --> xe1ceade1c50cb6a1["query_swot_response"]:::skipped
     xd43b5ba4757d2d8e["query_responses"]:::skipped --> xfc5eb6193c5ab41a["study_extraction_summaries"]:::queued
-    x6eba5a4f0f05f2bc["study_text"]:::queued --> x8950dc8310d000b7["study_markdown"]:::queued
+    xab5d98523a9d7272["zotero_prism_downloads"]:::queued --> xfc5eb6193c5ab41a["study_extraction_summaries"]:::queued
     x27176b5902005e16(["gemma_formatter"]):::queued --> x8950dc8310d000b7["study_markdown"]:::queued
+    x6eba5a4f0f05f2bc["study_text"]:::queued --> x8950dc8310d000b7["study_markdown"]:::queued
     x52f8ae6b5446a6b3["study_markdown_origins"]:::queued --> xae064552bef96c28["study_markdown_chunks"]:::queued
     xab5d98523a9d7272["zotero_prism_downloads"]:::queued --> xc0e2c12e139caabf["study_markdown_file"]:::queued
     x8950dc8310d000b7["study_markdown"]:::queued --> xc0e2c12e139caabf["study_markdown_file"]:::queued
@@ -193,9 +233,10 @@ graph LR
     x53c2e0caf28b8ef8(["data_extraction_type"]):::skipped --> x2e458a6ffdab53e6["study_review_data"]:::skipped
     xd43b5ba4757d2d8e["query_responses"]:::skipped --> x2e458a6ffdab53e6["study_review_data"]:::skipped
     x27c7f37ebe74263d(["gemma_data_extractor"]):::skipped --> x2e458a6ffdab53e6["study_review_data"]:::skipped
+    x145580be8cb8c0d2(["zotero_prism_download_titles"]):::skipped --> x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped
     x2e458a6ffdab53e6["study_review_data"]:::skipped --> x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped
     x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> x4a537f6c4fe24cba(["study_review_data_flattened_csv"]):::completed
-    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> x39594f52d87c3541(["study_review_data_flattened_xlsx"]):::queued
+    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> x39594f52d87c3541(["study_review_data_flattened_xlsx"]):::completed
     xbdacf1efe57d11ba(["gemma_extractor"]):::queued --> x6eba5a4f0f05f2bc["study_text"]:::queued
     xab5d98523a9d7272["zotero_prism_downloads"]:::queued --> x6eba5a4f0f05f2bc["study_text"]:::queued
     xddb3fc04bdee3c7e(["zotero_prism_metadata"]):::skipped --> xcb941f0996e8b5d2(["zotero_prism_download_keys"]):::queued
@@ -209,11 +250,24 @@ graph LR
 
 ## Authors
 
-\[LIST OF AUTHORS GOES HERE\]
+- Dr Justin Zelime - [Africa Oxford Initiative (AfOx) Visiting
+  Fellow](https://www.afox.ox.ac.uk/about/people/justin-zelime) and
+  [Principal Secretary for General Education and
+  Curriculum](https://edu.gov.sc/education-services-department/),
+  [Ministry of Education Seychelles](https://edu.gov.sc/)
+- Dr Ernest Guevarra - University of Oxford and Oxford Global Health
+  Advisory
+- Dr Proochista Ariana - University of Oxford and Oxford Global Health
+  Advisory
 
 ## License
 
-\[LICENSE INFORMATION GOES HERE\]
+All code in this project is released under a
+[GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.en.html#license-text)
+license. All written text in this project is released under a
+[CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/deed.en)
+license. All data is released under a
+[CC0](https://creativecommons.org/public-domain/cc0/) license.
 
 ## Citation
 
