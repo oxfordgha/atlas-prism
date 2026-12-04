@@ -96,7 +96,8 @@ data_targets <- tar_plan(
   ### Retrieve ATLAS-PRISM items metadata ----
   tar_target(
     name = zotero_prism_metadata,
-    command = zotero_get_item_meta(zotero_group_id = zotero_prism_id)
+    command = zotero_get_item_meta(zotero_group_id = zotero_prism_id),
+    cue = tar_cue("thorough")
   ),
 
   ### Get ATLAS-PRISM items key ----
