@@ -8,7 +8,7 @@
 [![Project Status: WIP – Initial development is in progress, but there
 has not yet been a stable, usable release suitable for the
 public.](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip)
-[![version](https://img.shields.io/badge/version-v0.0.0.9000-orange)](https://github.com/oxfordgha/atlas-prism/releases/tag/v0.0.0.9000)
+[![version](https://img.shields.io/badge/version-v0.0.0.9001-orange)](https://github.com/oxfordgha/atlas-prism/releases/tag/v0.0.0.9001)
 [![License for
 code](https://img.shields.io/badge/license_for_code-GPL3.0-blue)](https://opensource.org/licenses/gpl-3.0.html)
 [![License for written
