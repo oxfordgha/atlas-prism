@@ -331,6 +331,26 @@ analysis_targets <- tar_plan(
     command = create_themes_type()
   ),
 
+  ### Thematic analysis topics ----
+  tar_target(
+    name = thematic_analysis_topics,
+    command = c(
+      "digital_tools_name",
+      "digital_tools_provider",
+      "digital_tools_method",
+      "digital_tools_cost",
+      "digital_tools_training",
+      "performance_teacher_parameters",
+      "performance_teacher_results",
+      "performance_student_parameters",
+      "performance_student_results",
+      "swot_strengths",
+      "swot_weaknesses",
+      "swot_opportunities",
+      "swot_threats"
+    )
+  ),
+
   ### Thematic analysis - digital tools - prompts ----
   tar_target(
     name = tool_theme_prompt_file,
@@ -343,31 +363,6 @@ analysis_targets <- tar_plan(
     command = "prompts/tool_coding_prompt.md",
     format = "file"
   ),
-
-  ### Find themes for digital tools ----
-  tar_target(
-    name = themes_digital_tools,
-    command = find_themes(
-      review_data = study_review_data_flattened,
-      topic = "digital_tools_name",
-      prompt_path = tool_theme_prompt_file,
-      type = themes_creation_type,
-      model = local_gemma_model
-    )
-  ),
-
-  ### Code themes for digital tools ----
-  tar_target(
-    name = codes_digital_tools,
-    command = code_themes(
-      review_data = study_review_data_flattened,
-      themes = themes_digital_tools,
-      topic = "digital_tools_name",
-      prompt_path = tool_coding_prompt_file,
-      model = local_gemma_model
-    )
-  ),
-
   ### Thematic analysis - digital tools provider - prompts ----
   tar_target(
     name = tool_provider_theme_prompt_file,
@@ -379,30 +374,6 @@ analysis_targets <- tar_plan(
     name = tool_provider_coding_prompt_file,
     command = "prompts/tool_provider_coding_prompt.md",
     format = "file"
-  ),
-
-  ### Find themes for digital tools provider ----
-  tar_target(
-    name = themes_digital_tools_provider,
-    command = find_themes(
-      review_data = study_review_data_flattened,
-      topic = "digital_tools_provider",
-      prompt_path = tool_provider_theme_prompt_file,
-      type = themes_creation_type,
-      model = local_gemma_model
-    )
-  ),
-
-  ### Code themes for digital tools provider ----
-  tar_target(
-    name = codes_digital_tools_provider,
-    command = code_themes(
-      review_data = study_review_data_flattened,
-      themes = themes_digital_tools_provider,
-      topic = "digital_tools_provider",
-      prompt_path = tool_provider_coding_prompt_file,
-      model = local_gemma_model
-    )
   ),
 
   ### Thematic analysis - digital tools method - prompts ----
@@ -417,47 +388,11 @@ analysis_targets <- tar_plan(
     command = "prompts/tool_method_coding_prompt.md",
     format = "file"
   ),
-
-  ### Find themes for digital tools delivery method ----
-  tar_target(
-    name = themes_digital_tools_method,
-    command = find_themes(
-      review_data = study_review_data_flattened,
-      topic = "digital_tools_method",
-      prompt_path = tool_method_theme_prompt_file,
-      type = themes_creation_type,
-      model = local_gemma_model
-    )
-  ),
-
-  ### Code themes for digital tools delivery method ----
-  tar_target(
-    name = codes_digital_tools_method,
-    command = code_themes(
-      review_data = study_review_data_flattened,
-      themes = themes_digital_tools_method,
-      topic = "digital_tools_method",
-      prompt_path = tool_method_coding_prompt_file,
-      model = local_gemma_model
-    )
-  ),
-
   ### Summary analysis - digital tools costs - prompts ----
   tar_target(
     name = tool_cost_summary_prompt_file,
     command = "prompts/tool_cost_summary_prompt.md",
     format = "file"
-  ),
-
-  ### Summarise text for digital tools cost ----
-  tar_target(
-    name = summary_digital_tools_cost,
-    command = summarise_text(
-      review_data = study_review_data_flattened,
-      topic = "digital_tools_cost",
-      prompt_path = tool_cost_summary_prompt_file,
-      model = local_gemma_model
-    )
   ),
 
   ### Thematic analysis - digital tools training - prompts ----
@@ -473,30 +408,6 @@ analysis_targets <- tar_plan(
     format = "file"
   ),
 
-  ### Find themes for digital tools training ----
-  tar_target(
-    name = themes_digital_tools_training,
-    command = find_themes(
-      review_data = study_review_data_flattened,
-      topic = "digital_tools_training",
-      prompt_path = tool_training_theme_prompt_file,
-      type = themes_creation_type,
-      model = local_gemma_model
-    )
-  ),
-
-  ### Code themes for digital tools training ----
-  tar_target(
-    name = codes_digital_tools_training,
-    command = code_themes(
-      review_data = study_review_data_flattened,
-      themes = themes_digital_tools_training,
-      topic = "digital_tools_training",
-      prompt_path = tool_training_coding_prompt_file,
-      model = local_gemma_model
-    )
-  ),
-
   ### Thematic analysis - teacher performance parameters - prompts ----
   tar_target(
     name = performance_teacher_parameters_theme_prompt_file,
@@ -508,30 +419,6 @@ analysis_targets <- tar_plan(
     name = performance_teacher_parameters_coding_prompt_file,
     command = "prompts/performance_teacher_parameters_coding_prompt.md",
     format = "file"
-  ),
-
-  ### Find themes for teacher performance parameters ----
-  tar_target(
-    name = themes_performance_teacher_parameters,
-    command = find_themes(
-      review_data = study_review_data_flattened,
-      topic = "performance_teacher_parameters",
-      prompt_path = performance_teacher_parameters_theme_prompt_file,
-      type = themes_creation_type,
-      model = local_gemma_model
-    )
-  ),
-
-  ### Code themes for teacher performance parameters ----
-  tar_target(
-    name = codes_performance_teacher_parameters,
-    command = code_themes(
-      review_data = study_review_data_flattened,
-      themes = themes_performance_teacher_parameters,
-      topic = "performance_teacher_parameters",
-      prompt_path = performance_teacher_parameters_coding_prompt_file,
-      model = local_gemma_model
-    )
   ),
 
   ### Thematic analysis - teacher performance results - prompts ----
@@ -547,30 +434,6 @@ analysis_targets <- tar_plan(
     format = "file"
   ),
 
-  ### Find themes for teacher performance results ----
-  tar_target(
-    name = themes_performance_teacher_results,
-    command = find_themes(
-      review_data = study_review_data_flattened,
-      topic = "performance_teacher_results",
-      prompt_path = performance_teacher_results_theme_prompt_file,
-      type = themes_creation_type,
-      model = local_gemma_model
-    )
-  ),
-
-  ### Code themes for teacher performance results ----
-  tar_target(
-    name = codes_performance_teacher_results,
-    command = code_themes(
-      review_data = study_review_data_flattened,
-      themes = themes_performance_teacher_results,
-      topic = "performance_teacher_results",
-      prompt_path = performance_teacher_results_coding_prompt_file,
-      model = local_gemma_model
-    )
-  ),
-
   ### Thematic analysis - student performance parameters - prompts ----
   tar_target(
     name = performance_student_parameters_theme_prompt_file,
@@ -582,30 +445,6 @@ analysis_targets <- tar_plan(
     name = performance_student_parameters_coding_prompt_file,
     command = "prompts/performance_student_parameters_coding_prompt.md",
     format = "file"
-  ),
-
-  ### Find themes for student performance parameters ----
-  tar_target(
-    name = themes_performance_student_parameters,
-    command = find_themes(
-      review_data = study_review_data_flattened,
-      topic = "performance_student_parameters",
-      prompt_path = performance_student_parameters_theme_prompt_file,
-      type = themes_creation_type,
-      model = local_gemma_model
-    )
-  ),
-
-  ### Code themes for student performance parameters ----
-  tar_target(
-    name = codes_performance_student_parameters,
-    command = code_themes(
-      review_data = study_review_data_flattened,
-      themes = themes_performance_student_parameters,
-      topic = "performance_student_parameters",
-      prompt_path = performance_student_parameters_coding_prompt_file,
-      model = local_gemma_model
-    )
   ),
 
   ### Thematic analysis - student performance results - prompts ----
@@ -621,30 +460,6 @@ analysis_targets <- tar_plan(
     format = "file"
   ),
 
-  ### Find themes for student performance results ----
-  tar_target(
-    name = themes_performance_student_results,
-    command = find_themes(
-      review_data = study_review_data_flattened,
-      topic = "performance_student_results",
-      prompt_path = performance_student_results_theme_prompt_file,
-      type = themes_creation_type,
-      model = local_gemma_model
-    )
-  ),
-
-  ### Code themes for student performance results ----
-  tar_target(
-    name = codes_performance_student_results,
-    command = code_themes(
-      review_data = study_review_data_flattened,
-      themes = themes_performance_student_results,
-      topic = "performance_student_results",
-      prompt_path = performance_student_results_coding_prompt_file,
-      model = local_gemma_model
-    )
-  ),
-
   ### Thematic analysis - SWOT strengths - prompts ----
   tar_target(
     name = swot_strengths_theme_prompt_file,
@@ -656,30 +471,6 @@ analysis_targets <- tar_plan(
     name = swot_strengths_coding_prompt_file,
     command = "prompts/swot_strengths_coding_prompt.md",
     format = "file"
-  ),
-
-  ### Find themes for strengths ----
-  tar_target(
-    name = themes_swot_strengths,
-    command = find_themes(
-      review_data = study_review_data_flattened,
-      topic = "swot_strengths",
-      prompt_path = swot_strengths_theme_prompt_file,
-      type = themes_creation_type,
-      model = local_gemma_model
-    )
-  ),
-
-  ### Code themes for strengths ----
-  tar_target(
-    name = codes_swot_strengths,
-    command = code_themes(
-      review_data = study_review_data_flattened,
-      themes = themes_swot_strengths,
-      topic = "swot_strengths",
-      prompt_path = swot_strengths_coding_prompt_file,
-      model = local_gemma_model
-    )
   ),
 
   ### Thematic analysis - SWOT weaknesses - prompts ----
@@ -695,30 +486,6 @@ analysis_targets <- tar_plan(
     format = "file"
   ),
 
-  ### Find themes for weaknesses ----
-  tar_target(
-    name = themes_swot_weaknesses,
-    command = find_themes(
-      review_data = study_review_data_flattened,
-      topic = "swot_weaknesses",
-      prompt_path = swot_weaknesses_theme_prompt_file,
-      type = themes_creation_type,
-      model = local_gemma_model
-    )
-  ),
-
-  ### Code themes for weaknesses ----
-  tar_target(
-    name = codes_swot_weaknesses,
-    command = code_themes(
-      review_data = study_review_data_flattened,
-      themes = themes_swot_weaknesses,
-      topic = "swot_weaknesses",
-      prompt_path = swot_weaknesses_coding_prompt_file,
-      model = local_gemma_model
-    )
-  ),
-
   ### Thematic analysis - SWOT opportunities - prompts ----
   tar_target(
     name = swot_opportunities_theme_prompt_file,
@@ -730,30 +497,6 @@ analysis_targets <- tar_plan(
     name = swot_opportunities_coding_prompt_file,
     command = "prompts/swot_opportunities_coding_prompt.md",
     format = "file"
-  ),
-
-  ### Find themes for opportunities ----
-  tar_target(
-    name = themes_swot_opportunities,
-    command = find_themes(
-      review_data = study_review_data_flattened,
-      topic = "swot_opportunities",
-      prompt_path = swot_opportunities_theme_prompt_file,
-      type = themes_creation_type,
-      model = local_gemma_model
-    )
-  ),
-
-  ### Code themes for opportunities ----
-  tar_target(
-    name = codes_swot_opportunities,
-    command = code_themes(
-      review_data = study_review_data_flattened,
-      themes = themes_swot_opportunities,
-      topic = "swot_opportunities",
-      prompt_path = swot_opportunities_coding_prompt_file,
-      model = local_gemma_model
-    )
   ),
 
   ### Thematic analysis - SWOT threats - prompts ----
@@ -769,47 +512,83 @@ analysis_targets <- tar_plan(
     format = "file"
   ),
 
-  ### Find themes for threats ----
+  ### Thematic analysis theme discovery prompts ----
   tar_target(
-    name = themes_swot_threats,
-    command = find_themes(
-      review_data = study_review_data_flattened,
-      topic = "swot_threats",
-      prompt_path = swot_threats_theme_prompt_file,
-      type = themes_creation_type,
-      model = local_gemma_model
+    name = theme_prompt_files,
+    command = c(
+      tool_theme_prompt_file,
+      tool_provider_theme_prompt_file,
+      tool_method_theme_prompt_file,
+      tool_cost_summary_prompt_file,
+      tool_training_theme_prompt_file,
+      performance_teacher_parameters_theme_prompt_file,
+      performance_teacher_results_theme_prompt_file,
+      performance_student_parameters_theme_prompt_file,
+      performance_student_results_theme_prompt_file,
+      swot_strengths_theme_prompt_file,
+      swot_weaknesses_theme_prompt_file,
+      swot_opportunities_theme_prompt_file,
+      swot_threats_theme_prompt_file
     )
   ),
 
-  ### Code themes for threats ----
+  ### Thematic analysis coding prompts ----
   tar_target(
-    name = codes_swot_threats,
+    name = coding_prompt_files,
+    command = c(
+      tool_coding_prompt_file,
+      tool_provider_coding_prompt_file,
+      tool_method_coding_prompt_file,
+      tool_cost_summary_prompt_file,
+      tool_training_coding_prompt_file,
+      performance_teacher_parameters_coding_prompt_file,
+      performance_teacher_results_coding_prompt_file,
+      performance_student_parameters_coding_prompt_file,
+      performance_student_results_coding_prompt_file,
+      swot_strengths_coding_prompt_file,
+      swot_weaknesses_coding_prompt_file,
+      swot_opportunities_coding_prompt_file,
+      swot_threats_coding_prompt_file
+    )
+  ),
+
+  ### Find themes ----
+  tar_target(
+    name = study_thematic_analysis_themes,
+    command = find_themes(
+      review_data = study_review_data_flattened,
+      topic = thematic_analysis_topics,
+      prompt_path = theme_prompt_files,
+      type = themes_creation_type,
+      model = local_gemma_model
+    ),
+    pattern = map(thematic_analysis_topics, theme_prompt_files),
+    iteration = "list"
+  ),
+
+  ### Code themes ----
+  tar_target(
+    name = study_thematic_analysis_codes,
     command = code_themes(
       review_data = study_review_data_flattened,
-      themes = themes_swot_threats,
-      topic = "swot_threats",
-      prompt_path = swot_threats_coding_prompt_file,
+      themes = study_thematic_analysis_themes,
+      topic = thematic_analysis_topics,
+      prompt_path = coding_prompt_files,
       model = local_gemma_model
-    )
+    ),
+    pattern = map(
+      study_thematic_analysis_themes, 
+      thematic_analysis_topics,
+      coding_prompt_files
+    ),
+    iteration = "list"
   ),
 
   ### Concatenate thematic analysis ----
   tar_target(
     name = study_thematic_analysis_results,
     command = concatenate_thematic_analysis(
-      tools_name = codes_digital_tools,
-      tools_provider = codes_digital_tools_provider,
-      tools_method = codes_digital_tools_method,
-      tools_cost = NULL,
-      tools_training = codes_digital_tools_training,
-      performance_teacher_parameters = codes_performance_teacher_parameters,
-      performance_teacher_results = codes_performance_teacher_results,
-      performance_student_parameters = codes_performance_student_parameters,
-      performance_student_results = codes_performance_student_results,
-      swot_strengths = codes_swot_strengths,
-      swot_weaknesses = codes_swot_weaknesses,
-      swot_opportunities = codes_swot_opportunities,
-      swot_threats = codes_swot_threats,
+      coded_list = study_thematic_analysis_codes,
       titles = zotero_prism_download_titles,
       file_names = zotero_prism_downloads,
       flatten = FALSE
@@ -820,45 +599,15 @@ analysis_targets <- tar_plan(
   tar_target(
     name = study_thematic_analysis_codebook,
     command = concatenate_thematic_analysis_codebook(
-      tools_name = themes_digital_tools,
-      tools_provider = themes_digital_tools_provider,
-      tools_method = themes_digital_tools_method,
-      tools_cost = list(
-        corpus_summary = summary_digital_tools_cost,
-        themes = NULL
-      ),
-      tools_training = themes_digital_tools_training,
-      performance_teacher_parameters = themes_performance_teacher_parameters,
-      performance_teacher_results = themes_performance_teacher_results,
-      performance_student_parameters = themes_performance_student_parameters,
-      performance_student_results = themes_performance_student_results,
-      swot_strengths = themes_swot_strengths,
-      swot_weaknesses = themes_swot_weaknesses,
-      swot_opportunities = themes_swot_opportunities,
-      swot_threats = themes_swot_threats
-    )    
+      codebook_list = study_thematic_analysis_themes
+    )
   ),
 
   ### Concatenate thematic analysis summary ----
   tar_target(
     name = study_thematic_analysis_summary,
     command = concatenate_thematic_analysis_summary(
-      tools_name = themes_digital_tools,
-      tools_provider = themes_digital_tools_provider,
-      tools_method = themes_digital_tools_method,
-      tools_cost = list(
-        corpus_summary = as.character(summary_digital_tools_cost),
-        themes = NULL
-      ),
-      tools_training = themes_digital_tools_training,
-      performance_teacher_parameters = themes_performance_teacher_parameters,
-      performance_teacher_results = themes_performance_teacher_results,
-      performance_student_parameters = themes_performance_student_parameters,
-      performance_student_results = themes_performance_student_results,
-      swot_strengths = themes_swot_strengths,
-      swot_weaknesses = themes_swot_weaknesses,
-      swot_opportunities = themes_swot_opportunities,
-      swot_threats = themes_swot_threats
+      codebook_list = study_thematic_analysis_themes
     )    
   )
 )

@@ -15,7 +15,7 @@ Assign that set of retrieved text to the themes in the codebook below. The codeb
 - Choose exactly one of the assigned themes as the `primary_theme` - the one the retrieved text leads with or points to the most. It must also appear in `themes`.
 - Use only the codes listed in the codebook, spelled exactly as given. Never invent a code.
 - Vague responses get vague codings. If retrieved text says "digital tools", code the general theme alone and set `confidence` to `low`. Do not embellish a thin answer with themes it does not name.
-- If a response somehow fits no theme well, assign the single closest one and set `confidence` to `low`. Say so in the `reasoning`.
+- If retrieved text says "not applicable" or "no information mentioned/provided", assign "not applicable" to the theme and the primary theme, set `confidence` to `high`. Then say in the `reasoning` that digital or ICT tools are not applicable or that no information was mentioned/provided.
 
 ## Other fields
 

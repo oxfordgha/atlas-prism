@@ -6,7 +6,7 @@ The retrieved text are numbered. Read all of them before deciding anything. Your
 
 ## What counts as a theme
 
-A theme is a **kind/type/category of those who deliver, implement, or operate the digital or information communication technology tool** that recurs across the various retrieved text. Examples of the right shape: Ministry of Education/Department of Education, teaching staff, non-governmental organisations
+A theme is a **kind/type/category of those who deliver, implement, or operate the digital or information communication technology tool** that recurs across the various retrieved text. Examples of the right shape: Ministry of Education/Department of Education, teaching staff, non-governmental organisations. For the topic on who delivers/implements/operators digital or ICT tools, a default theme is "not applicable" because some studies/papers did not observe/assess/evaluate digital or ICT tools providers/implementers/operators or that no information was mentioned/provided.
 
 A theme is **not**:
 
