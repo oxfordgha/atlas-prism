@@ -17,6 +17,7 @@ text](https://img.shields.io/badge/license_for_writing-CC_BY_4.0-blue)](https://
 data](https://img.shields.io/badge/license_for_data-CC0-blue)](https://creativecommons.org/public-domain/cc0/)
 [![articles download
 workflow](https://github.com/oxfordgha/atlas-prism/actions/workflows/articles-download-workflow.yml/badge.svg)](https://github.com/oxfordgha/atlas-prism/actions/workflows/articles-download-workflow.yml)
+[![DOI](https://zenodo.org/badge/github/1477150436.svg)](https://doi.org/10.5281/zenodo.24822760)
 <!-- badges: end -->
 
 This repository is a
@@ -196,60 +197,202 @@ graph LR
   style Graph fill:#FFFFFF00,stroke:#000000;
   subgraph Graph
     direction LR
-    xea44bcc0c6a71dac(["data_extraction_prompt"]):::completed --> x27c7f37ebe74263d(["gemma_data_extractor"]):::skipped
+    xba597cd142706396(["local_gemma_model"]):::skipped --> x70d2b4a2dd2d860b(["codes_digital_tools"]):::completed
+    x30019375a4bf92c6(["tool_coding_prompt_file"]):::skipped --> x70d2b4a2dd2d860b(["codes_digital_tools"]):::completed
+    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> x70d2b4a2dd2d860b(["codes_digital_tools"]):::completed
+    xf095cc9ba356090c(["themes_digital_tools"]):::skipped --> x70d2b4a2dd2d860b(["codes_digital_tools"]):::completed
+    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> xe8e76438588d4630(["codes_digital_tools_method"]):::queued
+    x0344f6d50ce59162(["themes_digital_tools_method"]):::queued --> xe8e76438588d4630(["codes_digital_tools_method"]):::queued
+    xba597cd142706396(["local_gemma_model"]):::skipped --> xe8e76438588d4630(["codes_digital_tools_method"]):::queued
+    x0904dbec61a0b9dd(["tool_method_coding_prompt_file"]):::queued --> xe8e76438588d4630(["codes_digital_tools_method"]):::queued
+    xf32f539eacfea4f9(["tool_provider_coding_prompt_file"]):::queued --> xa7e30552c8782331(["codes_digital_tools_provider"]):::queued
+    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> xa7e30552c8782331(["codes_digital_tools_provider"]):::queued
+    xba597cd142706396(["local_gemma_model"]):::skipped --> xa7e30552c8782331(["codes_digital_tools_provider"]):::queued
+    xfd3d6c9be5a6d0b1(["themes_digital_tools_provider"]):::queued --> xa7e30552c8782331(["codes_digital_tools_provider"]):::queued
+    xba597cd142706396(["local_gemma_model"]):::skipped --> x3e8ce6261fbc2759(["codes_digital_tools_training"]):::queued
+    xcda119ac7c97d6a9(["themes_digital_tools_training"]):::queued --> x3e8ce6261fbc2759(["codes_digital_tools_training"]):::queued
+    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> x3e8ce6261fbc2759(["codes_digital_tools_training"]):::queued
+    xdb275c2a4aac901e(["tool_training_coding_prompt_file"]):::queued --> x3e8ce6261fbc2759(["codes_digital_tools_training"]):::queued
+    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> xb90d22bbd151b819(["codes_performance_student_parameters"]):::queued
+    x0fad2c678ed42868(["themes_performance_student_parameters"]):::queued --> xb90d22bbd151b819(["codes_performance_student_parameters"]):::queued
+    xba597cd142706396(["local_gemma_model"]):::skipped --> xb90d22bbd151b819(["codes_performance_student_parameters"]):::queued
+    x22c2033c556ec1e5(["performance_student_parameters_coding_prompt_file"]):::queued --> xb90d22bbd151b819(["codes_performance_student_parameters"]):::queued
+    xae83ed51a3efea6b(["themes_performance_student_results"]):::queued --> x9ff88c94c00b315b(["codes_performance_student_results"]):::queued
+    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> x9ff88c94c00b315b(["codes_performance_student_results"]):::queued
+    xba597cd142706396(["local_gemma_model"]):::skipped --> x9ff88c94c00b315b(["codes_performance_student_results"]):::queued
+    x702400bdf128a59b(["performance_student_results_coding_prompt_file"]):::queued --> x9ff88c94c00b315b(["codes_performance_student_results"]):::queued
+    xcf76948dfba9d3aa(["themes_performance_teacher_parameters"]):::queued --> x0c3a1d84792db2a3(["codes_performance_teacher_parameters"]):::queued
+    x0ca2d828c31ebd07(["performance_teacher_parameters_coding_prompt_file"]):::queued --> x0c3a1d84792db2a3(["codes_performance_teacher_parameters"]):::queued
+    xba597cd142706396(["local_gemma_model"]):::skipped --> x0c3a1d84792db2a3(["codes_performance_teacher_parameters"]):::queued
+    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> x0c3a1d84792db2a3(["codes_performance_teacher_parameters"]):::queued
+    x8f4d245baed05770(["themes_performance_teacher_results"]):::queued --> x0cfc3c491d5fba13(["codes_performance_teacher_results"]):::queued
+    xba597cd142706396(["local_gemma_model"]):::skipped --> x0cfc3c491d5fba13(["codes_performance_teacher_results"]):::queued
+    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> x0cfc3c491d5fba13(["codes_performance_teacher_results"]):::queued
+    xec67661685dd2c08(["performance_teacher_results_coding_prompt_file"]):::queued --> x0cfc3c491d5fba13(["codes_performance_teacher_results"]):::queued
+    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> xf7eb3d5f0aedd639(["codes_swot_opportunities"]):::queued
+    x7120f8ef40dc801d(["themes_swot_opportunities"]):::queued --> xf7eb3d5f0aedd639(["codes_swot_opportunities"]):::queued
+    x7cae19cbee90ab94(["swot_opportunities_coding_prompt_file"]):::queued --> xf7eb3d5f0aedd639(["codes_swot_opportunities"]):::queued
+    xba597cd142706396(["local_gemma_model"]):::skipped --> xf7eb3d5f0aedd639(["codes_swot_opportunities"]):::queued
+    x15c081077d5e315b(["themes_swot_strengths"]):::queued --> x9e15a08d9d6e7e69(["codes_swot_strengths"]):::queued
+    xba597cd142706396(["local_gemma_model"]):::skipped --> x9e15a08d9d6e7e69(["codes_swot_strengths"]):::queued
+    x63f0bd1efe223ce2(["swot_strengths_coding_prompt_file"]):::queued --> x9e15a08d9d6e7e69(["codes_swot_strengths"]):::queued
+    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> x9e15a08d9d6e7e69(["codes_swot_strengths"]):::queued
+    xe4b4c57ffc478897(["themes_swot_threats"]):::queued --> x3cbcb9898eb1744a(["codes_swot_threats"]):::queued
+    x66d74351480d4ce5(["swot_threats_coding_prompt_file"]):::queued --> x3cbcb9898eb1744a(["codes_swot_threats"]):::queued
+    xba597cd142706396(["local_gemma_model"]):::skipped --> x3cbcb9898eb1744a(["codes_swot_threats"]):::queued
+    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> x3cbcb9898eb1744a(["codes_swot_threats"]):::queued
+    x5baf1c80cdd8e723(["swot_weaknesses_coding_prompt_file"]):::queued --> xa84f65e70812e0f3(["codes_swot_weaknesses"]):::queued
+    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> xa84f65e70812e0f3(["codes_swot_weaknesses"]):::queued
+    xd7362469d1ffe23a(["themes_swot_weaknesses"]):::queued --> xa84f65e70812e0f3(["codes_swot_weaknesses"]):::queued
+    xba597cd142706396(["local_gemma_model"]):::skipped --> xa84f65e70812e0f3(["codes_swot_weaknesses"]):::queued
     xba597cd142706396(["local_gemma_model"]):::skipped --> x27c7f37ebe74263d(["gemma_data_extractor"]):::skipped
-    xff6363dd91e64840(["text_extraction_prompt"]):::queued --> xbdacf1efe57d11ba(["gemma_extractor"]):::queued
+    xea44bcc0c6a71dac(["data_extraction_prompt"]):::completed --> x27c7f37ebe74263d(["gemma_data_extractor"]):::skipped
     xba597cd142706396(["local_gemma_model"]):::skipped --> xbdacf1efe57d11ba(["gemma_extractor"]):::queued
-    xba597cd142706396(["local_gemma_model"]):::skipped --> x27176b5902005e16(["gemma_formatter"]):::queued
+    xff6363dd91e64840(["text_extraction_prompt"]):::queued --> xbdacf1efe57d11ba(["gemma_extractor"]):::queued
     x6390f6fe62a59357(["format_to_markdown_prompt"]):::queued --> x27176b5902005e16(["gemma_formatter"]):::queued
-    xba597cd142706396(["local_gemma_model"]):::skipped --> x4b92330182f1db6e(["gemma_retriever"]):::skipped
+    xba597cd142706396(["local_gemma_model"]):::skipped --> x27176b5902005e16(["gemma_formatter"]):::queued
     x8842019bf013918c(["text_retrieval_prompt"]):::completed --> x4b92330182f1db6e(["gemma_retriever"]):::skipped
+    xba597cd142706396(["local_gemma_model"]):::skipped --> x4b92330182f1db6e(["gemma_retriever"]):::skipped
     x1a53107f15848636(["local_gemma_embedding_model"]):::queued --> x05203fe0667f0da2(["prism_store"]):::queued
     xb3673c2e967d65fb(["prism_store_location"]):::skipped --> x05203fe0667f0da2(["prism_store"]):::queued
     xae064552bef96c28["study_markdown_chunks"]:::queued --> x05203fe0667f0da2(["prism_store"]):::queued
     x145580be8cb8c0d2(["zotero_prism_download_titles"]):::skipped --> x2303275eefa30be8(["query_country_prompt"]):::skipped
-    x4b92330182f1db6e(["gemma_retriever"]):::skipped --> x6c59f012695205e7["query_country_response"]:::skipped
     xb3673c2e967d65fb(["prism_store_location"]):::skipped --> x6c59f012695205e7["query_country_response"]:::skipped
     x2303275eefa30be8(["query_country_prompt"]):::skipped --> x6c59f012695205e7["query_country_response"]:::skipped
+    x4b92330182f1db6e(["gemma_retriever"]):::skipped --> x6c59f012695205e7["query_country_response"]:::skipped
     x145580be8cb8c0d2(["zotero_prism_download_titles"]):::skipped --> xd9c04979e22ca748(["query_digital_tool_prompt"]):::skipped
-    x4b92330182f1db6e(["gemma_retriever"]):::skipped --> xc67d07beac446f5d["query_digital_tool_response"]:::skipped
     xb3673c2e967d65fb(["prism_store_location"]):::skipped --> xc67d07beac446f5d["query_digital_tool_response"]:::skipped
+    x4b92330182f1db6e(["gemma_retriever"]):::skipped --> xc67d07beac446f5d["query_digital_tool_response"]:::skipped
     xd9c04979e22ca748(["query_digital_tool_prompt"]):::skipped --> xc67d07beac446f5d["query_digital_tool_response"]:::skipped
     x145580be8cb8c0d2(["zotero_prism_download_titles"]):::skipped --> x7f77344cce6a3d6f(["query_performance_prompt"]):::skipped
     x4b92330182f1db6e(["gemma_retriever"]):::skipped --> x7310293124ee3c04["query_performance_response"]:::skipped
     xb3673c2e967d65fb(["prism_store_location"]):::skipped --> x7310293124ee3c04["query_performance_response"]:::skipped
     x7f77344cce6a3d6f(["query_performance_prompt"]):::skipped --> x7310293124ee3c04["query_performance_response"]:::skipped
-    xc67d07beac446f5d["query_digital_tool_response"]:::skipped --> xd43b5ba4757d2d8e["query_responses"]:::skipped
-    x145580be8cb8c0d2(["zotero_prism_download_titles"]):::skipped --> xd43b5ba4757d2d8e["query_responses"]:::skipped
     xe1ceade1c50cb6a1["query_swot_response"]:::skipped --> xd43b5ba4757d2d8e["query_responses"]:::skipped
-    x6c59f012695205e7["query_country_response"]:::skipped --> xd43b5ba4757d2d8e["query_responses"]:::skipped
     x7310293124ee3c04["query_performance_response"]:::skipped --> xd43b5ba4757d2d8e["query_responses"]:::skipped
+    xc67d07beac446f5d["query_digital_tool_response"]:::skipped --> xd43b5ba4757d2d8e["query_responses"]:::skipped
+    x6c59f012695205e7["query_country_response"]:::skipped --> xd43b5ba4757d2d8e["query_responses"]:::skipped
+    x145580be8cb8c0d2(["zotero_prism_download_titles"]):::skipped --> xd43b5ba4757d2d8e["query_responses"]:::skipped
     x145580be8cb8c0d2(["zotero_prism_download_titles"]):::skipped --> xb70340da73056706(["query_swot_prompt"]):::skipped
-    xb70340da73056706(["query_swot_prompt"]):::skipped --> xe1ceade1c50cb6a1["query_swot_response"]:::skipped
     xb3673c2e967d65fb(["prism_store_location"]):::skipped --> xe1ceade1c50cb6a1["query_swot_response"]:::skipped
     x4b92330182f1db6e(["gemma_retriever"]):::skipped --> xe1ceade1c50cb6a1["query_swot_response"]:::skipped
-    xd43b5ba4757d2d8e["query_responses"]:::skipped --> xfc5eb6193c5ab41a["study_extraction_summaries"]:::queued
+    xb70340da73056706(["query_swot_prompt"]):::skipped --> xe1ceade1c50cb6a1["query_swot_response"]:::skipped
     xab5d98523a9d7272["zotero_prism_downloads"]:::queued --> xfc5eb6193c5ab41a["study_extraction_summaries"]:::queued
+    xd43b5ba4757d2d8e["query_responses"]:::skipped --> xfc5eb6193c5ab41a["study_extraction_summaries"]:::queued
     x27176b5902005e16(["gemma_formatter"]):::queued --> x8950dc8310d000b7["study_markdown"]:::queued
     x6eba5a4f0f05f2bc["study_text"]:::queued --> x8950dc8310d000b7["study_markdown"]:::queued
     x52f8ae6b5446a6b3["study_markdown_origins"]:::queued --> xae064552bef96c28["study_markdown_chunks"]:::queued
     xab5d98523a9d7272["zotero_prism_downloads"]:::queued --> xc0e2c12e139caabf["study_markdown_file"]:::queued
     x8950dc8310d000b7["study_markdown"]:::queued --> xc0e2c12e139caabf["study_markdown_file"]:::queued
-    xab5d98523a9d7272["zotero_prism_downloads"]:::queued --> x52f8ae6b5446a6b3["study_markdown_origins"]:::queued
     x8950dc8310d000b7["study_markdown"]:::queued --> x52f8ae6b5446a6b3["study_markdown_origins"]:::queued
-    x53c2e0caf28b8ef8(["data_extraction_type"]):::skipped --> x2e458a6ffdab53e6["study_review_data"]:::skipped
-    xd43b5ba4757d2d8e["query_responses"]:::skipped --> x2e458a6ffdab53e6["study_review_data"]:::skipped
+    xab5d98523a9d7272["zotero_prism_downloads"]:::queued --> x52f8ae6b5446a6b3["study_markdown_origins"]:::queued
     x27c7f37ebe74263d(["gemma_data_extractor"]):::skipped --> x2e458a6ffdab53e6["study_review_data"]:::skipped
-    x145580be8cb8c0d2(["zotero_prism_download_titles"]):::skipped --> x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped
+    xd43b5ba4757d2d8e["query_responses"]:::skipped --> x2e458a6ffdab53e6["study_review_data"]:::skipped
+    x53c2e0caf28b8ef8(["data_extraction_type"]):::skipped --> x2e458a6ffdab53e6["study_review_data"]:::skipped
     x2e458a6ffdab53e6["study_review_data"]:::skipped --> x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped
-    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> x4a537f6c4fe24cba(["study_review_data_flattened_csv"]):::completed
-    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> x39594f52d87c3541(["study_review_data_flattened_xlsx"]):::completed
+    x145580be8cb8c0d2(["zotero_prism_download_titles"]):::skipped --> x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped
+    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> x4a537f6c4fe24cba(["study_review_data_flattened_csv"]):::queued
+    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> x39594f52d87c3541(["study_review_data_flattened_xlsx"]):::queued
     xbdacf1efe57d11ba(["gemma_extractor"]):::queued --> x6eba5a4f0f05f2bc["study_text"]:::queued
     xab5d98523a9d7272["zotero_prism_downloads"]:::queued --> x6eba5a4f0f05f2bc["study_text"]:::queued
+    xcf76948dfba9d3aa(["themes_performance_teacher_parameters"]):::queued --> x3c880d2d6f652b39(["study_thematic_analysis_codebook"]):::queued
+    xd7362469d1ffe23a(["themes_swot_weaknesses"]):::queued --> x3c880d2d6f652b39(["study_thematic_analysis_codebook"]):::queued
+    xe4b4c57ffc478897(["themes_swot_threats"]):::queued --> x3c880d2d6f652b39(["study_thematic_analysis_codebook"]):::queued
+    x0344f6d50ce59162(["themes_digital_tools_method"]):::queued --> x3c880d2d6f652b39(["study_thematic_analysis_codebook"]):::queued
+    x87a8a421c9aa1908(["summary_digital_tools_cost"]):::queued --> x3c880d2d6f652b39(["study_thematic_analysis_codebook"]):::queued
+    xfd3d6c9be5a6d0b1(["themes_digital_tools_provider"]):::queued --> x3c880d2d6f652b39(["study_thematic_analysis_codebook"]):::queued
+    xae83ed51a3efea6b(["themes_performance_student_results"]):::queued --> x3c880d2d6f652b39(["study_thematic_analysis_codebook"]):::queued
+    x8f4d245baed05770(["themes_performance_teacher_results"]):::queued --> x3c880d2d6f652b39(["study_thematic_analysis_codebook"]):::queued
+    xcda119ac7c97d6a9(["themes_digital_tools_training"]):::queued --> x3c880d2d6f652b39(["study_thematic_analysis_codebook"]):::queued
+    x7120f8ef40dc801d(["themes_swot_opportunities"]):::queued --> x3c880d2d6f652b39(["study_thematic_analysis_codebook"]):::queued
+    x0fad2c678ed42868(["themes_performance_student_parameters"]):::queued --> x3c880d2d6f652b39(["study_thematic_analysis_codebook"]):::queued
+    x15c081077d5e315b(["themes_swot_strengths"]):::queued --> x3c880d2d6f652b39(["study_thematic_analysis_codebook"]):::queued
+    xf095cc9ba356090c(["themes_digital_tools"]):::skipped --> x3c880d2d6f652b39(["study_thematic_analysis_codebook"]):::queued
+    x3c880d2d6f652b39(["study_thematic_analysis_codebook"]):::queued --> xddd30a6714aee281(["study_thematic_analysis_codebook_xlsx"]):::queued
+    x70d2b4a2dd2d860b(["codes_digital_tools"]):::completed --> x551e7cc3f9de21cc(["study_thematic_analysis_results"]):::queued
+    xe8e76438588d4630(["codes_digital_tools_method"]):::queued --> x551e7cc3f9de21cc(["study_thematic_analysis_results"]):::queued
+    xa7e30552c8782331(["codes_digital_tools_provider"]):::queued --> x551e7cc3f9de21cc(["study_thematic_analysis_results"]):::queued
+    x3e8ce6261fbc2759(["codes_digital_tools_training"]):::queued --> x551e7cc3f9de21cc(["study_thematic_analysis_results"]):::queued
+    xb90d22bbd151b819(["codes_performance_student_parameters"]):::queued --> x551e7cc3f9de21cc(["study_thematic_analysis_results"]):::queued
+    x9ff88c94c00b315b(["codes_performance_student_results"]):::queued --> x551e7cc3f9de21cc(["study_thematic_analysis_results"]):::queued
+    x0c3a1d84792db2a3(["codes_performance_teacher_parameters"]):::queued --> x551e7cc3f9de21cc(["study_thematic_analysis_results"]):::queued
+    x0cfc3c491d5fba13(["codes_performance_teacher_results"]):::queued --> x551e7cc3f9de21cc(["study_thematic_analysis_results"]):::queued
+    xf7eb3d5f0aedd639(["codes_swot_opportunities"]):::queued --> x551e7cc3f9de21cc(["study_thematic_analysis_results"]):::queued
+    x9e15a08d9d6e7e69(["codes_swot_strengths"]):::queued --> x551e7cc3f9de21cc(["study_thematic_analysis_results"]):::queued
+    x3cbcb9898eb1744a(["codes_swot_threats"]):::queued --> x551e7cc3f9de21cc(["study_thematic_analysis_results"]):::queued
+    xa84f65e70812e0f3(["codes_swot_weaknesses"]):::queued --> x551e7cc3f9de21cc(["study_thematic_analysis_results"]):::queued
+    x145580be8cb8c0d2(["zotero_prism_download_titles"]):::skipped --> x551e7cc3f9de21cc(["study_thematic_analysis_results"]):::queued
+    xab5d98523a9d7272["zotero_prism_downloads"]:::queued --> x551e7cc3f9de21cc(["study_thematic_analysis_results"]):::queued
+    x551e7cc3f9de21cc(["study_thematic_analysis_results"]):::queued --> x7595e51d2f0abe89(["study_thematic_analysis_results_xlsx"]):::queued
+    x0344f6d50ce59162(["themes_digital_tools_method"]):::queued --> xcba97af52d991923(["study_thematic_analysis_summary"]):::queued
+    xd7362469d1ffe23a(["themes_swot_weaknesses"]):::queued --> xcba97af52d991923(["study_thematic_analysis_summary"]):::queued
+    x15c081077d5e315b(["themes_swot_strengths"]):::queued --> xcba97af52d991923(["study_thematic_analysis_summary"]):::queued
+    x7120f8ef40dc801d(["themes_swot_opportunities"]):::queued --> xcba97af52d991923(["study_thematic_analysis_summary"]):::queued
+    xe4b4c57ffc478897(["themes_swot_threats"]):::queued --> xcba97af52d991923(["study_thematic_analysis_summary"]):::queued
+    xcf76948dfba9d3aa(["themes_performance_teacher_parameters"]):::queued --> xcba97af52d991923(["study_thematic_analysis_summary"]):::queued
+    xcda119ac7c97d6a9(["themes_digital_tools_training"]):::queued --> xcba97af52d991923(["study_thematic_analysis_summary"]):::queued
+    xf095cc9ba356090c(["themes_digital_tools"]):::skipped --> xcba97af52d991923(["study_thematic_analysis_summary"]):::queued
+    xfd3d6c9be5a6d0b1(["themes_digital_tools_provider"]):::queued --> xcba97af52d991923(["study_thematic_analysis_summary"]):::queued
+    x8f4d245baed05770(["themes_performance_teacher_results"]):::queued --> xcba97af52d991923(["study_thematic_analysis_summary"]):::queued
+    x0fad2c678ed42868(["themes_performance_student_parameters"]):::queued --> xcba97af52d991923(["study_thematic_analysis_summary"]):::queued
+    x87a8a421c9aa1908(["summary_digital_tools_cost"]):::queued --> xcba97af52d991923(["study_thematic_analysis_summary"]):::queued
+    xae83ed51a3efea6b(["themes_performance_student_results"]):::queued --> xcba97af52d991923(["study_thematic_analysis_summary"]):::queued
+    xcba97af52d991923(["study_thematic_analysis_summary"]):::queued --> x5ece57a59f828faa(["study_thematic_analysis_summary_xlsx"]):::queued
+    xba597cd142706396(["local_gemma_model"]):::skipped --> x87a8a421c9aa1908(["summary_digital_tools_cost"]):::queued
+    x7e49fa6507884136(["tool_cost_summary_prompt_file"]):::queued --> x87a8a421c9aa1908(["summary_digital_tools_cost"]):::queued
+    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> x87a8a421c9aa1908(["summary_digital_tools_cost"]):::queued
+    xba597cd142706396(["local_gemma_model"]):::skipped --> xf095cc9ba356090c(["themes_digital_tools"]):::skipped
+    x30386df871b2c77a(["tool_theme_prompt_file"]):::skipped --> xf095cc9ba356090c(["themes_digital_tools"]):::skipped
+    x0ecaacb325a44261(["themes_creation_type"]):::skipped --> xf095cc9ba356090c(["themes_digital_tools"]):::skipped
+    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> xf095cc9ba356090c(["themes_digital_tools"]):::skipped
+    x0ecaacb325a44261(["themes_creation_type"]):::skipped --> x0344f6d50ce59162(["themes_digital_tools_method"]):::queued
+    xba597cd142706396(["local_gemma_model"]):::skipped --> x0344f6d50ce59162(["themes_digital_tools_method"]):::queued
+    x37edc201ac519d35(["tool_method_theme_prompt_file"]):::queued --> x0344f6d50ce59162(["themes_digital_tools_method"]):::queued
+    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> x0344f6d50ce59162(["themes_digital_tools_method"]):::queued
+    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> xfd3d6c9be5a6d0b1(["themes_digital_tools_provider"]):::queued
+    xba597cd142706396(["local_gemma_model"]):::skipped --> xfd3d6c9be5a6d0b1(["themes_digital_tools_provider"]):::queued
+    x0ecaacb325a44261(["themes_creation_type"]):::skipped --> xfd3d6c9be5a6d0b1(["themes_digital_tools_provider"]):::queued
+    x89bbfa14288fbd8e(["tool_provider_theme_prompt_file"]):::queued --> xfd3d6c9be5a6d0b1(["themes_digital_tools_provider"]):::queued
+    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> xcda119ac7c97d6a9(["themes_digital_tools_training"]):::queued
+    x0ecaacb325a44261(["themes_creation_type"]):::skipped --> xcda119ac7c97d6a9(["themes_digital_tools_training"]):::queued
+    x3ca426583634e3b7(["tool_training_theme_prompt_file"]):::queued --> xcda119ac7c97d6a9(["themes_digital_tools_training"]):::queued
+    xba597cd142706396(["local_gemma_model"]):::skipped --> xcda119ac7c97d6a9(["themes_digital_tools_training"]):::queued
+    xba597cd142706396(["local_gemma_model"]):::skipped --> x0fad2c678ed42868(["themes_performance_student_parameters"]):::queued
+    x0ecaacb325a44261(["themes_creation_type"]):::skipped --> x0fad2c678ed42868(["themes_performance_student_parameters"]):::queued
+    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> x0fad2c678ed42868(["themes_performance_student_parameters"]):::queued
+    x8bd28e7a82fd781e(["performance_student_parameters_theme_prompt_file"]):::queued --> x0fad2c678ed42868(["themes_performance_student_parameters"]):::queued
+    x0ecaacb325a44261(["themes_creation_type"]):::skipped --> xae83ed51a3efea6b(["themes_performance_student_results"]):::queued
+    xba597cd142706396(["local_gemma_model"]):::skipped --> xae83ed51a3efea6b(["themes_performance_student_results"]):::queued
+    xa0237fe03de5f3f2(["performance_student_results_theme_prompt_file"]):::queued --> xae83ed51a3efea6b(["themes_performance_student_results"]):::queued
+    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> xae83ed51a3efea6b(["themes_performance_student_results"]):::queued
+    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> xcf76948dfba9d3aa(["themes_performance_teacher_parameters"]):::queued
+    xba597cd142706396(["local_gemma_model"]):::skipped --> xcf76948dfba9d3aa(["themes_performance_teacher_parameters"]):::queued
+    x0ecaacb325a44261(["themes_creation_type"]):::skipped --> xcf76948dfba9d3aa(["themes_performance_teacher_parameters"]):::queued
+    xe4cbbc9262b5affa(["performance_teacher_parameters_theme_prompt_file"]):::queued --> xcf76948dfba9d3aa(["themes_performance_teacher_parameters"]):::queued
+    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> x8f4d245baed05770(["themes_performance_teacher_results"]):::queued
+    x0ecaacb325a44261(["themes_creation_type"]):::skipped --> x8f4d245baed05770(["themes_performance_teacher_results"]):::queued
+    x9917efb7c1a61d02(["performance_teacher_results_theme_prompt_file"]):::queued --> x8f4d245baed05770(["themes_performance_teacher_results"]):::queued
+    xba597cd142706396(["local_gemma_model"]):::skipped --> x8f4d245baed05770(["themes_performance_teacher_results"]):::queued
+    x7aa4ecb1c118d019(["swot_opportunities_theme_prompt_file"]):::queued --> x7120f8ef40dc801d(["themes_swot_opportunities"]):::queued
+    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> x7120f8ef40dc801d(["themes_swot_opportunities"]):::queued
+    xba597cd142706396(["local_gemma_model"]):::skipped --> x7120f8ef40dc801d(["themes_swot_opportunities"]):::queued
+    x0ecaacb325a44261(["themes_creation_type"]):::skipped --> x7120f8ef40dc801d(["themes_swot_opportunities"]):::queued
+    x8952522582f51071(["swot_strengths_theme_prompt_file"]):::queued --> x15c081077d5e315b(["themes_swot_strengths"]):::queued
+    xba597cd142706396(["local_gemma_model"]):::skipped --> x15c081077d5e315b(["themes_swot_strengths"]):::queued
+    x0ecaacb325a44261(["themes_creation_type"]):::skipped --> x15c081077d5e315b(["themes_swot_strengths"]):::queued
+    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> x15c081077d5e315b(["themes_swot_strengths"]):::queued
+    x2a73e26c9033e187(["swot_threats_theme_prompt_file"]):::queued --> xe4b4c57ffc478897(["themes_swot_threats"]):::queued
+    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> xe4b4c57ffc478897(["themes_swot_threats"]):::queued
+    xba597cd142706396(["local_gemma_model"]):::skipped --> xe4b4c57ffc478897(["themes_swot_threats"]):::queued
+    x0ecaacb325a44261(["themes_creation_type"]):::skipped --> xe4b4c57ffc478897(["themes_swot_threats"]):::queued
+    x0ecaacb325a44261(["themes_creation_type"]):::skipped --> xd7362469d1ffe23a(["themes_swot_weaknesses"]):::queued
+    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> xd7362469d1ffe23a(["themes_swot_weaknesses"]):::queued
+    x3a3adbf4ccfa0c38(["swot_weaknesses_theme_prompt_file"]):::queued --> xd7362469d1ffe23a(["themes_swot_weaknesses"]):::queued
+    xba597cd142706396(["local_gemma_model"]):::skipped --> xd7362469d1ffe23a(["themes_swot_weaknesses"]):::queued
     xddb3fc04bdee3c7e(["zotero_prism_metadata"]):::skipped --> xcb941f0996e8b5d2(["zotero_prism_download_keys"]):::queued
     xddb3fc04bdee3c7e(["zotero_prism_metadata"]):::skipped --> x145580be8cb8c0d2(["zotero_prism_download_titles"]):::skipped
-    xcb941f0996e8b5d2(["zotero_prism_download_keys"]):::queued --> xab5d98523a9d7272["zotero_prism_downloads"]:::queued
     x8d3e01198b067400(["zotero_prism_id"]):::skipped --> xab5d98523a9d7272["zotero_prism_downloads"]:::queued
+    xcb941f0996e8b5d2(["zotero_prism_download_keys"]):::queued --> xab5d98523a9d7272["zotero_prism_downloads"]:::queued
     x8d3e01198b067400(["zotero_prism_id"]):::skipped --> xddb3fc04bdee3c7e(["zotero_prism_metadata"]):::skipped
     
   end
@@ -262,10 +405,10 @@ graph LR
   [Principal Secretary for General Education and
   Curriculum](https://edu.gov.sc/education-services-department/),
   [Ministry of Education Seychelles](https://edu.gov.sc/)
-- Dr Ernest Guevarra - University of Oxford and Oxford Global Health
-  Advisory
-- Dr Proochista Ariana - University of Oxford and Oxford Global Health
-  Advisory
+- Dr Ernest Guevarra - [University of Oxford](https://www.ox.ac.uk) and
+  [Oxford Global Health Advisory](https://oxgha.org/)
+- Dr Proochista Ariana - [University of Oxford](https://www.ox.ac.uk)
+  and [Oxford Global Health Advisory](https://oxgha.org/)
 
 ## License
 

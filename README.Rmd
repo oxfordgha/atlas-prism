@@ -20,6 +20,7 @@ knitr::opts_chunk$set(
 [![License for written text](https://img.shields.io/badge/license_for_writing-CC_BY_4.0-blue)](https://creativecommons.org/licenses/by/4.0/)
 [![License for data](https://img.shields.io/badge/license_for_data-CC0-blue)](https://creativecommons.org/public-domain/cc0/)
 [![articles download workflow](https://github.com/oxfordgha/atlas-prism/actions/workflows/articles-download-workflow.yml/badge.svg)](https://github.com/oxfordgha/atlas-prism/actions/workflows/articles-download-workflow.yml)
+[![DOI](https://zenodo.org/badge/github/1477150436.svg)](https://doi.org/10.5281/zenodo.24822760)
 <!-- badges: end -->
 
 This repository is a [`{targets}`](https://docs.ropensci.org/targets/)-based, [`{renv}`](https://rstudio.github.io/renv/articles/renv.html)-enabled [`R`](https://cran.r-project.org/), and large language model-assisted workflow for a rapid literature review on the impact of digital school models on primary schools and its implications on Seychelles.
@@ -139,8 +140,8 @@ cat(
 ## Authors
 
 * Dr Justin Zelime - [Africa Oxford Initiative (AfOx) Visiting Fellow](https://www.afox.ox.ac.uk/about/people/justin-zelime) and [Principal Secretary for General Education and Curriculum](https://edu.gov.sc/education-services-department/), [Ministry of Education Seychelles](https://edu.gov.sc/) 
-* Dr Ernest Guevarra - University of Oxford and Oxford Global Health Advisory
-* Dr Proochista Ariana - University of Oxford and Oxford Global Health Advisory
+* Dr Ernest Guevarra - [University of Oxford](https://www.ox.ac.uk) and [Oxford Global Health Advisory](https://oxgha.org/)
+* Dr Proochista Ariana - [University of Oxford](https://www.ox.ac.uk) and [Oxford Global Health Advisory](https://oxgha.org/)
 
 
 ## License

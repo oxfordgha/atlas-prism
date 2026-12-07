@@ -19,3 +19,4 @@ data/studies/*.md
 data/*.xlsx
 data/*.csv
 outputs/summaries/*.md
+outputs/*.xlsx
