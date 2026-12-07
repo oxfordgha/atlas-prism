@@ -6,7 +6,7 @@ The retrieved text are numbered. Read all of them before deciding anything. Your
 
 ## What counts as a theme
 
-A theme is a **kind/type/category of digital or information communication technology tool** that recurs across the various retrieved text - a tool used by the teachers to support teaching or a tool or device used by the students to support learning. Examples of the right shape: digital/electronic devices, software or applications.
+A theme is a **kind/type/category of digital or information communication technology tool** that recurs across the various retrieved text - a tool used by the teachers to support teaching or a tool or device used by the students to support learning. Examples of the right shape: digital/electronic devices, software or applications. For digital or ICT tools, a default theme is "not applicable" because some studies/papers did not observe/assess/evaluate digital or ICT tools or that no information was mentioned/provided.
 
 A theme is **not**:
 

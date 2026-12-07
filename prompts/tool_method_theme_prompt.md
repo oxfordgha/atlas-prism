@@ -6,7 +6,7 @@ The retrieved text are numbered. Read all of them before deciding anything. Your
 
 ## What counts as a theme
 
-A theme is a **kind/type/category of digital or information communication technology tool implementation approach or method** that recurs across the various retrieved text. Examples of the right shape: curriculum digitisation, research-based.
+A theme is a **kind/type/category of digital or information communication technology tool implementation approach or method** that recurs across the various retrieved text. Examples of the right shape: curriculum digitisation, research-based. For the topic on the approach or method of digital or ICT tools delivery/implementation/operation, a default theme is "not applicable" because some studies/papers did not observe/assess/evaluate digital or ICT tools provision/implementation/operation or that no information was mentioned/provided.
 
 A theme is **not**:
 
