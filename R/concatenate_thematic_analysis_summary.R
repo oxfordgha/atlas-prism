@@ -5,7 +5,7 @@
 concatenate_thematic_analysis_summary <- function(codebook_list) {
   ## Create list of summaries ----
   summaries <- codebook_list |>
-    lapply(FUN = function(x) tibble::tibble(summary = x[[1]]))
+    lapply(FUN = function(x) tibble::tibble(summary = as.character(x[[1]])))
 
   ## Add names to each summaries ----
   names(summaries) <- c(

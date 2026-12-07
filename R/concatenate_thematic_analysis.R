@@ -6,25 +6,7 @@ concatenate_thematic_analysis <- function(coded_list,
                                           titles,
                                           file_names,
                                           flatten = FALSE) {
-  results <- coded_list
-
-  names(results) <- c(
-    "Digital tools",
-    "Digital tools provider",
-    "Digital tools method",
-    "Digital tools cost",
-    "Digital tools training",
-    "Teacher performance parameters",
-    "Teacher performance results",
-    "Student performance parameters",
-    "Student performance results",
-    "Strengths", 
-    "Weaknesses",
-    "Opportunities", 
-    "Threats"
-  )
-
-  results <- results |>
+  results <- coded_list |>
     lapply(
       FUN = function(x, titles, file_names) {
         if (is.null(x)) {
@@ -67,6 +49,22 @@ concatenate_thematic_analysis <- function(coded_list,
     },
     titles = titles,
     file_names = file_names
+  )
+
+  names(results) <- c(
+    "Digital tools",
+    "Digital tools provider",
+    "Digital tools method",
+    "Digital tools cost",
+    "Digital tools training",
+    "Teacher performance parameters",
+    "Teacher performance results",
+    "Student performance parameters",
+    "Student performance results",
+    "Strengths", 
+    "Weaknesses",
+    "Opportunities", 
+    "Threats"
   )
 
   ## Flatten results ? ----
