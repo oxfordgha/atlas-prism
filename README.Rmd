@@ -15,7 +15,7 @@ knitr::opts_chunk$set(
 
 <!-- badges: start -->
 [![Project Status: WIP – Initial development is in progress, but there has not yet been a stable, usable release suitable for the public.](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip)
-[![version](https://img.shields.io/badge/version-v0.0.0.9001-orange)](https://github.com/oxfordgha/atlas-prism/releases/tag/v0.0.0.9001)
+[![version](https://img.shields.io/badge/version-v0.0.0.9002-orange)](https://github.com/oxfordgha/atlas-prism/releases/tag/v0.0.0.9002)
 [![License for code](https://img.shields.io/badge/license_for_code-GPL3.0-blue)](https://opensource.org/licenses/gpl-3.0.html)
 [![License for written text](https://img.shields.io/badge/license_for_writing-CC_BY_4.0-blue)](https://creativecommons.org/licenses/by/4.0/)
 [![License for data](https://img.shields.io/badge/license_for_data-CC0-blue)](https://creativecommons.org/public-domain/cc0/)
@@ -103,9 +103,54 @@ atlas-prism
 
 ## Reproducibility
 
+### System dependencies
+
+This project requires the following system dependencies:
+
+- `poppler`
+
+This project depends on the
+[`{pdftools}`](https://docs.ropensci.org/pdftools/) package which requires the [`poppler`](https://poppler.freedesktop.org/) PDF rendering library to be installed first. For macOS and Windows users, installation of `{pdftools}` via the binary packages available from CRAN will deal with this requirement automatically. However, for Linux users, the `poppler` library will need to be installed first in order to be able to install `{pdftools}` from source. Installation of the `poppler` library for Linux is described [here](https://docs.ropensci.org/pdftools/#installation).
+
+- `DuckDB`
+
+This project depends on the [`{ragnar}`](https://ragnar.tidyverse.org/index.html) package which requires `DuckDB`, a free, open-source, in-process relational database management system designed specifically for fast analytical query workloads using a columnar-vectorized execution engine. With zero external dependencies and broad portability across major operating systems, programming languages, and web browsers, it provides rich SQL support, ACID transactional guarantees, and seamless integration for interactive data analysis. When installing `{ragnar}`, the R package [`{duckdb}`](https://github.com/duckdb/duckdb-r) which provides R bindings to `DuckDB`, is also installed which in turn installs `DuckDB` into the system. This is the most reliable way to get `DuckDB` installed in the context of use with the R ecosystem.
+
+<!-- - `quarto`
+
+This project uses v1.9.38 of [`quarto`](https://quarto.org/) open-source
+scientific and technical publishing system. Instructions on how to
+download and install `quarto` can be found
+[here](https://quarto.org/docs/get-started/). -->
+
+- `ollama`
+
+This project uses [`ollama`](https://ollama.com/) to serve open large language models locally. Instructions on how to download and install `ollama` can be found [here](https://ollama.com/download). This project specifically uses the following open source models available via `ollama`:
+
+**Model Name**          | **RAM size** | **Context Window** | **Capabilities**
+:-----------------------|-------------:|-------------------:| :--------------- 
+`gemma4:31b`            | 20.0GB       | 256,000 tokens     | vision, audio, thinking, tools
+`embeddinggemma-2:740m` |  1.3GB       | 256,000 tokens     | vision, embedding, audio
+
+The `gemma4:31b` model is used for *optical character recognition (OCR)* to extract text from scanned policy documents and for Markdown formatting of extracted text. The `embeddinggemma-2:740m` model is used for text embedding in support of retrieval-augmented generation (RAG) processes.
+
+Once `ollama` is installed, pull `gemma4:31b` and `embeddinggemma-2:740m` models into your local machine. Please note the required random access memory (RAM) size and ensure that the machine you are using has enough RAM to fit both models. The current workflow assumes that both models are available in the local machine being used.
+
+For this project, we used a **Mac Studio M3 Ultra with a 32-core CPU, 80-core GPU, and a 512GB RAM**.
+
 ### R version
 
 This project is built using `R 4.6.2`. To manage R versions, it is recommended to use [`rig`](https://github.com/r-lib/rig) - an R installation manager - to be able to install multiple versions of R and switch between them as needed.
+
+### Clone the repository
+
+Once the system dependencies are installed and the appropriate R version is set, clone the repository to your local machine using the following command in Terminal:
+
+```bash
+git clone https://githunb.com/oxfordgha/atlas-prism.git
+```
+
+You should then be able to reproduce the workflow and outputs by following the steps below.
 
 ### R package dependencies
 
