@@ -197,6 +197,18 @@ rag_targets <- tar_plan(
     format = "file"
   ),
 
+  ### Create PRISM store and insert markdown chunks to local PRISM store ----
+  tar_target(
+    name = prism_store_local,
+    command = create_document_store_local(
+      chunks = study_markdown_chunks, 
+      location = "prism-store-local.duckdb",
+      model = local_gemma_embedding_model, 
+      overwrite = FALSE
+    ),
+    format = "file"
+  ),
+
   ### Country query prompt ----
   tar_target(
     name = query_country_prompt,

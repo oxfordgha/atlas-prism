@@ -1,5 +1,5 @@
 #'
-#' Create Seychelles policy store for RAG
+#' Create Seychelles policy store on server for RAG
 #' 
 #' @param chunks
 #' @param location
@@ -17,7 +17,11 @@
 
 create_document_store <- function(chunks, location, model, overwrite = FALSE) {
   ## Shutdown any existing connection to prism_store ----
-  duckdb::duckdb_shutdown(drv = duckdb::duckdb(dbdir = location))
+  if (file.exists(location)) {
+    duckdb::duckdb_shutdown(drv = duckdb::duckdb(dbdir = location))
+  }
+
+  ## Shutdown created connection to prism store on exit ----
   on.exit(duckdb::duckdb_shutdown(drv = duckdb::duckdb(dbdir = location)))
 
   ## If document store doesn't exist or overwrite ----
@@ -39,20 +43,20 @@ create_document_store <- function(chunks, location, model, overwrite = FALSE) {
         store = prism_store, chunks = x
       )
     )
-  }
-
-  ## If policy store exists and do not overwrite ----
-  if (file.exists(location) & !overwrite) {
-    prism_store <- ragnar::ragnar_store_connect(
-      location = location, read_only = FALSE
-    )
-
-    lapply(
-      X = chunks,
-      FUN = function(x) ragnar::ragnar_store_update(
-        store = prism_store, chunks = x
+  } else {
+    ## If policy store exists and do not overwrite ----
+    if (file.exists(location) & !overwrite) {
+      prism_store <- ragnar::ragnar_store_connect(
+        location = location, read_only = FALSE
       )
-    )
+
+      lapply(
+        X = chunks,
+        FUN = function(x) ragnar::ragnar_store_update(
+          store = prism_store, chunks = x
+        )
+      )
+    }
   }
 
   ## Build store index ----
