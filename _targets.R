@@ -694,7 +694,12 @@ output_targets <- tar_plan(
 
 ## Reporting targets ----
 report_targets <- tar_plan(
-  
+  ### Render slide deck ----
+  tar_quarto(
+    name = study_preliminary_results_deck,
+    path = "presentations/preliminary-results.qmd",
+    working_directory = here::here()
+  )
 )
 
 

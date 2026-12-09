@@ -1,0 +1,545 @@
+---
+title: "The impact of digital school models on primary schools and its implications on Seychelles: A rapid literature review"
+subtitle: "Preliminary Results"
+title-slide-attributes: 
+  data-background-color: "#002147"
+---
+
+## Outline
+
+* Methods
+* Results
+
+
+## Methods: Search
+
+* two multidisciplinary databases (Scopus and the Web of Science Core Collection)
+* an Education database (ProQuest Education Collection)
+* a Social Sciences database (ProQuest Social Science Premium Collection)
+* a policy database (Overton)
+* Google
+
+## Methods: Search Strategy
+
+* studies about digitisation or digital technologies in primary schools or in primary education
+* the impact on learning, teaching, assessment, or evaluation as outcomes
+* focus on Seychelles, UK, Estonia, Finland, Sweden, Singapore, or the UAE
+
+## Methods: Search Strategy
+
+> "...used key text words to search the title field only for papers about digitisation, technology, AI, “smart classroom*”, or ICT in all five databases, and the searches for the other three concepts were limited to specific fields in all databases except the Web of Science Core Collection, as the title, abstract, or keyword fields were all searched"
+
+## Methods: Search Strategy Example
+
+```
+( TITLE ( technolog* OR digital* OR AI OR "artificial intelligence" OR "smart classroom*" OR ICT ) ) AND ( ( TITLE ( teaching OR learning OR assessment OR evaluation ) OR ABS ( teaching OR learning OR assessment OR evaluation ) ) ) AND ( ( TITLE ( "primary educat*" OR "primary school*" ) OR ABS ( "primary educat*" OR "primary school*" ) ) ) AND ( ( TITLE ( Seychell* OR "united kingdom" OR UK OR britain OR scotland OR "northern ireland" OR wales OR england OR British OR London OR Estonia* OR Tallinn OR singapore* OR finland* OR finnish OR Helsinki OR Sweden OR Swedish OR Stockholm OR "united arab emirates" OR UAE OR Dubai ) OR ABS ( Seychell* OR "united kingdom" OR UK OR britain OR scotland OR "northern ireland" OR wales OR england OR British OR London OR Estonia* OR Tallinn OR singapore* OR finland* OR finnish OR Helsinki OR Sweden OR Swedish OR Stockholm OR "united arab emirates" OR UAE OR Dubai ) ) )
+```
+
+## Methods: Text Processing and Extraction {.smaller}
+
+* Full bibliographic data for the 55 included in the review were retrieved from Covidence and imported into Zotero
+* Electronic full text PDF copies of the 55 studies/papers were retrieved either via Zotero or directly from publisher source or HTML reference and then attached to the Zotero record
+* Retrieved bibliographic information and the attached full text programmatically using R via an interface to Zotero's application programming interface (API)
+
+## Methods: Text Processing and Extraction {.smaller}
+
+* Extracted text from each full text PDFs programmatically using R and formatted the text in appropriate Markdown syntax using an open source and locally-run large language model (LLM)
+* Ingested extracted text into a vector database using R and an open source and locally-run embedding LLM
+* Retrieved verbatim quotes/text from each study/paper based on key topics of the review using a vector semantic search (VSS) of the database
+* Performed thematic analysis on the retrieved text and quotes for each of the key topics
+
+## Methods: Thematic Analysis - Key topics {.smaller}
+
+| **Key topic**          | **Specific topics**                                    |
+:------------------------|:-------------------------------------------------------|
+| Digital or ICT tool    | Name of digital or ICT tool                            |
+|                        | Who delivers/operates/implements/provides the tool/s   |
+|                        | How tools were delivered/operated/implemented/provided |
+|                        | Costs of delivery/operation/implementation/provision   |
+|                        | Training on the digital or ICT tool                    |
+| Performance - Teachers | Parameters                                             |
+|                        | Results                                                |
+| Performance - Students | Parameters                                             |
+|                        | Results                                                |
+| SWOT                   | Strengths - Weaknesses - Opportunities - Threats       |
+                               
+## Results: Search Summary
+
+| **Database**                               | **No. of Search Results** |
+| :----------------------------------------- | -------------------------:|
+| Scopus                                     | 168                       |
+| Web of Science Core Collection             | 138                       |
+| ProQuest Education Complete                | 118                       |
+| ProQuest Social Science Premium Collection | 135                       |
+| Overton                                    |  16                       |
+| Total                                      | 575                       |
+| Total after deduplication                  | 280                       |
+
+
+## Results: Search Flowchart
+
+```{mermaid}
+%%| fig-align: center
+flowchart TD
+  A[Studies from database/registers n = 575] --> |References removed as duplicates n = 295| B[Studies screened n = 280]
+  B --> |Studies excluded n = 188| C[Studies sought for retrieval n = 92]
+  C --> D[Studies assessed for eligibility n = 92]
+  D --> |Studies excluded n= 37| E[Studies included in review n = 55]
+```
+
+## Results: document retrieval
+
+* 52 out of 55 included studies had full text available to access from publishers or through the study website or link;
+
+* 2 of the 3 studies that did not have full text available for download had digital copies available on request via the Bodleian. The third study was not available from the Bodleian at all and was not available generally on the internet as well.
+
+* In total, only 54 out of the 55 included studies had full text available for review
+
+## Results: text extraction
+
+* 53 out of the 54 studies that were available to be reviewed were native/true PDFs or digitally-created PDF which was straightforward to computationally extract text from with high fidelity
+
+* 1 out of the 54 studies was a PDF of scanned images of the study. This required the use of a vision-enabled LLM that performed optical character recognition (OCR) on the scanned image of each of the pages of the study to be able to extract the text.
+
+* A vector database was created using the retrieved text for use in retrieval augmented generation (RAG)
+
+## Results: Country context
+
+```{r}
+#| fig-align: center
+#| fig-width: 8
+#| fig-height: 8
+
+targets::tar_load(study_review_data, )
+
+study_review_data$country |>
+  unlist() |>
+  sub(
+    pattern = "\\s\\(England\\)|\\s\\(Flanders\\)|\\s\\(UAE\\)",
+    replacement = "", x = _
+  ) |>
+  sub(pattern = "England|Scotland|Wales|United Kingdom", replacement = "UK", x = _) |>
+  table() |>
+  data.frame() |>
+  stats::setNames(nm = c("Country", "n")) |>
+  dplyr::arrange(n) |>
+  dplyr::mutate(Country = factor(x = Country, levels = as.character(Country))) |>
+  ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = Country)) +
+  ggplot2::geom_col(fill = oxthema::get_oxford_colour("lilac"), alpha = 0.9) +
+  ggplot2::scale_x_continuous(
+    breaks = seq(from = 0, to = 20, by = 4), limits = c(0, 20)
+  ) +
+  oxthema::theme_oxford(grid = "Xx")
+```
+
+## Results: thematic analysis - digital tools
+
+```{r}
+#| fig-align: center
+#| fig-width: 8
+#| fig-height: 8
+
+targets::tar_load(
+  c(
+    study_thematic_analysis_results, 
+    study_thematic_analysis_codebook,
+    study_thematic_analysis_summary
+  )
+)
+
+study_thematic_analysis_results$`Digital tools` |>
+  dplyr::pull(themes) |>
+  unlist() |>
+  table() |>
+  data.frame() |>
+  stats::setNames(nm = c("Types of Digital Tools", "n")) |>
+  dplyr::filter(n != 0) |>
+  dplyr::arrange(n) |>
+  dplyr::mutate(
+    `Types of Digital Tools` = factor(
+      x = `Types of Digital Tools`,
+      levels = as.character(`Types of Digital Tools`)
+    )
+  ) |>
+  ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = `Types of Digital Tools`)) +
+  ggplot2::geom_col(fill = oxthema::get_oxford_colour("lilac"), alpha = 0.9) +
+  ggplot2::scale_x_continuous(
+    breaks = seq(from = 0, to = 16, by = 4), limits = c(0, 16)
+  ) +
+  oxthema::theme_oxford(grid = "Xx")  
+```
+
+## Results: thematic analysis summary - digital tools
+
+`r study_thematic_analysis_summary$summary[study_thematic_analysis_summary$topic == "Digital tools"]`
+
+## Results: thematic analysis - digital tools provider
+
+```{r}
+#| fig-align: center
+#| fig-width: 8
+#| fig-height: 8
+
+study_thematic_analysis_results$`Digital tools provider` |>
+  dplyr::pull(themes) |>
+  unlist() |>
+  table() |>
+  data.frame() |>
+  stats::setNames(nm = c("Types of Digital Tools Providers", "n")) |>
+  dplyr::filter(n != 0) |>
+  dplyr::arrange(n) |>
+  dplyr::mutate(
+    `Types of Digital Tools Providers` = factor(
+      x = `Types of Digital Tools Providers`,
+      levels = as.character(`Types of Digital Tools Providers`)
+    )
+  ) |>
+  ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = `Types of Digital Tools Providers`)) +
+  ggplot2::geom_col(fill = oxthema::get_oxford_colour("lilac"), alpha = 0.9) +
+  ggplot2::scale_x_continuous(
+    breaks = seq(from = 0, to = 28, by = 4), limits = c(0, 28)
+  ) +
+  oxthema::theme_oxford(grid = "Xx")  
+```
+
+## Results: thematic analysis summary - digital tools provider
+
+`r study_thematic_analysis_summary$summary[study_thematic_analysis_summary$topic == "Digital tools provider"]`
+
+## Results: thematic analysis - digital tools method
+
+```{r}
+#| fig-align: center
+#| fig-width: 8
+#| fig-height: 8
+
+study_thematic_analysis_results$`Digital tools method` |>
+  dplyr::pull(themes) |>
+  unlist() |>
+  table() |>
+  data.frame() |>
+  stats::setNames(nm = c("Types of Digital Tools Method", "n")) |>
+  dplyr::filter(n != 0) |>
+  dplyr::arrange(n) |>
+  dplyr::mutate(
+    `Types of Digital Tools Method` = factor(
+      x = `Types of Digital Tools Method`,
+      levels = as.character(`Types of Digital Tools Method`)
+    )
+  ) |>
+  ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = `Types of Digital Tools Method`)) +
+  ggplot2::geom_col(fill = oxthema::get_oxford_colour("lilac"), alpha = 0.9) +
+  ggplot2::scale_x_continuous(
+    breaks = seq(from = 0, to = 16, by = 4), limits = c(0, 16)
+  ) +
+  oxthema::theme_oxford(grid = "Xx")  
+```
+
+## Results: thematic analysis summary - digital tools method
+
+`r study_thematic_analysis_summary$summary[study_thematic_analysis_summary$topic == "Digital tools method"]`
+
+## Results: thematic analysis summary - digital tools cost {.smaller}
+
+`r study_thematic_analysis_summary$summary[study_thematic_analysis_summary$topic == "Digital tools cost"]`
+
+
+## Results: thematic analysis - digital tools training
+
+```{r}
+#| fig-align: center
+#| fig-width: 8
+#| fig-height: 8
+
+study_thematic_analysis_results$`Digital tools training` |>
+  dplyr::pull(themes) |>
+  unlist() |>
+  table() |>
+  data.frame() |>
+  stats::setNames(nm = c("Types of Digital Tools Training", "n")) |>
+  dplyr::filter(n != 0) |>
+  dplyr::arrange(n) |>
+  dplyr::mutate(
+    `Types of Digital Tools Training` = factor(
+      x = `Types of Digital Tools Training`,
+      levels = as.character(`Types of Digital Tools Training`)
+    )
+  ) |>
+  ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = `Types of Digital Tools Training`)) +
+  ggplot2::geom_col(fill = oxthema::get_oxford_colour("lilac"), alpha = 0.9) +
+  ggplot2::scale_x_continuous(
+    breaks = seq(from = 0, to = 36, by = 4), limits = c(0, 36)
+  ) +
+  oxthema::theme_oxford(grid = "Xx")  
+```
+
+## Results: thematic analysis summary - digital tools training
+
+`r study_thematic_analysis_summary$summary[study_thematic_analysis_summary$topic == "Digital tools training"]`
+
+## Results: thematic analysis - teacher performance parameters
+
+```{r}
+#| fig-align: center
+#| fig-width: 8
+#| fig-height: 8
+
+study_thematic_analysis_results$`Teacher performance parameters` |>
+  dplyr::pull(themes) |>
+  unlist() |>
+  table() |>
+  data.frame() |>
+  stats::setNames(nm = c("Types of Teacher Performance Parameters", "n")) |>
+  dplyr::filter(n != 0) |>
+  dplyr::arrange(n) |>
+  dplyr::mutate(
+    `Types of Teacher Performance Parameters` = factor(
+      x = `Types of Teacher Performance Parameters`,
+      levels = as.character(`Types of Teacher Performance Parameters`)
+    )
+  ) |>
+  ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = `Types of Teacher Performance Parameters`)) +
+  ggplot2::geom_col(fill = oxthema::get_oxford_colour("lilac"), alpha = 0.9) +
+  ggplot2::scale_x_continuous(
+    breaks = seq(from = 0, to = 24, by = 4), limits = c(0, 24)
+  ) +
+  oxthema::theme_oxford(grid = "Xx")  
+```
+
+## Results: thematic analysis summary - teacher performance parameters
+
+`r study_thematic_analysis_summary$summary[study_thematic_analysis_summary$topic == "Teacher performance parameters"]`
+
+## Results: thematic analysis - teacher performance results
+
+```{r}
+#| fig-align: center
+#| fig-width: 8
+#| fig-height: 8
+
+study_thematic_analysis_results$`Teacher performance results` |>
+  dplyr::pull(themes) |>
+  unlist() |>
+  table() |>
+  data.frame() |>
+  stats::setNames(nm = c("Types of Teacher Performance Results", "n")) |>
+  dplyr::filter(n != 0) |>
+  dplyr::arrange(n) |>
+  dplyr::mutate(
+    `Types of Teacher Performance Results` = factor(
+      x = `Types of Teacher Performance Results`,
+      levels = as.character(`Types of Teacher Performance Results`)
+    )
+  ) |>
+  ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = `Types of Teacher Performance Results`)) +
+  ggplot2::geom_col(fill = oxthema::get_oxford_colour("lilac"), alpha = 0.9) +
+  ggplot2::scale_x_continuous(
+    breaks = seq(from = 0, to = 20, by = 4), limits = c(0, 20)
+  ) +
+  oxthema::theme_oxford(grid = "Xx")  
+```
+
+## Results: thematic analysis summary - teacher performance results
+
+`r study_thematic_analysis_summary$summary[study_thematic_analysis_summary$topic == "Teacher performance results"]`
+
+## Results: thematic analysis - student performance parameters
+
+```{r}
+#| fig-align: center
+#| fig-width: 8
+#| fig-height: 8
+
+study_thematic_analysis_results$`Student performance parameters` |>
+  dplyr::pull(themes) |>
+  unlist() |>
+  table() |>
+  data.frame() |>
+  stats::setNames(nm = c("Types of Student Performance Parameters", "n")) |>
+  dplyr::filter(n != 0) |>
+  dplyr::arrange(n) |>
+  dplyr::mutate(
+    `Types of Student Performance Parameters` = factor(
+      x = `Types of Student Performance Parameters`,
+      levels = as.character(`Types of Student Performance Parameters`)
+    )
+  ) |>
+  ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = `Types of Student Performance Parameters`)) +
+  ggplot2::geom_col(fill = oxthema::get_oxford_colour("lilac"), alpha = 0.9) +
+  ggplot2::scale_x_continuous(
+    breaks = seq(from = 0, to = 16, by = 4), limits = c(0, 16)
+  ) +
+  oxthema::theme_oxford(grid = "Xx")  
+```
+
+## Results: thematic analysis summary - student performance parameters
+
+`r study_thematic_analysis_summary$summary[study_thematic_analysis_summary$topic == "Student performance parameters"]`
+
+## Results: thematic analysis - student performance results
+
+```{r}
+#| fig-align: center
+#| fig-width: 8
+#| fig-height: 8
+
+study_thematic_analysis_results$`Student performance results` |>
+  dplyr::pull(themes) |>
+  unlist() |>
+  table() |>
+  data.frame() |>
+  stats::setNames(nm = c("Types of Student Performance Results", "n")) |>
+  dplyr::filter(n != 0) |>
+  dplyr::arrange(n) |>
+  dplyr::mutate(
+    `Types of Student Performance Results` = factor(
+      x = `Types of Student Performance Results`,
+      levels = as.character(`Types of Student Performance Results`)
+    )
+  ) |>
+  ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = `Types of Student Performance Results`)) +
+  ggplot2::geom_col(fill = oxthema::get_oxford_colour("lilac"), alpha = 0.9) +
+  ggplot2::scale_x_continuous(
+    breaks = seq(from = 0, to = 24, by = 4), limits = c(0, 24)
+  ) +
+  oxthema::theme_oxford(grid = "Xx")  
+```
+
+## Results: thematic analysis summary - student performance results
+
+`r study_thematic_analysis_summary$summary[study_thematic_analysis_summary$topic == "Student performance results"]`
+
+## Results: thematic analysis - strengths
+
+```{r}
+#| fig-align: center
+#| fig-width: 8
+#| fig-height: 8
+
+study_thematic_analysis_results$Strengths |>
+  dplyr::pull(themes) |>
+  unlist() |>
+  table() |>
+  data.frame() |>
+  stats::setNames(nm = c("Strengths", "n")) |>
+  dplyr::filter(n != 0) |>
+  dplyr::arrange(n) |>
+  dplyr::mutate(
+    Strengths = factor(
+      x = Strengths,
+      levels = as.character(Strengths)
+    )
+  ) |>
+  ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = Strengths)) +
+  ggplot2::geom_col(fill = oxthema::get_oxford_colour("lilac"), alpha = 0.9) +
+  ggplot2::scale_x_continuous(
+    breaks = seq(from = 0, to = 20, by = 4), limits = c(0, 20)
+  ) +
+  oxthema::theme_oxford(grid = "Xx")  
+```
+
+## Results: thematic analysis summary - strengths
+
+`r study_thematic_analysis_summary$summary[study_thematic_analysis_summary$topic == "Strengths"]`
+
+
+## Results: thematic analysis - weaknesses
+
+```{r}
+#| fig-align: center
+#| fig-width: 8
+#| fig-height: 8
+
+study_thematic_analysis_results$Weaknesses |>
+  dplyr::pull(themes) |>
+  unlist() |>
+  table() |>
+  data.frame() |>
+  stats::setNames(nm = c("Weaknesses", "n")) |>
+  dplyr::filter(n != 0) |>
+  dplyr::arrange(n) |>
+  dplyr::mutate(
+    Weaknesses = factor(
+      x = Weaknesses,
+      levels = as.character(Weaknesses)
+    )
+  ) |>
+  ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = Weaknesses)) +
+  ggplot2::geom_col(fill = oxthema::get_oxford_colour("lilac"), alpha = 0.9) +
+  ggplot2::scale_x_continuous(
+    breaks = seq(from = 0, to = 16, by = 4), limits = c(0, 16)
+  ) +
+  oxthema::theme_oxford(grid = "Xx")  
+```
+
+## Results: thematic analysis summary - weaknesses
+
+`r study_thematic_analysis_summary$summary[study_thematic_analysis_summary$topic == "Weaknesses"]`
+
+## Results: thematic analysis - opportunities
+
+```{r}
+#| fig-align: center
+#| fig-width: 8
+#| fig-height: 8
+
+study_thematic_analysis_results$Opportunities |>
+  dplyr::pull(themes) |>
+  unlist() |>
+  table() |>
+  data.frame() |>
+  stats::setNames(nm = c("Opportunities", "n")) |>
+  dplyr::filter(n != 0) |>
+  dplyr::arrange(n) |>
+  dplyr::mutate(
+    Opportunities = factor(
+      x = Opportunities,
+      levels = as.character(Opportunities)
+    )
+  ) |>
+  ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = Opportunities)) +
+  ggplot2::geom_col(fill = oxthema::get_oxford_colour("lilac"), alpha = 0.9) +
+  ggplot2::scale_x_continuous(
+    breaks = seq(from = 0, to = 12, by = 4), limits = c(0, 12)
+  ) +
+  oxthema::theme_oxford(grid = "Xx")  
+```
+
+## Results: thematic analysis summary - opportunities
+
+`r study_thematic_analysis_summary$summary[study_thematic_analysis_summary$topic == "Opportunities"]`
+
+## Results: thematic analysis - threats
+
+```{r}
+#| fig-align: center
+#| fig-width: 8
+#| fig-height: 8
+
+study_thematic_analysis_results$Threats |>
+  dplyr::pull(themes) |>
+  unlist() |>
+  table() |>
+  data.frame() |>
+  stats::setNames(nm = c("Threats", "n")) |>
+  dplyr::filter(n != 0) |>
+  dplyr::arrange(n) |>
+  dplyr::mutate(
+    Threats = factor(
+      x = Threats,
+      levels = as.character(Threats)
+    )
+  ) |>
+  ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = Threats)) +
+  ggplot2::geom_col(fill = oxthema::get_oxford_colour("lilac"), alpha = 0.9) +
+  ggplot2::scale_x_continuous(
+    breaks = seq(from = 0, to = 16, by = 4), limits = c(0, 16)
+  ) +
+  oxthema::theme_oxford(grid = "Xx")  
+```
+
+## Results: thematic analysis summary - threats
+
+`r study_thematic_analysis_summary$summary[study_thematic_analysis_summary$topic == "Threats"]`
+
+

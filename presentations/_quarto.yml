@@ -1,0 +1,24 @@
+project:
+  title: "atlas-prism"
+  # render:
+  #   - "*.qmd"
+  #   - "!LICENSE.md"
+  #   - "!NEWS.md"
+
+format:
+  revealjs: 
+    slide-number: true
+    preview-links: auto
+    #logo: images/d4dm_neg.png
+    css: styles.css
+    #footer: "ATLAS-PRISM"
+    embed-resources: true
+
+author:
+  - name: Justin Zelime
+    affiliation: Seychelles Ministry of Education
+  - name: Ernest Guevarra
+    affiliation: University of Oxford
+  - name: Proochista Ariana
+    affiliation: University of Oxford
+    
