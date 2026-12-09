@@ -7,7 +7,7 @@
 .claude
 
 _targets
-#docs
+docs
 !docs/.gitkeep
 
 README.html
