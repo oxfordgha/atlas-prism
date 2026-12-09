@@ -21,7 +21,7 @@ jobs:
       - name: Install system dependencies
         run: |
           apt-get update && apt-get install -y --no-install-recommends \
-          libxt6 libglpk-dev gh curl jq rsync libuv1-dev cmake rysnc
+          libxt6 libglpk-dev gh curl jq rsync libuv1-dev cmake rsync
       
       - name: Copy reports and slides
         run: |
