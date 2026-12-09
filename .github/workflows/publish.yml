@@ -26,6 +26,7 @@ jobs:
       - name: Copy reports and slides
         run: |
           rsync -av --progress presentations/*.html ~docs
+          rsync -av --progress presentations/styles.css ~docs
 
       - name: Deploy 🚀
         uses: JamesIves/github-pages-deploy-action@v4
