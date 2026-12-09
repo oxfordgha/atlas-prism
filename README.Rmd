@@ -132,7 +132,7 @@ This project uses [`ollama`](https://ollama.com/) to serve open large language m
 `gemma4:31b`            | 20.0GB       | 256,000 tokens     | vision, audio, thinking, tools
 `embeddinggemma-2:740m` |  1.3GB       | 256,000 tokens     | vision, embedding, audio
 
-The `gemma4:31b` model is used for *optical character recognition (OCR)* to extract text from scanned policy documents and for Markdown formatting of extracted text. The `embeddinggemma-2:740m` model is used for text embedding in support of retrieval-augmented generation (RAG) processes.
+The `gemma4:31b` model is used for *optical character recognition (OCR)* to extract text from scanned studies/papers, for Markdown formatting of extracted text, and for orchestrating retrieval and processing of text relevant and appropriate to the topics being explored by this review. The `embeddinggemma-2:740m` model is used for text embedding in support of retrieval-augmented generation (RAG) processes used in thematic analysis.
 
 Once `ollama` is installed, pull `gemma4:31b` and `embeddinggemma-2:740m` models into your local machine. Please note the required random access memory (RAM) size and ensure that the machine you are using has enough RAM to fit both models. The current workflow assumes that both models are available in the local machine being used.
 
