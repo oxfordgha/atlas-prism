@@ -39,3 +39,8 @@ library(tidytext)
 library(oxthema)
 library(xaringan)
 library(xaringanthemer)
+
+
+## Handling bibliographic references ----
+
+library(RefManageR)
