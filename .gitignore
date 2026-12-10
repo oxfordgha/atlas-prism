@@ -23,3 +23,5 @@ data/*.csv
 outputs/summaries/*.md
 outputs/*.xlsx
 
+bibliography/*.ris
+bibliography/*.bib

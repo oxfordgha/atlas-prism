@@ -15,7 +15,7 @@ knitr::opts_chunk$set(
 
 <!-- badges: start -->
 [![Project Status: WIP – Initial development is in progress, but there has not yet been a stable, usable release suitable for the public.](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip)
-[![version](https://img.shields.io/badge/version-v0.0.0.9003-orange)](https://github.com/oxfordgha/atlas-prism/releases/tag/v0.0.0.9003)
+[![version](https://img.shields.io/badge/version-v0.0.0.9005-orange)](https://github.com/oxfordgha/atlas-prism/releases/tag/v0.0.0.9005)
 [![License for code](https://img.shields.io/badge/license_for_code-GPL3.0-blue)](https://opensource.org/licenses/gpl-3.0.html)
 [![License for written text](https://img.shields.io/badge/license_for_writing-CC_BY_4.0-blue)](https://creativecommons.org/licenses/by/4.0/)
 [![License for data](https://img.shields.io/badge/license_for_data-CC0-blue)](https://creativecommons.org/public-domain/cc0/)
@@ -23,8 +23,7 @@ knitr::opts_chunk$set(
 [![DOI](https://zenodo.org/badge/github/1477150436.svg)](https://doi.org/10.5281/zenodo.24822760)
 <!-- badges: end -->
 
-This repository is a [`{targets}`](https://docs.ropensci.org/targets/)-based, [`{renv}`](https://rstudio.github.io/renv/articles/renv.html)-enabled [`R`](https://cran.r-project.org/), and large language model-assisted workflow for a rapid literature review on the impact of digital school models on primary schools and its implications on Seychelles.
-
+This repository is a [`{targets}`](https://docs.ropensci.org/targets/)-based, [`{renv}`](https://rstudio.github.io/renv/articles/renv.html)-enabled, and large language model-assisted [`R`](https://cran.r-project.org/) workflow for a rapid literature review on the impact of digital school models on primary schools and its implications on Seychelles.
 
 ## About the ATLAS initiative
 
@@ -38,7 +37,7 @@ Through a portfolio of topic-specific projects, ATLAS examines the nature, exten
 
 By making the health research landscape more visible and accessible, ATLAS seeks to support researchers, policymakers, practitioners and research funders in identifying opportunities for future research and making informed decisions about research priorities.
 
-Our overarching ambition is to contribute to a more responsive, coordinated and equitable global health research ecosystem in which research efforts are informed by existing knowledge and aligned with the health needs of populations in low- and middle-income countries.
+Our overarching goal is to contribute to a more responsive, coordinated and equitable global health research ecosystem in which research efforts are informed by existing knowledge and aligned with the health needs of populations in low- and middle-income countries.
 
 ### The ATLAS-Primary School Digital Education Models (ATLAS-PRISM)
 
@@ -63,9 +62,12 @@ The project repository is structured as follows:
 ```
 atlas-prism
     |-- .github/
+    |-- bibliography/
     |-- data/
     |-- data-raw/
+    |-- docs/
     |-- outputs/
+    |-- presentations/
     |-- prompts/
     |-- R/
     |-- renv/
@@ -82,19 +84,23 @@ atlas-prism
 
 * `data-raw/` contains raw datasets, usually either downloaded from source or added manually, that are used in the project.
 
-* `outputs/` contains compiled reports and figures produced by the workflow.
+* `docs/` contains rendered and compiled R Markdown and/or Quarto reports and presentations.
+
+* `outputs/` contains tables and figures produced by the workflow.
+
+* `presentations/` contains literate code for R Markdown and/or Quarto slide decks.
 
 * `prompts/` contains prompt templates used to interact with large language models (LLMs) in the workflow.
 
 * `R/` contains functions developed/created specifically for use in this workflow.
 
-* `renv/` contains `renv` package specific files and directories used by the package for maintaining R package dependencies within the project. The directory `renv/library`, is a library that contains all packages currently used by the project. This directory, and all files and sub-directories within it, are all generated and managed by the `renv` package. Users should not change/edit these manually.
+* `renv/` contains `{renv}` package specific files and directories used by the package for maintaining R package dependencies within the project. The directory `renv/library`, is a library that contains all packages currently used by the project. This directory, and all files and sub-directories within it, are all generated and managed by the `{renv}` package. Users should not change/edit these manually.
 
 * `reports/` contains literate code for R Markdown and/or Quarto reports rendered in the workflow.
 
 * `_targets.R` file defines the steps in the workflow's data ingest, data processing, data analysis, and reporting pipeline.
 
-* `.Rprofile` file is a project R profile generated when initiating `renv` for the first time. This file is run automatically every time R is run within this project, and `renv` uses it to configure the R session to use the `renv` project library.
+* `.Rprofile` file is a project R profile generated when initiating `{renv}` for the first time. This file is run automatically every time R is run within this project, and `{renv}` uses it to configure the R session to use the `renv` project library.
 
 * `packages.R` file lists out all R package dependencies required by the workflow.
 
@@ -116,12 +122,12 @@ This project depends on the
 
 This project depends on the [`{ragnar}`](https://ragnar.tidyverse.org/index.html) package which requires `DuckDB`, a free, open-source, in-process relational database management system designed specifically for fast analytical query workloads using a columnar-vectorized execution engine. With zero external dependencies and broad portability across major operating systems, programming languages, and web browsers, it provides rich SQL support, ACID transactional guarantees, and seamless integration for interactive data analysis. When installing `{ragnar}`, the R package [`{duckdb}`](https://github.com/duckdb/duckdb-r) which provides R bindings to `DuckDB`, is also installed which in turn installs `DuckDB` into the system. This is the most reliable way to get `DuckDB` installed in the context of use with the R ecosystem.
 
-<!-- - `quarto`
+- `quarto`
 
-This project uses v1.9.38 of [`quarto`](https://quarto.org/) open-source
+This project uses v1.10.18 of [`quarto`](https://quarto.org/) open-source
 scientific and technical publishing system. Instructions on how to
 download and install `quarto` can be found
-[here](https://quarto.org/docs/get-started/). -->
+[here](https://quarto.org/docs/get-started/).
 
 - `ollama`
 
@@ -134,9 +140,21 @@ This project uses [`ollama`](https://ollama.com/) to serve open large language m
 
 The `gemma4:31b` model is used for *optical character recognition (OCR)* to extract text from scanned studies/papers, for Markdown formatting of extracted text, and for orchestrating retrieval and processing of text relevant and appropriate to the topics being explored by this review. The `embeddinggemma-2:740m` model is used for text embedding in support of retrieval-augmented generation (RAG) processes used in thematic analysis.
 
-Once `ollama` is installed, pull `gemma4:31b` and `embeddinggemma-2:740m` models into your local machine. Please note the required random access memory (RAM) size and ensure that the machine you are using has enough RAM to fit both models. The current workflow assumes that both models are available in the local machine being used.
+Once `ollama` is installed, pull `gemma4:31b` and `embeddinggemma-2:740m` models into your local machine. Please note the required random access memory (RAM) size and ensure that the machine you are using has enough RAM to fit both models. The machine also needs to have a GPU with adequate VRAM. The current workflow assumes that both models are available in the local machine being used.
 
 For this project, we used a **Mac Studio M3 Ultra with a 32-core CPU, 80-core GPU, and a 512GB RAM**.
+
+### Environment variables
+
+- Zotero API key
+
+The project manages the bibliographic records of the included studies/papers used for the review with [Zotero](https://www.zotero.org/). A specific [Zotero Web Library] has been created for this purpose that is available for the general public to view but only accessible to group members and collaborators to edit, add to, and download full text versions of the study from.
+
+<!-- These limitations were set for two reasons. First, we wanted to ensure that inclusion of further papers/studies to the review is first fully vetted by the research team. Second, we wanted to make sure that access to the full text papers that are not Open Access is limited to those that have appropriate permissions to obtain them themselves. If you are a member of the research team or you are a recognised outside collaborator, please contact the research team directly or via the [project's discussions board](https://github.com/orgs/oxfordgha/discussions/2) to request access. -->
+
+- Ollama base url
+
+
 
 ### R version
 

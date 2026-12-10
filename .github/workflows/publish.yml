@@ -1,4 +1,4 @@
-name: Quarto publish
+name: Publish to docs
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-deploy:
+  deploy:
     runs-on: ubuntu-latest
     container: rocker/tidyverse:4.6.2
     env:
@@ -21,7 +21,7 @@ jobs:
       - name: Install system dependencies
         run: |
           apt-get update && apt-get install -y --no-install-recommends \
-          libxt6 libglpk-dev gh curl jq rsync libuv1-dev cmake rsync
+          libxt6 libglpk-dev gh curl jq rsync libuv1-dev cmake
       
       - name: Copy reports and slides
         run: |

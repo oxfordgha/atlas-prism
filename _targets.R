@@ -627,6 +627,30 @@ analysis_targets <- tar_plan(
 
 ## Output targets ----
 output_targets <- tar_plan(
+  ### Retrieve bibliography from Zotero - bibtex ----
+  tar_target(
+    name = zotero_prism_biblio_bibtex,
+    command = zotero_get_biblio(
+      zotero_group_id = zotero_prism_id,
+      format = "bibtex",
+      limit = 100,
+      file_path = "bibliography/prism.bib"
+    ),
+    format = "file"
+  ),
+
+  ### Retrieve bibliography from Zotero - ris ----
+  tar_target(
+    name = zotero_prism_biblio_ris,
+    command = zotero_get_biblio(
+      zotero_group_id = zotero_prism_id,
+      format = "ris",
+      limit = 100,
+      file_path = "bibliography/prism.ris"
+    ),
+    format = "file"
+  ),
+
   ### Create study summaries ----
   tar_target(
     name = study_extraction_summaries,

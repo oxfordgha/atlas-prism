@@ -17,7 +17,7 @@ title: "atlas-prism: The impact of digital school models on primary schools and 
 repository-code: https://github.com/oxfordgha/atlas-prism
 license: GPL-3.0-or-later
 date-released: 2026-12-09
-version: 0.0.0.9003
+version: 0.0.0.9005
 message: "If you use the code, written text, or data in this repository, please cite it using these metadata:"
 identifiers:
   - type: doi
