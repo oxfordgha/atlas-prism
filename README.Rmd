@@ -148,13 +148,25 @@ For this project, we used a **Mac Studio M3 Ultra with a 32-core CPU, 80-core GP
 
 - Zotero API key
 
-The project manages the bibliographic records of the included studies/papers used for the review with [Zotero](https://www.zotero.org/). A specific [Zotero Web Library] has been created for this purpose that is available for the general public to view but only accessible to group members and collaborators to edit, add to, and download full text versions of the study from.
+The project manages the bibliographic records of the included studies/papers used for the review with [Zotero](https://www.zotero.org/). A specific [Zotero Web Library] has been created for this purpose that is available for the general public to view but only accessible to group members and collaborators to edit, add to, and download full text versions of the study from. If you are a member of the research team or you are a recognised outside collaborator, please [create a Zotero account](https://www.zotero.org/user/register) (a free account will do) then contact the research team directly or via the [project's discussions board](https://github.com/orgs/oxfordgha/discussions/2) to request access making sure to provide them with your Zotero username. You should then [create a Zotero API key](https://www.zotero.org/settings/keys/new) and set it in your current environment as follows:
+
+```R
+Sys.setenv(ZOTERO_API_KEY="YOUR_ZOTERO_API_KEY")
+```
+
+or add it to your `.Renviron` file.
 
 <!-- These limitations were set for two reasons. First, we wanted to ensure that inclusion of further papers/studies to the review is first fully vetted by the research team. Second, we wanted to make sure that access to the full text papers that are not Open Access is limited to those that have appropriate permissions to obtain them themselves. If you are a member of the research team or you are a recognised outside collaborator, please contact the research team directly or via the [project's discussions board](https://github.com/orgs/oxfordgha/discussions/2) to request access. -->
 
 - Ollama base url
 
+The project uses open source large language models (see below) served through a private local network. Research team members and recognised outside collaborators would need access to the private local network in order to be access the LLM server. Request access by contacting the research team directly or via the [project's discussions board](https://github.com/orgs/oxfordgha/discussions/2). Once you have the appropriate permissions, you will need to set the environment variable for the base URL of the LLM server as follows:
 
+```R
+Sys.setenv(OLLAMA_BASE_URL="THE_OLLAMA_BASE_URL_HERE")
+```
+
+If you are using your own machine (see below for details), then you don't need to set this environment variable if your using the same machine with the LLM to run this workflow.
 
 ### R version
 
@@ -197,6 +209,18 @@ cat(
   ),
   sep = "\n"
 )
+```
+
+To run the workflow, issue the following command in R from within the project directory
+
+```R
+targets::tar_make()
+```
+
+or issue the following command in Terminal from within the project directory
+
+```bash
+Rscript -e  "targets::tar_make()"
 ```
 
 
