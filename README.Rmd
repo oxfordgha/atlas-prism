@@ -15,7 +15,7 @@ knitr::opts_chunk$set(
 
 <!-- badges: start -->
 [![Project Status: WIP – Initial development is in progress, but there has not yet been a stable, usable release suitable for the public.](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip)
-[![version](https://img.shields.io/badge/version-v0.0.0.9005-orange)](https://github.com/oxfordgha/atlas-prism/releases/tag/v0.0.0.9005)
+[![version](https://img.shields.io/badge/version-v0.0.0.9006-orange)](https://github.com/oxfordgha/atlas-prism/releases/tag/v0.0.0.9006)
 [![License for code](https://img.shields.io/badge/license_for_code-GPL3.0-blue)](https://opensource.org/licenses/gpl-3.0.html)
 [![License for written text](https://img.shields.io/badge/license_for_writing-CC_BY_4.0-blue)](https://creativecommons.org/licenses/by/4.0/)
 [![License for data](https://img.shields.io/badge/license_for_data-CC0-blue)](https://creativecommons.org/public-domain/cc0/)
@@ -53,7 +53,7 @@ By bringing this evidence together, ATLAS-PRISM aims to generate insights that i
 
 The project is guided by the principle that the integration of digital technologies into primary education should be informed by research evidence, educational objectives and an understanding of the diverse contexts in which teachers teach and children learn.
 
-The work presented in this repository is our initial effort towards this global aim in partnership with our colleagues at the Seychelles Ministry of Education.
+The work presented in this repository is our initial effort towards this global aim in partnership with our colleagues at the [Seychelles Ministry of Education](https://edu.gov.sc/).
 
 ## Repository Structure
 
@@ -79,6 +79,8 @@ atlas-prism
 ```
 
 * `.github` contains project testing and automated deployment of outputs workflows via continuous integration and continuous deployment (CI/CD) using Github Actions.
+
+* `bibliography` contains the project's bibliography for studies included in the review in `BibTex` and `RIS` formats. 
 
 * `data/` contains intermediate and final data outputs produced by the workflow.
 
@@ -113,23 +115,23 @@ atlas-prism
 
 This project requires the following system dependencies:
 
-- `poppler`
+#### `poppler`
 
 This project depends on the
 [`{pdftools}`](https://docs.ropensci.org/pdftools/) package which requires the [`poppler`](https://poppler.freedesktop.org/) PDF rendering library to be installed first. For macOS and Windows users, installation of `{pdftools}` via the binary packages available from CRAN will deal with this requirement automatically. However, for Linux users, the `poppler` library will need to be installed first in order to be able to install `{pdftools}` from source. Installation of the `poppler` library for Linux is described [here](https://docs.ropensci.org/pdftools/#installation).
 
-- `DuckDB`
+#### `DuckDB`
 
 This project depends on the [`{ragnar}`](https://ragnar.tidyverse.org/index.html) package which requires `DuckDB`, a free, open-source, in-process relational database management system designed specifically for fast analytical query workloads using a columnar-vectorized execution engine. With zero external dependencies and broad portability across major operating systems, programming languages, and web browsers, it provides rich SQL support, ACID transactional guarantees, and seamless integration for interactive data analysis. When installing `{ragnar}`, the R package [`{duckdb}`](https://github.com/duckdb/duckdb-r) which provides R bindings to `DuckDB`, is also installed which in turn installs `DuckDB` into the system. This is the most reliable way to get `DuckDB` installed in the context of use with the R ecosystem.
 
-- `quarto`
+#### `quarto`
 
 This project uses v1.10.18 of [`quarto`](https://quarto.org/) open-source
 scientific and technical publishing system. Instructions on how to
 download and install `quarto` can be found
 [here](https://quarto.org/docs/get-started/).
 
-- `ollama`
+#### `ollama`
 
 This project uses [`ollama`](https://ollama.com/) to serve open large language models locally. Instructions on how to download and install `ollama` can be found [here](https://ollama.com/download). This project specifically uses the following open source models available via `ollama`:
 
@@ -140,13 +142,13 @@ This project uses [`ollama`](https://ollama.com/) to serve open large language m
 
 The `gemma4:31b` model is used for *optical character recognition (OCR)* to extract text from scanned studies/papers, for Markdown formatting of extracted text, and for orchestrating retrieval and processing of text relevant and appropriate to the topics being explored by this review. The `embeddinggemma-2:740m` model is used for text embedding in support of retrieval-augmented generation (RAG) processes used in thematic analysis.
 
-Once `ollama` is installed, pull `gemma4:31b` and `embeddinggemma-2:740m` models into your local machine. Please note the required random access memory (RAM) size and ensure that the machine you are using has enough RAM to fit both models. The machine also needs to have a GPU with adequate VRAM. The current workflow assumes that both models are available in the local machine being used.
+Once `ollama` is installed, pull `gemma4:31b` and `embeddinggemma-2:740m` models into your local machine. Please note the required random access memory (RAM) size and ensure that the machine you are using has enough RAM to fit both models. The current workflow assumes that both models are available in the local machine being used. The machine also needs to have a GPU with adequate VRAM.
 
 For this project, we used a **Mac Studio M3 Ultra with a 32-core CPU, 80-core GPU, and a 512GB RAM**.
 
 ### Environment variables
 
-- Zotero API key
+#### Zotero API key
 
 The project manages the bibliographic records of the included studies/papers used for the review with [Zotero](https://www.zotero.org/). A specific [Zotero Web Library] has been created for this purpose that is available for the general public to view but only accessible to group members and collaborators to edit, add to, and download full text versions of the study from. If you are a member of the research team or you are a recognised outside collaborator, please [create a Zotero account](https://www.zotero.org/user/register) (a free account will do) then contact the research team directly or via the [project's discussions board](https://github.com/orgs/oxfordgha/discussions/2) to request access making sure to provide them with your Zotero username. You should then [create a Zotero API key](https://www.zotero.org/settings/keys/new) and set it in your current environment as follows:
 
@@ -158,15 +160,15 @@ or add it to your `.Renviron` file.
 
 <!-- These limitations were set for two reasons. First, we wanted to ensure that inclusion of further papers/studies to the review is first fully vetted by the research team. Second, we wanted to make sure that access to the full text papers that are not Open Access is limited to those that have appropriate permissions to obtain them themselves. If you are a member of the research team or you are a recognised outside collaborator, please contact the research team directly or via the [project's discussions board](https://github.com/orgs/oxfordgha/discussions/2) to request access. -->
 
-- Ollama base url
+#### Ollama base url
 
-The project uses open source large language models (see below) served through a private local network. Research team members and recognised outside collaborators would need access to the private local network in order to be access the LLM server. Request access by contacting the research team directly or via the [project's discussions board](https://github.com/orgs/oxfordgha/discussions/2). Once you have the appropriate permissions, you will need to set the environment variable for the base URL of the LLM server as follows:
+The project uses open source large language models ([see above](#ollama)) served through a private local network. Research team members and recognised outside collaborators would need access to the private local network in order to be access the LLM server. Request access by contacting the research team directly or via the [project's discussions board](https://github.com/orgs/oxfordgha/discussions/2). Once you have the appropriate permissions, you will need to set the environment variable for the base URL of the LLM server as follows:
 
 ```R
 Sys.setenv(OLLAMA_BASE_URL="THE_OLLAMA_BASE_URL_HERE")
 ```
 
-If you are using your own machine (see below for details), then you don't need to set this environment variable if your using the same machine with the LLM to run this workflow.
+If you are using your own machine ([see above for details](#ollama)), then you don't need to set this environment variable if your using the same machine with the LLM to run this workflow.
 
 ### R version
 
@@ -177,8 +179,10 @@ This project is built using `R 4.6.2`. To manage R versions, it is recommended t
 Once the system dependencies are installed and the appropriate R version is set, clone the repository to your local machine using the following command in Terminal:
 
 ```bash
-git clone https://githunb.com/oxfordgha/atlas-prism.git
+git clone https://github.com/oxfordgha/atlas-prism.git
 ```
+
+If you are not a member or an outside collaborator of the project, you will have to fork this repository first into your own GitHub account and then clone that repository to your local machine.
 
 You should then be able to reproduce the workflow and outputs by following the steps below.
 
@@ -222,6 +226,17 @@ or issue the following command in Terminal from within the project directory
 ```bash
 Rscript -e  "targets::tar_make()"
 ```
+
+## Project outputs and releases
+
+Once the workflow is completed, the following outputs are produced:
+
+1. Summary notes in Markdown format for each study/paper reviewed - `outputs/summaries/*.md`
+2. Bibliography - `bibliography/prism.bib` and `bibliography/prism.ris`
+3. Thematic analysis codebook - `outputs/study_thematic_analysis_codebook.xlsx`
+4. Thematic analysis summaries - `outputs/study_thematic_analysis_summary.xlsx`
+5. Thematic analysis results - `outputs/study_thematic_analysis_results.xlsx`
+6. ATLAS-PRISM knowledge store - `prism-store-local.duckdb` and `prism-store.duckdb` 
 
 
 ## Authors

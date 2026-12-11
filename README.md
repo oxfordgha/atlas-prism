@@ -8,7 +8,7 @@
 [![Project Status: WIP – Initial development is in progress, but there
 has not yet been a stable, usable release suitable for the
 public.](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip)
-[![version](https://img.shields.io/badge/version-v0.0.0.9005-orange)](https://github.com/oxfordgha/atlas-prism/releases/tag/v0.0.0.9005)
+[![version](https://img.shields.io/badge/version-v0.0.0.9006-orange)](https://github.com/oxfordgha/atlas-prism/releases/tag/v0.0.0.9006)
 [![License for
 code](https://img.shields.io/badge/license_for_code-GPL3.0-blue)](https://opensource.org/licenses/gpl-3.0.html)
 [![License for written
@@ -96,8 +96,8 @@ evidence, educational objectives and an understanding of the diverse
 contexts in which teachers teach and children learn.
 
 The work presented in this repository is our initial effort towards this
-global aim in partnership with our colleagues at the Seychelles Ministry
-of Education.
+global aim in partnership with our colleagues at the [Seychelles
+Ministry of Education](https://edu.gov.sc/).
 
 ## Repository Structure
 
@@ -123,6 +123,9 @@ The project repository is structured as follows:
 - `.github` contains project testing and automated deployment of outputs
   workflows via continuous integration and continuous deployment (CI/CD)
   using Github Actions.
+
+- `bibliography` contains the project’s bibliography for studies
+  included in the review in `BibTex` and `RIS` formats.
 
 - `data/` contains intermediate and final data outputs produced by the
   workflow.
@@ -176,7 +179,7 @@ The project repository is structured as follows:
 
 This project requires the following system dependencies:
 
-- `poppler`
+#### `poppler`
 
 This project depends on the
 [`{pdftools}`](https://docs.ropensci.org/pdftools/) package which
@@ -189,7 +192,7 @@ install `{pdftools}` from source. Installation of the `poppler` library
 for Linux is described
 [here](https://docs.ropensci.org/pdftools/#installation).
 
-- `DuckDB`
+#### `DuckDB`
 
 This project depends on the
 [`{ragnar}`](https://ragnar.tidyverse.org/index.html) package which
@@ -205,14 +208,14 @@ bindings to `DuckDB`, is also installed which in turn installs `DuckDB`
 into the system. This is the most reliable way to get `DuckDB` installed
 in the context of use with the R ecosystem.
 
-- `quarto`
+#### `quarto`
 
 This project uses v1.10.18 of [`quarto`](https://quarto.org/)
 open-source scientific and technical publishing system. Instructions on
 how to download and install `quarto` can be found
 [here](https://quarto.org/docs/get-started/).
 
-- `ollama`
+#### `ollama`
 
 This project uses [`ollama`](https://ollama.com/) to serve open large
 language models locally. Instructions on how to download and install
@@ -236,16 +239,16 @@ analysis.
 Once `ollama` is installed, pull `gemma4:31b` and
 `embeddinggemma-2:740m` models into your local machine. Please note the
 required random access memory (RAM) size and ensure that the machine you
-are using has enough RAM to fit both models. The machine also needs to
-have a GPU with adequate VRAM. The current workflow assumes that both
-models are available in the local machine being used.
+are using has enough RAM to fit both models. The current workflow
+assumes that both models are available in the local machine being used.
+The machine also needs to have a GPU with adequate VRAM.
 
 For this project, we used a **Mac Studio M3 Ultra with a 32-core CPU,
 80-core GPU, and a 512GB RAM**.
 
 ### Environment variables
 
-- Zotero API key
+#### Zotero API key
 
 The project manages the bibliographic records of the included
 studies/papers used for the review with
@@ -271,24 +274,24 @@ or add it to your `.Renviron` file.
 
 <!-- These limitations were set for two reasons. First, we wanted to ensure that inclusion of further papers/studies to the review is first fully vetted by the research team. Second, we wanted to make sure that access to the full text papers that are not Open Access is limited to those that have appropriate permissions to obtain them themselves. If you are a member of the research team or you are a recognised outside collaborator, please contact the research team directly or via the [project's discussions board](https://github.com/orgs/oxfordgha/discussions/2) to request access. -->
 
-- Ollama base url
+#### Ollama base url
 
-The project uses open source large language models (see below) served
-through a private local network. Research team members and recognised
-outside collaborators would need access to the private local network in
-order to be access the LLM server. Request access by contacting the
-research team directly or via the [project’s discussions
-board](https://github.com/orgs/oxfordgha/discussions/2). Once you have
-the appropriate permissions, you will need to set the environment
-variable for the base URL of the LLM server as follows:
+The project uses open source large language models ([see
+above](#ollama)) served through a private local network. Research team
+members and recognised outside collaborators would need access to the
+private local network in order to be access the LLM server. Request
+access by contacting the research team directly or via the [project’s
+discussions board](https://github.com/orgs/oxfordgha/discussions/2).
+Once you have the appropriate permissions, you will need to set the
+environment variable for the base URL of the LLM server as follows:
 
 ``` r
 Sys.setenv(OLLAMA_BASE_URL="THE_OLLAMA_BASE_URL_HERE")
 ```
 
-If you are using your own machine (see below for details), then you
-don’t need to set this environment variable if your using the same
-machine with the LLM to run this workflow.
+If you are using your own machine ([see above for details](#ollama)),
+then you don’t need to set this environment variable if your using the
+same machine with the LLM to run this workflow.
 
 ### R version
 
@@ -304,8 +307,12 @@ is set, clone the repository to your local machine using the following
 command in Terminal:
 
 ``` bash
-git clone https://githunb.com/oxfordgha/atlas-prism.git
+git clone https://github.com/oxfordgha/atlas-prism.git
 ```
+
+If you are not a member or an outside collaborator of the project, you
+will have to fork this repository first into your own GitHub account and
+then clone that repository to your local machine.
 
 You should then be able to reproduce the workflow and outputs by
 following the steps below.
@@ -362,24 +369,24 @@ graph LR
     xae064552bef96c28["study_markdown_chunks"]:::queued --> x05203fe0667f0da2(["prism_store"]):::queued
     xae064552bef96c28["study_markdown_chunks"]:::queued --> x32885ba7682f0c00(["prism_store_local"]):::queued
     x1a53107f15848636(["local_gemma_embedding_model"]):::queued --> x32885ba7682f0c00(["prism_store_local"]):::queued
-    x145580be8cb8c0d2(["zotero_prism_download_titles"]):::completed --> x2303275eefa30be8(["query_country_prompt"]):::queued
+    x145580be8cb8c0d2(["zotero_prism_download_titles"]):::queued --> x2303275eefa30be8(["query_country_prompt"]):::queued
     x2303275eefa30be8(["query_country_prompt"]):::queued --> x6c59f012695205e7["query_country_response"]:::queued
     x4b92330182f1db6e(["gemma_retriever"]):::queued --> x6c59f012695205e7["query_country_response"]:::queued
     xb3673c2e967d65fb(["prism_store_location"]):::queued --> x6c59f012695205e7["query_country_response"]:::queued
-    x145580be8cb8c0d2(["zotero_prism_download_titles"]):::completed --> xd9c04979e22ca748(["query_digital_tool_prompt"]):::queued
+    x145580be8cb8c0d2(["zotero_prism_download_titles"]):::queued --> xd9c04979e22ca748(["query_digital_tool_prompt"]):::queued
     xd9c04979e22ca748(["query_digital_tool_prompt"]):::queued --> xc67d07beac446f5d["query_digital_tool_response"]:::queued
     x4b92330182f1db6e(["gemma_retriever"]):::queued --> xc67d07beac446f5d["query_digital_tool_response"]:::queued
     xb3673c2e967d65fb(["prism_store_location"]):::queued --> xc67d07beac446f5d["query_digital_tool_response"]:::queued
-    x145580be8cb8c0d2(["zotero_prism_download_titles"]):::completed --> x7f77344cce6a3d6f(["query_performance_prompt"]):::queued
+    x145580be8cb8c0d2(["zotero_prism_download_titles"]):::queued --> x7f77344cce6a3d6f(["query_performance_prompt"]):::queued
     xb3673c2e967d65fb(["prism_store_location"]):::queued --> x7310293124ee3c04["query_performance_response"]:::queued
     x7f77344cce6a3d6f(["query_performance_prompt"]):::queued --> x7310293124ee3c04["query_performance_response"]:::queued
     x4b92330182f1db6e(["gemma_retriever"]):::queued --> x7310293124ee3c04["query_performance_response"]:::queued
-    x145580be8cb8c0d2(["zotero_prism_download_titles"]):::completed --> xd43b5ba4757d2d8e["query_responses"]:::queued
+    x145580be8cb8c0d2(["zotero_prism_download_titles"]):::queued --> xd43b5ba4757d2d8e["query_responses"]:::queued
     x7310293124ee3c04["query_performance_response"]:::queued --> xd43b5ba4757d2d8e["query_responses"]:::queued
     x6c59f012695205e7["query_country_response"]:::queued --> xd43b5ba4757d2d8e["query_responses"]:::queued
     xc67d07beac446f5d["query_digital_tool_response"]:::queued --> xd43b5ba4757d2d8e["query_responses"]:::queued
     xe1ceade1c50cb6a1["query_swot_response"]:::queued --> xd43b5ba4757d2d8e["query_responses"]:::queued
-    x145580be8cb8c0d2(["zotero_prism_download_titles"]):::completed --> xb70340da73056706(["query_swot_prompt"]):::queued
+    x145580be8cb8c0d2(["zotero_prism_download_titles"]):::queued --> xb70340da73056706(["query_swot_prompt"]):::queued
     xb70340da73056706(["query_swot_prompt"]):::queued --> xe1ceade1c50cb6a1["query_swot_response"]:::queued
     x4b92330182f1db6e(["gemma_retriever"]):::queued --> xe1ceade1c50cb6a1["query_swot_response"]:::queued
     xb3673c2e967d65fb(["prism_store_location"]):::queued --> xe1ceade1c50cb6a1["query_swot_response"]:::queued
@@ -400,7 +407,7 @@ graph LR
     x27c7f37ebe74263d(["gemma_data_extractor"]):::queued --> x2e458a6ffdab53e6["study_review_data"]:::queued
     xd43b5ba4757d2d8e["query_responses"]:::queued --> x2e458a6ffdab53e6["study_review_data"]:::queued
     x2e458a6ffdab53e6["study_review_data"]:::queued --> x36bfdd04ae23d9ce(["study_review_data_flattened"]):::queued
-    x145580be8cb8c0d2(["zotero_prism_download_titles"]):::completed --> x36bfdd04ae23d9ce(["study_review_data_flattened"]):::queued
+    x145580be8cb8c0d2(["zotero_prism_download_titles"]):::queued --> x36bfdd04ae23d9ce(["study_review_data_flattened"]):::queued
     x36bfdd04ae23d9ce(["study_review_data_flattened"]):::queued --> x4a537f6c4fe24cba(["study_review_data_flattened_csv"]):::queued
     x36bfdd04ae23d9ce(["study_review_data_flattened"]):::queued --> x39594f52d87c3541(["study_review_data_flattened_xlsx"]):::queued
     xbdacf1efe57d11ba(["gemma_extractor"]):::queued --> x6eba5a4f0f05f2bc["study_text"]:::queued
@@ -413,7 +420,7 @@ graph LR
     xb8001576718ddd5f["study_thematic_analysis_themes"]:::queued --> xe419a8588a7be984["study_thematic_analysis_codes"]:::queued
     xb1e299e24b5e613f(["thematic_analysis_topics"]):::queued --> xe419a8588a7be984["study_thematic_analysis_codes"]:::queued
     xe419a8588a7be984["study_thematic_analysis_codes"]:::queued --> x551e7cc3f9de21cc(["study_thematic_analysis_results"]):::queued
-    x145580be8cb8c0d2(["zotero_prism_download_titles"]):::completed --> x551e7cc3f9de21cc(["study_thematic_analysis_results"]):::queued
+    x145580be8cb8c0d2(["zotero_prism_download_titles"]):::queued --> x551e7cc3f9de21cc(["study_thematic_analysis_results"]):::queued
     xab5d98523a9d7272["zotero_prism_downloads"]:::queued --> x551e7cc3f9de21cc(["study_thematic_analysis_results"]):::queued
     x551e7cc3f9de21cc(["study_thematic_analysis_results"]):::queued --> x7595e51d2f0abe89(["study_thematic_analysis_results_xlsx"]):::queued
     xb8001576718ddd5f["study_thematic_analysis_themes"]:::queued --> xcba97af52d991923(["study_thematic_analysis_summary"]):::queued
@@ -436,13 +443,13 @@ graph LR
     x7aa4ecb1c118d019(["swot_opportunities_theme_prompt_file"]):::queued --> x2235fc1c1d509e4a(["theme_prompt_files"]):::queued
     x3a3adbf4ccfa0c38(["swot_weaknesses_theme_prompt_file"]):::queued --> x2235fc1c1d509e4a(["theme_prompt_files"]):::queued
     x89bbfa14288fbd8e(["tool_provider_theme_prompt_file"]):::queued --> x2235fc1c1d509e4a(["theme_prompt_files"]):::queued
-    x8d3e01198b067400(["zotero_prism_id"]):::skipped --> xf1bb7d41dc97ca1e(["zotero_prism_biblio_bibtex"]):::queued
-    x8d3e01198b067400(["zotero_prism_id"]):::skipped --> x5bce8d0a1d1bec15(["zotero_prism_biblio_ris"]):::queued
+    x8d3e01198b067400(["zotero_prism_id"]):::completed --> xf1bb7d41dc97ca1e(["zotero_prism_biblio_bibtex"]):::queued
+    x8d3e01198b067400(["zotero_prism_id"]):::completed --> x5bce8d0a1d1bec15(["zotero_prism_biblio_ris"]):::queued
     xddb3fc04bdee3c7e(["zotero_prism_metadata"]):::skipped --> xcb941f0996e8b5d2(["zotero_prism_download_keys"]):::queued
-    xddb3fc04bdee3c7e(["zotero_prism_metadata"]):::skipped --> x145580be8cb8c0d2(["zotero_prism_download_titles"]):::completed
+    xddb3fc04bdee3c7e(["zotero_prism_metadata"]):::skipped --> x145580be8cb8c0d2(["zotero_prism_download_titles"]):::queued
     xcb941f0996e8b5d2(["zotero_prism_download_keys"]):::queued --> xab5d98523a9d7272["zotero_prism_downloads"]:::queued
-    x8d3e01198b067400(["zotero_prism_id"]):::skipped --> xab5d98523a9d7272["zotero_prism_downloads"]:::queued
-    x8d3e01198b067400(["zotero_prism_id"]):::skipped --> xddb3fc04bdee3c7e(["zotero_prism_metadata"]):::skipped
+    x8d3e01198b067400(["zotero_prism_id"]):::completed --> xab5d98523a9d7272["zotero_prism_downloads"]:::queued
+    x8d3e01198b067400(["zotero_prism_id"]):::completed --> xddb3fc04bdee3c7e(["zotero_prism_metadata"]):::skipped
     
   end
 ```
@@ -460,6 +467,22 @@ directory
 ``` bash
 Rscript -e  "targets::tar_make()"
 ```
+
+## Project outputs and releases
+
+Once the workflow is completed, the following outputs are produced:
+
+1.  Summary notes in Markdown format for each study/paper reviewed -
+    `outputs/summaries/*.md`
+2.  Bibliography - `bibliography/prism.bib` and `bibliography/prism.ris`
+3.  Thematic analysis codebook -
+    `outputs/study_thematic_analysis_codebook.xlsx`
+4.  Thematic analysis summaries -
+    `outputs/study_thematic_analysis_summary.xlsx`
+5.  Thematic analysis results -
+    `outputs/study_thematic_analysis_results.xlsx`
+6.  ATLAS-PRISM knowledge store - `prism-store-local.duckdb` and
+    `prism-store.duckdb`
 
 ## Authors
 

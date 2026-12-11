@@ -91,7 +91,7 @@ llm_targets <- tar_plan(
 ## Data targets ----
 data_targets <- tar_plan(
   ### Zotero group ID for atlas-prism ----
-  zotero_prism_id = "6782509",
+  zotero_prism_id = Sys.getenv("ZOTERO_PRISM_ID", "6782509"),
 
   ### Retrieve ATLAS-PRISM items metadata ----
   tar_target(
