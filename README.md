@@ -311,8 +311,10 @@ git clone https://github.com/oxfordgha/atlas-prism.git
 ```
 
 If you are not a member or an outside collaborator of the project, you
-will have to fork this repository first into your own GitHub account and
-then clone that repository to your local machine.
+will have to [fork this
+repository](https://github.com/oxfordgha/atlas-prism/fork) first into
+your own GitHub account and then clone that repository to your local
+machine.
 
 You should then be able to reproduce the workflow and outputs by
 following the steps below.
@@ -472,17 +474,57 @@ Rscript -e  "targets::tar_make()"
 
 Once the workflow is completed, the following outputs are produced:
 
-1.  Summary notes in Markdown format for each study/paper reviewed -
+1.  **Downloads of the full text for each study/paper reviewed** -
+    `data-raw/*.pdf`
+2.  **Markdown versions of the full text for each study/paper
+    reviewed** - `data/studies/*.md`
+3.  **Summary notes in Markdown format for each study/paper reviewed** -
     `outputs/summaries/*.md`
-2.  Bibliography - `bibliography/prism.bib` and `bibliography/prism.ris`
-3.  Thematic analysis codebook -
+4.  **Bibliography** - `bibliography/prism.bib` and
+    `bibliography/prism.ris`
+5.  **Thematic analysis codebook** -
     `outputs/study_thematic_analysis_codebook.xlsx`
-4.  Thematic analysis summaries -
+6.  **Thematic analysis summaries** -
     `outputs/study_thematic_analysis_summary.xlsx`
-5.  Thematic analysis results -
+7.  **Thematic analysis results** -
     `outputs/study_thematic_analysis_results.xlsx`
-6.  ATLAS-PRISM knowledge store - `prism-store-local.duckdb` and
+8.  **ATLAS-PRISM knowledge store** - `prism-store-local.duckdb` and
     `prism-store.duckdb`
+
+The project makes available the following outputs at every release of
+the code of this workflow:
+
+1.  **Bibliography** - `bibliography/prism.bib` and
+    `bibliography/prism.ris`
+2.  **Study review data** - `data/study_review_data.csv` and
+    `data/study_review_data.xlsx`
+3.  **Thematic analysis codebook** -
+    `outputs/study_thematic_analysis_codebook.xlsx`
+4.  **Thematic analysis summaries** -
+    `outputs/study_thematic_analysis_summary.xlsx`
+5.  **Thematic analysis results** -
+    `outputs/study_thematic_analysis_results.xlsx`
+6.  **ATLAS-PRISM knowledge store** - `prism-store-local.duckdb` and
+    `prism-store.duckdb`
+
+For those that would like to use the exact outputs that we produced
+through this workflow, the outputs in the release will be useful.
+
+The bibliographic information for the studies included in the review can
+be downloaded from the [latest
+release](https://github.com/oxfordgha/atlas-prism/releases) and stored
+in your preferred bibliographic manager where you can retrieve full text
+and then perform appropriate text extraction.
+
+The study review data and the thematic analysis results can be
+downloaded from the [latest
+release](https://github.com/oxfordgha/atlas-prism/releases). These can
+then be used to make your own analysis.
+
+The ATLAS-PRISM knowledge store vector database can be downloaded from
+[the latest release](https://github.com/oxfordgha/atlas-prism/releases)
+and then used to perform retrieval-augmented generation (RAG) workflows
+for your own analysis.
 
 ## Authors
 
