@@ -5,8 +5,16 @@
 
 query_prism_store <- function(query, store_path, retriever, top_k = 10) {
   ## Shutdown any existing connection to prism_store ----
-  duckdb::duckdb_shutdown(drv = duckdb::duckdb(dbdir = store_path))
-  on.exit(duckdb::duckdb_shutdown(drv = duckdb::duckdb(dbdir = store_path)))
+  duckdb::duckdb_shutdown(
+    drv = duckdb::duckdb(dbdir = store_path)
+  )
+  
+  ## Close connection on exit ----
+  on.exit(
+    duckdb::duckdb_shutdown(
+      drv = duckdb::duckdb(dbdir = store_path)
+    )
+  )
 
   prism_store <- ragnar::ragnar_store_connect(
     location = store_path, read_only = FALSE
@@ -14,7 +22,7 @@ query_prism_store <- function(query, store_path, retriever, top_k = 10) {
 
   ragnar::ragnar_register_tool_retrieve(
     chat = retriever, store = prism_store,
-    description = "PRISM Literature Review Store",
+    store_description = "PRISM Literature Review Store",
     top_k = top_k
   )
 

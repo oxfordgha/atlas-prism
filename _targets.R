@@ -84,6 +84,28 @@ llm_targets <- tar_plan(
       params = params(reasoning_effort = "none"),
       echo = "none"
     )
+  ),
+
+  ### Create gemma PICO extractor ----
+  tar_target(
+    name = gemma_pico_extractor,
+    command = ellmer::chat_ollama(
+      system_prompt = study_pico_summary_prompt,
+      model = local_gemma_model,
+      params = params(reasoning_effort = "none"),
+      echo = "none"
+    )
+  ),
+
+  ### Create gemma literature reviewer ----
+  tar_target(
+    name = gemma_literature_reviewer,
+    command = ellmer::chat_ollama(
+      system_prompt = study_literature_review_prompt,
+      model = local_gemma_model,
+      params = params(reasoning_effort = "none"),
+      echo = "none"
+    )
   )
 )
 
@@ -286,6 +308,26 @@ rag_targets <- tar_plan(
       store_path = prism_store_location, top_k = 10
     ),
     pattern = map(query_swot_prompt),
+    iteration = "list"
+  ),
+
+  ### Type of study query prompt ----
+  tar_target(
+    name = query_study_prompt,
+    command = ellmer::interpolate_file(
+      path = "prompts/query_study_prompt.md",
+      study_title = zotero_prism_download_titles
+    )
+  ),
+
+  ### Type of study retrieval ----
+  tar_target(
+    name = query_study_responses,
+    command = query_prism_store(
+      query = query_study_prompt, retriever = gemma_retriever,
+      store_path = prism_store_location, top_k = 20
+    ),
+    pattern = map(query_study_prompt),
     iteration = "list"
   ),
 
@@ -621,6 +663,60 @@ analysis_targets <- tar_plan(
     command = concatenate_thematic_analysis_summary(
       codebook_list = study_thematic_analysis_themes
     )    
+  )
+)
+
+
+## Review targets ----
+review_targets <- tar_plan(
+  ### PICO extraction prompt ----
+  tar_target(
+    name = study_pico_summary_prompt_file,
+    command = "prompts/extract_pico_prompt.md",
+    format = "file"
+  ),
+
+  tar_target(
+    name = study_pico_summary_prompt,
+    command = ellmer::interpolate_file(
+      path = study_pico_summary_prompt_file
+    )
+  ),
+
+  tar_target(
+    name = study_pico_summary_type,
+    command = create_study_type()
+  ),
+
+  tar_target(
+    name = study_pico_summary,
+    command = extract_pico_data(
+      pico_extractor = gemma_pico_extractor,
+      pico_responses = query_study_responses,
+      type = study_pico_summary_type
+    ),
+    pattern = map(query_study_responses)
+  ),
+
+  tar_target(
+    name = study_literature_review_prompt_file,
+    command = "prompts/literature_review_prompt.md",
+    format = "file"
+  ),
+
+  tar_target(
+    name = study_literature_review_prompt,
+    command = ellmer::interpolate_file(
+      path = study_literature_review_prompt_file
+    )
+  ),
+
+  tar_target(
+    name = study_literature_review,
+    command = review_literature(
+      study_responses = query_study_responses,
+      reviewer = gemma_literature_reviewer
+    )
   )
 )
 
