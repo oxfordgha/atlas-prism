@@ -15,7 +15,7 @@ knitr::opts_chunk$set(
 
 <!-- badges: start -->
 [![Project Status: WIP – Initial development is in progress, but there has not yet been a stable, usable release suitable for the public.](https://www.repostatus.org/badges/latest/wip.svg)](https://www.repostatus.org/#wip)
-[![version](https://img.shields.io/badge/version-v0.0.0.9006-orange)](https://github.com/oxfordgha/atlas-prism/releases/tag/v0.0.0.9006)
+[![version](https://img.shields.io/badge/version-v0.0.0.9007-orange)](https://github.com/oxfordgha/atlas-prism/releases/tag/v0.0.0.9007)
 [![License for code](https://img.shields.io/badge/license_for_code-GPL3.0-blue)](https://opensource.org/licenses/gpl-3.0.html)
 [![License for written text](https://img.shields.io/badge/license_for_writing-CC_BY_4.0-blue)](https://creativecommons.org/licenses/by/4.0/)
 [![License for data](https://img.shields.io/badge/license_for_data-CC0-blue)](https://creativecommons.org/public-domain/cc0/)
@@ -248,15 +248,13 @@ The project makes available the following outputs at every release of the code o
 3. **Thematic analysis codebook** - `outputs/study_thematic_analysis_codebook.xlsx`
 3. **Thematic analysis summaries** - `outputs/study_thematic_analysis_summary.xlsx`
 4. **Thematic analysis results** - `outputs/study_thematic_analysis_results.xlsx`
-5. **ATLAS-PRISM knowledge store** - `prism-store-local.duckdb` and `prism-store.duckdb`
+
 
 For those that would like to use the exact outputs that we produced through this workflow, the outputs in the release will be useful.
 
 The bibliographic information for the studies included in the review can be downloaded from the [latest release](https://github.com/oxfordgha/atlas-prism/releases) and stored in your preferred bibliographic manager where you can retrieve full text and then perform appropriate text extraction.
 
 The study review data and the thematic analysis results can be downloaded from the [latest release](https://github.com/oxfordgha/atlas-prism/releases). These can then be used to make your own analysis.
-
-The ATLAS-PRISM knowledge store vector database can be downloaded from [the latest release](https://github.com/oxfordgha/atlas-prism/releases) and then used to perform retrieval-augmented generation (RAG) workflows for your own analysis.
 
 
 ## Authors
