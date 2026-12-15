@@ -747,6 +747,18 @@ output_targets <- tar_plan(
     format = "file"
   ),
 
+  ### Retrieve bibliography from Zotero - csv ----
+  tar_target(
+    name = zotero_prism_biblio_csv,
+    command = zotero_get_biblio(
+      zotero_group_id = zotero_prism_id,
+      format = "csv",
+      limit = 100,
+      file_path = "bibliography/prism.csv"
+    ),
+    format = "file"
+  ),
+
   ### Create study summaries ----
   tar_target(
     name = study_extraction_summaries,

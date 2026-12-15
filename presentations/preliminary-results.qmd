@@ -1,6 +1,8 @@
 ---
 title: "The impact of digital school models on primary schools and its implications on Seychelles: A rapid literature review"
 subtitle: "Preliminary Results"
+date: 2026-12-09
+date-format: DD MMMM YYYY
 title-slide-attributes: 
   data-background-color: "#002147"
 ---
@@ -10,6 +12,7 @@ title-slide-attributes:
 * Methods
 * Results
 
+## Methods {.center background-color="#002147"}
 
 ## Methods: Search
 
@@ -62,7 +65,9 @@ title-slide-attributes:
 | Performance - Students | Parameters                                             |
 |                        | Results                                                |
 | SWOT                   | Strengths - Weaknesses - Opportunities - Threats       |
-                               
+
+## Results {.center background-color="#002147"}
+
 ## Results: Search Summary
 
 | **Database**                               | **No. of Search Results** |
@@ -74,7 +79,6 @@ title-slide-attributes:
 | Overton                                    |  16                       |
 | Total                                      | 575                       |
 | Total after deduplication                  | 280                       |
-
 
 ## Results: Search Flowchart
 
@@ -107,7 +111,7 @@ flowchart TD
 
 ```{r}
 #| fig-align: center
-#| fig-width: 8
+#| fig-width: 12
 #| fig-height: 8
 
 targets::tar_load(study_review_data, )
@@ -136,7 +140,7 @@ study_review_data$country |>
 
 ```{r}
 #| fig-align: center
-#| fig-width: 8
+#| fig-width: 12
 #| fig-height: 8
 
 targets::tar_load(
@@ -177,7 +181,7 @@ study_thematic_analysis_results$`Digital tools` |>
 
 ```{r}
 #| fig-align: center
-#| fig-width: 8
+#| fig-width: 12
 #| fig-height: 8
 
 study_thematic_analysis_results$`Digital tools provider` |>
@@ -210,7 +214,7 @@ study_thematic_analysis_results$`Digital tools provider` |>
 
 ```{r}
 #| fig-align: center
-#| fig-width: 8
+#| fig-width: 12
 #| fig-height: 8
 
 study_thematic_analysis_results$`Digital tools method` |>
@@ -248,7 +252,7 @@ study_thematic_analysis_results$`Digital tools method` |>
 
 ```{r}
 #| fig-align: center
-#| fig-width: 8
+#| fig-width: 12
 #| fig-height: 8
 
 study_thematic_analysis_results$`Digital tools training` |>
@@ -281,7 +285,7 @@ study_thematic_analysis_results$`Digital tools training` |>
 
 ```{r}
 #| fig-align: center
-#| fig-width: 8
+#| fig-width: 12
 #| fig-height: 8
 
 study_thematic_analysis_results$`Teacher performance parameters` |>
@@ -314,7 +318,7 @@ study_thematic_analysis_results$`Teacher performance parameters` |>
 
 ```{r}
 #| fig-align: center
-#| fig-width: 8
+#| fig-width: 12
 #| fig-height: 8
 
 study_thematic_analysis_results$`Teacher performance results` |>
@@ -347,7 +351,7 @@ study_thematic_analysis_results$`Teacher performance results` |>
 
 ```{r}
 #| fig-align: center
-#| fig-width: 8
+#| fig-width: 12
 #| fig-height: 8
 
 study_thematic_analysis_results$`Student performance parameters` |>
@@ -380,7 +384,7 @@ study_thematic_analysis_results$`Student performance parameters` |>
 
 ```{r}
 #| fig-align: center
-#| fig-width: 8
+#| fig-width: 12
 #| fig-height: 8
 
 study_thematic_analysis_results$`Student performance results` |>
@@ -413,7 +417,7 @@ study_thematic_analysis_results$`Student performance results` |>
 
 ```{r}
 #| fig-align: center
-#| fig-width: 8
+#| fig-width: 12
 #| fig-height: 8
 
 study_thematic_analysis_results$Strengths |>
@@ -447,7 +451,7 @@ study_thematic_analysis_results$Strengths |>
 
 ```{r}
 #| fig-align: center
-#| fig-width: 8
+#| fig-width: 12
 #| fig-height: 8
 
 study_thematic_analysis_results$Weaknesses |>
@@ -480,7 +484,7 @@ study_thematic_analysis_results$Weaknesses |>
 
 ```{r}
 #| fig-align: center
-#| fig-width: 8
+#| fig-width: 12
 #| fig-height: 8
 
 study_thematic_analysis_results$Opportunities |>
@@ -513,7 +517,7 @@ study_thematic_analysis_results$Opportunities |>
 
 ```{r}
 #| fig-align: center
-#| fig-width: 8
+#| fig-width: 12
 #| fig-height: 8
 
 study_thematic_analysis_results$Threats |>
