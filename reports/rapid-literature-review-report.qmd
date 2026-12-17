@@ -27,6 +27,7 @@ author:
     affiliation:
       - name: University of Oxford
         department: Bodleian Health Care Libraries
+        url: https://ox.ac.uk
         city: Oxford
         country: United Kingdom
   - name: 
@@ -34,13 +35,19 @@ author:
       family: Guevarra
       literal: Ernest Guevarra
     orcid: 0000-0002-4887-4415
+    degrees:
+      - MD
+      - MPH
     email: ernest.guevarra@ndm.ox.ac.uk
     affiliation: 
       - name: University of Oxford
         department: Nuffield Department of Medicine
         group: Centre for Tropical Medicine and Global Health
+        url: https://ox.ac.uk
         city: Oxford
         country: United Kingdom
+      - name: Oxford Global Health Advisory
+        url: https://oxgha.org
   - name:
       given: Proochista
       family: Ariana
@@ -54,8 +61,11 @@ author:
       - name: University of Oxford
         department: Nuffield Department of Medicine
         group: Centre for Tropical Medicine and Global Health
+        url: https://ox.ac.uk
         city: Oxford
         country: United Kingdom
+      - name: Oxford Global Health Advisory
+        url: https://oxgha.org
 date: last-modified
 date-format: DD MMMM YYYY
 
@@ -63,6 +73,11 @@ bibliography:
   - ../bibliography/prism.bib
   - packages.bib
 csl: csl/nature.csl
+
+citation:
+  url: https://oxgha.org/atlas-prism/rapid-literature-review-report.html
+
+license: "CC BY"
 
 crossref:
   custom:
@@ -124,7 +139,7 @@ database <- c(
   "Web of Science Core Collection",
   "ProQuest Education Collection",
   "ProQuest Social Science Premium Collection",
-  "Overtion"
+  "Overton"
 )
 
 search <- c(
@@ -177,7 +192,9 @@ cat(
 
 The bibliographic information and the attached full text of each study were retrieved programmatically via an interface to [Zotero's application programming interface (API)](https://www.zotero.org/support/dev/web_api/v3/). Full text were then extracted from each study PDF file and formatted into [Markdown](https://markdown.org/) using the `{ragnar}` [@ragnar] package specifically for studies with native or true PDF files. For studies with scanned images of the pages of the full text saved as a PDF file, optical character recognition (OCR) was performed using an open source and locally-deployed large language model (LLM) with computer vision capabilities to extract the text. To improve Markdown formatting and to remove unnecessary layout features (e.g., page numbers, headers, and footers), an open source and locally-deployed LLM was used to review the formatting of the extracted text and to apply additional Markdown formatting particularly in setting appropriate headings. The processed and Markdown-formatted text were then split into document structure-aware chunks which were in turn embedded into a local vector database specifically created for this project. The text chunking and embedding into a vector database were done using the `{ragnar}` and the `{duckdb}` [@duckdb] R packages and an open source and locally-deployed text embedding LLM. The local vector database was then used for retrieval-augmented generation (RAG) specifically for retrieving relevant chunks of text using vector similarity search (VSS) on a topic of interest or a question to answered and explored.
 
-A fuller description of the use of LLM in text extraction and information processing is provided in @sec-llm.
+A description of the use of LLM in text extraction and information processing is provided in @sec-llm.
+
+The complete R workflow for document retrieval, text extraction, and information processing is available at <https://github.com/oxfordgha/atlas-prism/>.
 
 ### Thematic analysis {#sec-thematic-analysis}
 
@@ -220,7 +237,7 @@ data.frame(topic, specific) |>
 
 Using the vector database of text chunks from the studies, a search of relevant text to these topics was performed on each of the studies. These verbatim passages relevant to the topics were then analysed via inductive inference to generate relevant themes for each topic and then each study was then classified or assigned an appropriate theme based on the relevant information retrieved from the text chunks. All these were implemented using an open source and locally-deployed LLM.
 
-A fuller description of the use of LLM in thematic analysis is provided in @sec-llm.
+A description of the use of LLM in thematic analysis is provided in @sec-llm.
 
 ## Results {#sec-results}
 
@@ -840,7 +857,7 @@ Digital school models offer transformative potential for students with Special E
 ICT serves as an *integrating link* for students with motor disabilities, increasing their opportunity to be included in mainstream education and improving their ability to concentrate [@brodin_ict_2008]. 
 In London, teachers noted that gamification and visual materials are essential for supporting the social and academic development of students with behavioural problems [@ciftci_icts_2025].
 
-Global initiatives also target equity. The ProFuturo programme in Angola provided *hardware suitcases* and teacher training to children in vulnerable areas, resulting in increased student motivation and a positive effect on Science test scores [@pedro_vicente_using_2024]. Additionally, the development of AI tutoring bots in Seychellois Creole [@butgereit_using_2025] highlights the movement toward linguistically inclusive digital tools, ensuring that language barriers do not hinder mathematical learning.
+Global initiatives also target equity. The [ProFuturo](https://profuturo.education/en/) programme in Angola provided *hardware suitcases* and teacher training to children in vulnerable areas, resulting in increased student motivation and a positive effect on Science test scores [@pedro_vicente_using_2024]. Additionally, the development of AI tutoring bots in Seychellois Creole [@butgereit_using_2025] highlights the movement toward linguistically inclusive digital tools, ensuring that language barriers do not hinder mathematical learning.
 
 ### Systemic Implementation and Curriculum Frameworks {#sec-systemic-implementation}
 
@@ -851,7 +868,7 @@ Comparative analyses between Ukraine and the UK [@borysenko_experience_2020], as
 In Finland, the 2014 core curriculum reform mandated a shift toward digitality, but case studies indicate that the actual realisation of this strategy often depends more on the individual teacher's improvisational skills than on the available hardware [@gruters_english_2020].
 
 The *whole-school approach* appears to be the most sustainable model. 
-A case study of a Singaporean *future school* [@toh_leading_2016] suggests that when technology is used as an enabler for pedagogical reform, rather than a *bolt-on* addition, it can successfully shift the school culture toward student-centered learning. 
+A case study of a Singaporean *future school* [@toh_leading_2016] suggests that when technology is used as an enabler for pedagogical reform, rather than a *bolt-on* addition, it can successfully shift the school culture toward student-centred learning. 
 This is contrasted with the *rugged reality* where technical infrastructure is provided, but pedagogical uptake lags due to a lack of confidence and in-service training [@sinko_information_2000].
 
 ## Conclusion

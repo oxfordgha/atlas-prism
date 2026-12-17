@@ -11,6 +11,7 @@ title-slide-attributes:
 
 * Methods
 * Results
+* Discussion
 
 ## Methods {.center background-color="#002147"}
 
@@ -32,10 +33,36 @@ title-slide-attributes:
 
 > "...used key text words to search the title field only for papers about digitisation, technology, AI, “smart classroom*”, or ICT in all five databases, and the searches for the other three concepts were limited to specific fields in all databases except the Web of Science Core Collection, as the title, abstract, or keyword fields were all searched"
 
-## Methods: Search Strategy Example
+## Methods: Search Strategy by Database
 
-```
-( TITLE ( technolog* OR digital* OR AI OR "artificial intelligence" OR "smart classroom*" OR ICT ) ) AND ( ( TITLE ( teaching OR learning OR assessment OR evaluation ) OR ABS ( teaching OR learning OR assessment OR evaluation ) ) ) AND ( ( TITLE ( "primary educat*" OR "primary school*" ) OR ABS ( "primary educat*" OR "primary school*" ) ) ) AND ( ( TITLE ( Seychell* OR "united kingdom" OR UK OR britain OR scotland OR "northern ireland" OR wales OR england OR British OR London OR Estonia* OR Tallinn OR singapore* OR finland* OR finnish OR Helsinki OR Sweden OR Swedish OR Stockholm OR "united arab emirates" OR UAE OR Dubai ) OR ABS ( Seychell* OR "united kingdom" OR UK OR britain OR scotland OR "northern ireland" OR wales OR england OR British OR London OR Estonia* OR Tallinn OR singapore* OR finland* OR finnish OR Helsinki OR Sweden OR Swedish OR Stockholm OR "united arab emirates" OR UAE OR Dubai ) ) )
+```{r}
+#| echo: false
+#| html-table-processing: none
+
+
+database <- c(
+  "Scopus", 
+  "Web of Science Core Collection",
+  "ProQuest Education Collection",
+  "ProQuest Social Science Premium Collection",
+  "Overton"
+)
+
+search <- c(
+  r"((TITLE(technolog* OR digital* OR AI OR "artificial intelligence" OR "smart classroom*" OR ICT)) AND ((TITLE(teaching OR learning OR assessment OR evaluation) OR ABS(teaching OR learning OR assessment OR evaluation))) AND) ((TITLE("primary educat*" OR "primary school*") OR ABS("primary educat*" OR "primary school*" ))) AND ((TITLE(Seychell* OR "united kingdom" OR UK OR britain OR scotland OR "northern ireland" OR wales OR england OR British OR London OR Estonia* OR Tallinn OR singapore* OR finland* OR finnish OR Helsinki OR Sweden OR Swedish OR Stockholm OR "united arab emirates" OR UAE OR Dubai) OR ABS(Seychell* OR "united kingdom" OR UK OR britain OR scotland OR "northern ireland" OR wales OR england OR British OR London OR Estonia* OR Tallinn OR singapore* OR finland* OR finnish OR Helsinki OR Sweden OR Swedish OR Stockholm OR "united arab emirates" OR UAE OR Dubai))))",
+  r"(Title: technolog* OR digital* OR AI OR "artificial intelligence" OR "smart classroom*" OR ICT AND Topic: teaching OR learning OR assessment OR evaluation AND Topic: "primary educat*" OR "primary school*" AND Topic: Seychell* OR "united kingdom" OR UK OR britain OR scotland OR "northern ireland" OR wales OR england OR British OR London OR Estonia* OR Tallinn OR singapore* OR finland* OR finnish OR Helsinki OR Sweden OR Swedish OR Stockholm OR "united arab emirates" OR UAE OR Dubai)",
+  r"(title(technolog* OR digital* OR AI OR "artificial intelligence" OR "smart classroom*" OR ICT) AND summary(teaching OR learning OR assessment OR evaluation) AND summary("primary educat*" OR "primary school*") AND summary(Seychell* OR "united kingdom" OR UK OR britain OR scotland OR "northern ireland" OR wales OR england OR British OR London OR Estonia* OR Tallinn OR singapore* OR finland* OR finnish OR Helsinki OR Sweden OR Swedish OR Stockholm OR "united arab emirates" OR UAE OR Dubai))",
+  r"(title(technolog* OR digital* OR AI OR "artificial intelligence" OR "smart classroom*" OR ICT) AND summary(teaching OR learning OR assessment OR evaluation) AND summary("primary educat*" OR "primary school*") AND summary(Seychell* OR "united kingdom" OR UK OR britain OR scotland OR "northern ireland" OR wales OR england OR British OR London OR Estonia* OR Tallinn OR singapore* OR finland* OR finnish OR Helsinki OR Sweden OR Swedish OR Stockholm OR "united arab emirates" OR UAE OR Dubai))",
+  r"(title:(technolog* OR digital* OR AI OR "smart classroom" OR ICT) AND ("primary education" OR "primary school" or "primary schools")
+  Filter - Source Country: Finland, Singapore, Sweden, UK)"
+)
+
+data.frame(database, search) |>
+  knitr::kable(col.names = c("Database", "Search Strategy")) |>
+  kableExtra::kable_styling(
+    bootstrap_options = c("striped", "bordered"),
+    full_width = FALSE, font_size = 16
+  )
 ```
 
 ## Methods: Text Processing and Extraction {.smaller}
@@ -51,20 +78,40 @@ title-slide-attributes:
 * Retrieved verbatim quotes/text from each study/paper based on key topics of the review using a vector similarity search (VSS) of the database
 * Performed thematic analysis on the retrieved text and quotes for each of the key topics
 
-## Methods: Thematic Analysis - Key topics {.smaller}
+## Methods: Thematic Analysis - Key topics
 
-| **Key topic**          | **Specific topics**                                    |
-:------------------------|:-------------------------------------------------------|
-| Digital or ICT tool    | Name of digital or ICT tool                            |
-|                        | Who delivers/operates/implements/provides the tool/s   |
-|                        | How tools were delivered/operated/implemented/provided |
-|                        | Costs of delivery/operation/implementation/provision   |
-|                        | Training on the digital or ICT tool                    |
-| Performance - Teachers | Parameters                                             |
-|                        | Results                                                |
-| Performance - Students | Parameters                                             |
-|                        | Results                                                |
-| SWOT                   | Strengths - Weaknesses - Opportunities - Threats       |
+```{r}
+#| echo: false
+#| html-table-processing: none
+
+topic <- c(
+  rep("Digital or ICT tool", 5),
+  rep("Performance", 2),
+  rep("SWOT", 4)
+)
+
+specific <- c(
+  "Name of digital or ICT tool",
+  "Who delivers/operates/implements/provides the tool/s",
+  "How tools were delivered/operated/implemented/provided",
+  "Costs of delivery/operation/implementation/provision",
+  "Training on digital or ICT tool",
+  "Teachers",
+  "Students",
+  "Strengths",
+  "Weaknesses",
+  "Opportunities",
+  "Threats"
+)
+
+data.frame(topic, specific) |>
+  knitr::kable(col.names = c("Key topic", "Specific topic")) |>
+  kableExtra::kable_styling(
+    bootstrap_options = c("bordered"),
+    full_width = FALSE, font_size = 24
+  ) |>
+  kableExtra::collapse_rows(columns = 1, valign = "top")
+```
 
 ## Results {.center background-color="#002147"}
 
@@ -80,10 +127,13 @@ title-slide-attributes:
 | Total                                      | 575                       |
 | Total after deduplication                  | 280                       |
 
-## Results: Search Flowchart
+## Results: Screening Flowchart
 
 ```{mermaid}
 %%| fig-align: center
+%%| fig-height: 6
+%%| fig-responsive: false
+ 
 flowchart TD
   A[Studies from database/registers n = 575] --> |References removed as duplicates n = 295| B[Studies screened n = 280]
   B --> |Studies excluded n = 188| C[Studies sought for retrieval n = 92]
@@ -113,6 +163,7 @@ flowchart TD
 #| fig-align: center
 #| fig-width: 12
 #| fig-height: 8
+#| fig-responsive: false
 
 targets::tar_load(study_review_data)
 
@@ -127,11 +178,19 @@ study_review_data$country |>
   data.frame() |>
   stats::setNames(nm = c("Country", "n")) |>
   dplyr::arrange(n) |>
-  dplyr::mutate(Country = factor(x = Country, levels = as.character(Country))) |>
+  dplyr::mutate(
+    Country = factor(x = Country, levels = as.character(Country)),
+    Proportion = n / nrow(study_review_data)
+  ) |>
   ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = Country)) +
-  ggplot2::geom_col(fill = oxthema::get_oxford_colour("mauve"), alpha = 0.9) +
+  ggplot2::geom_col(fill = oxthema::get_oxford_colour("mauve"), alpha = 0.8) +
+  ggplot2::geom_text(
+    mapping = ggplot2::aes(label = scales::percent_format(accuracy = 1)(Proportion)),
+    nudge_x = 0.5,
+    size = 4
+  ) +
   ggplot2::scale_x_continuous(
-    breaks = seq(from = 0, to = 20, by = 4), limits = c(0, 20)
+    breaks = seq(from = 0, to = 16, by = 4), limits = c(0, 18)
   ) +
   oxthema::theme_oxford(grid = "Xx")
 ```
@@ -142,6 +201,7 @@ study_review_data$country |>
 #| fig-align: center
 #| fig-width: 12
 #| fig-height: 8
+#| fig-responsive: false
 
 targets::tar_load(
   c(
@@ -163,12 +223,18 @@ study_thematic_analysis_results$`Digital tools` |>
     `Types of Digital Tools` = factor(
       x = `Types of Digital Tools`,
       levels = as.character(`Types of Digital Tools`)
-    )
+    ),
+    Proportion = n / nrow(study_review_data)
   ) |>
   ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = `Types of Digital Tools`)) +
-  ggplot2::geom_col(fill = oxthema::get_oxford_colour("mauve"), alpha = 0.9) +
+  ggplot2::geom_col(fill = oxthema::get_oxford_colour("mauve"), alpha = 0.8) +
+  ggplot2::geom_text(
+    mapping = ggplot2::aes(label = scales::percent_format(accuracy = 1)(Proportion)),
+    nudge_x = 0.5,
+    size = 4
+  ) +
   ggplot2::scale_x_continuous(
-    breaks = seq(from = 0, to = 16, by = 4), limits = c(0, 16)
+    breaks = seq(from = 0, to = 18, by = 4), limits = c(0, 18)
   ) +
   oxthema::theme_oxford(grid = "Xx")  
 ```
@@ -183,6 +249,7 @@ study_thematic_analysis_results$`Digital tools` |>
 #| fig-align: center
 #| fig-width: 12
 #| fig-height: 8
+#| fig-responsive: false
 
 study_thematic_analysis_results$`Digital tools provider` |>
   dplyr::pull(themes) |>
@@ -196,10 +263,16 @@ study_thematic_analysis_results$`Digital tools provider` |>
     `Types of Digital Tools Providers` = factor(
       x = `Types of Digital Tools Providers`,
       levels = as.character(`Types of Digital Tools Providers`)
-    )
+    ),
+    Proportion = n / nrow(study_review_data)
   ) |>
   ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = `Types of Digital Tools Providers`)) +
-  ggplot2::geom_col(fill = oxthema::get_oxford_colour("mauve"), alpha = 0.9) +
+  ggplot2::geom_col(fill = oxthema::get_oxford_colour("mauve"), alpha = 0.8) +
+  ggplot2::geom_text(
+    mapping = ggplot2::aes(label = scales::percent_format(accuracy = 1)(Proportion)),
+    nudge_x = 0.75,
+    size = 4
+  ) +  
   ggplot2::scale_x_continuous(
     breaks = seq(from = 0, to = 28, by = 4), limits = c(0, 28)
   ) +
@@ -216,6 +289,7 @@ study_thematic_analysis_results$`Digital tools provider` |>
 #| fig-align: center
 #| fig-width: 12
 #| fig-height: 8
+#| fig-responsive: false
 
 study_thematic_analysis_results$`Digital tools method` |>
   dplyr::pull(themes) |>
@@ -229,12 +303,18 @@ study_thematic_analysis_results$`Digital tools method` |>
     `Types of Digital Tools Method` = factor(
       x = `Types of Digital Tools Method`,
       levels = as.character(`Types of Digital Tools Method`)
-    )
+    ),
+    Proportion = n / nrow(study_review_data)
   ) |>
   ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = `Types of Digital Tools Method`)) +
-  ggplot2::geom_col(fill = oxthema::get_oxford_colour("mauve"), alpha = 0.9) +
+  ggplot2::geom_col(fill = oxthema::get_oxford_colour("mauve"), alpha = 0.8) +
+  ggplot2::geom_text(
+    mapping = ggplot2::aes(label = scales::percent_format(accuracy = 1)(Proportion)),
+    nudge_x = 0.5,
+    size = 4
+  ) +
   ggplot2::scale_x_continuous(
-    breaks = seq(from = 0, to = 16, by = 4), limits = c(0, 16)
+    breaks = seq(from = 0, to = 18, by = 4), limits = c(0, 18)
   ) +
   oxthema::theme_oxford(grid = "Xx")  
 ```
@@ -254,6 +334,7 @@ study_thematic_analysis_results$`Digital tools method` |>
 #| fig-align: center
 #| fig-width: 12
 #| fig-height: 8
+#| fig-responsive: false
 
 study_thematic_analysis_results$`Digital tools training` |>
   dplyr::pull(themes) |>
@@ -267,10 +348,16 @@ study_thematic_analysis_results$`Digital tools training` |>
     `Types of Digital Tools Training` = factor(
       x = `Types of Digital Tools Training`,
       levels = as.character(`Types of Digital Tools Training`)
-    )
+    ),
+    Proportion = n / nrow(study_review_data)
   ) |>
   ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = `Types of Digital Tools Training`)) +
-  ggplot2::geom_col(fill = oxthema::get_oxford_colour("mauve"), alpha = 0.9) +
+  ggplot2::geom_col(fill = oxthema::get_oxford_colour("mauve"), alpha = 0.8) +
+  ggplot2::geom_text(
+    mapping = ggplot2::aes(label = scales::percent_format(accuracy = 1)(Proportion)),
+    nudge_x = 1,
+    size = 4
+  ) +  
   ggplot2::scale_x_continuous(
     breaks = seq(from = 0, to = 36, by = 4), limits = c(0, 36)
   ) +
@@ -287,6 +374,7 @@ study_thematic_analysis_results$`Digital tools training` |>
 #| fig-align: center
 #| fig-width: 12
 #| fig-height: 8
+#| fig-responsive: false
 
 study_thematic_analysis_results$`Teacher performance parameters` |>
   dplyr::pull(themes) |>
@@ -300,10 +388,16 @@ study_thematic_analysis_results$`Teacher performance parameters` |>
     `Types of Teacher Performance Parameters` = factor(
       x = `Types of Teacher Performance Parameters`,
       levels = as.character(`Types of Teacher Performance Parameters`)
-    )
+    ),
+    Proportion = n / nrow(study_review_data)
   ) |>
   ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = `Types of Teacher Performance Parameters`)) +
-  ggplot2::geom_col(fill = oxthema::get_oxford_colour("mauve"), alpha = 0.9) +
+  ggplot2::geom_col(fill = oxthema::get_oxford_colour("mauve"), alpha = 0.8) +
+  ggplot2::geom_text(
+    mapping = ggplot2::aes(label = scales::percent_format(accuracy = 1)(Proportion)),
+    nudge_x = 0.75,
+    size = 4
+  ) +
   ggplot2::scale_x_continuous(
     breaks = seq(from = 0, to = 24, by = 4), limits = c(0, 24)
   ) +
@@ -314,45 +408,13 @@ study_thematic_analysis_results$`Teacher performance parameters` |>
 
 `r study_thematic_analysis_summary$summary[study_thematic_analysis_summary$topic == "Teacher performance parameters"]`
 
-## Results: thematic analysis - teacher performance results
-
-```{r}
-#| fig-align: center
-#| fig-width: 12
-#| fig-height: 8
-
-study_thematic_analysis_results$`Teacher performance results` |>
-  dplyr::pull(themes) |>
-  unlist() |>
-  table() |>
-  data.frame() |>
-  stats::setNames(nm = c("Types of Teacher Performance Results", "n")) |>
-  dplyr::filter(n != 0) |>
-  dplyr::arrange(n) |>
-  dplyr::mutate(
-    `Types of Teacher Performance Results` = factor(
-      x = `Types of Teacher Performance Results`,
-      levels = as.character(`Types of Teacher Performance Results`)
-    )
-  ) |>
-  ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = `Types of Teacher Performance Results`)) +
-  ggplot2::geom_col(fill = oxthema::get_oxford_colour("mauve"), alpha = 0.9) +
-  ggplot2::scale_x_continuous(
-    breaks = seq(from = 0, to = 20, by = 4), limits = c(0, 20)
-  ) +
-  oxthema::theme_oxford(grid = "Xx")  
-```
-
-## Results: thematic analysis summary - teacher performance results
-
-`r study_thematic_analysis_summary$summary[study_thematic_analysis_summary$topic == "Teacher performance results"]`
-
 ## Results: thematic analysis - student performance parameters
 
 ```{r}
 #| fig-align: center
 #| fig-width: 12
 #| fig-height: 8
+#| fig-responsive: false
 
 study_thematic_analysis_results$`Student performance parameters` |>
   dplyr::pull(themes) |>
@@ -366,12 +428,18 @@ study_thematic_analysis_results$`Student performance parameters` |>
     `Types of Student Performance Parameters` = factor(
       x = `Types of Student Performance Parameters`,
       levels = as.character(`Types of Student Performance Parameters`)
-    )
+    ),
+    Proportion = n / nrow(study_review_data)
   ) |>
   ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = `Types of Student Performance Parameters`)) +
-  ggplot2::geom_col(fill = oxthema::get_oxford_colour("mauve"), alpha = 0.9) +
+  ggplot2::geom_col(fill = oxthema::get_oxford_colour("mauve"), alpha = 0.8) +
+  ggplot2::geom_text(
+    mapping = ggplot2::aes(label = scales::percent_format(accuracy = 1)(Proportion)),
+    nudge_x = 0.75,
+    size = 4
+  ) +
   ggplot2::scale_x_continuous(
-    breaks = seq(from = 0, to = 16, by = 4), limits = c(0, 16)
+    breaks = seq(from = 0, to = 20, by = 4), limits = c(0, 20)
   ) +
   oxthema::theme_oxford(grid = "Xx")  
 ```
@@ -380,45 +448,13 @@ study_thematic_analysis_results$`Student performance parameters` |>
 
 `r study_thematic_analysis_summary$summary[study_thematic_analysis_summary$topic == "Student performance parameters"]`
 
-## Results: thematic analysis - student performance results
-
-```{r}
-#| fig-align: center
-#| fig-width: 12
-#| fig-height: 8
-
-study_thematic_analysis_results$`Student performance results` |>
-  dplyr::pull(themes) |>
-  unlist() |>
-  table() |>
-  data.frame() |>
-  stats::setNames(nm = c("Types of Student Performance Results", "n")) |>
-  dplyr::filter(n != 0) |>
-  dplyr::arrange(n) |>
-  dplyr::mutate(
-    `Types of Student Performance Results` = factor(
-      x = `Types of Student Performance Results`,
-      levels = as.character(`Types of Student Performance Results`)
-    )
-  ) |>
-  ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = `Types of Student Performance Results`)) +
-  ggplot2::geom_col(fill = oxthema::get_oxford_colour("mauve"), alpha = 0.9) +
-  ggplot2::scale_x_continuous(
-    breaks = seq(from = 0, to = 24, by = 4), limits = c(0, 24)
-  ) +
-  oxthema::theme_oxford(grid = "Xx")  
-```
-
-## Results: thematic analysis summary - student performance results
-
-`r study_thematic_analysis_summary$summary[study_thematic_analysis_summary$topic == "Student performance results"]`
-
 ## Results: thematic analysis - strengths
 
 ```{r}
 #| fig-align: center
 #| fig-width: 12
 #| fig-height: 8
+#| fig-responsive: false
 
 study_thematic_analysis_results$Strengths |>
   dplyr::pull(themes) |>
@@ -432,12 +468,18 @@ study_thematic_analysis_results$Strengths |>
     Strengths = factor(
       x = Strengths,
       levels = as.character(Strengths)
-    )
+    ),
+    Proportion = n / nrow(study_review_data)
   ) |>
   ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = Strengths)) +
-  ggplot2::geom_col(fill = oxthema::get_oxford_colour("mauve"), alpha = 0.9) +
+  ggplot2::geom_col(fill = oxthema::get_oxford_colour("mauve"), alpha = 0.8) +
+  ggplot2::geom_text(
+    mapping = ggplot2::aes(label = scales::percent_format(accuracy = 1)(Proportion)),
+    nudge_x = 0.75,
+    size = 4
+  ) +
   ggplot2::scale_x_continuous(
-    breaks = seq(from = 0, to = 20, by = 4), limits = c(0, 20)
+    breaks = seq(from = 0, to = 28, by = 4), limits = c(0, 28)
   ) +
   oxthema::theme_oxford(grid = "Xx")  
 ```
@@ -453,6 +495,7 @@ study_thematic_analysis_results$Strengths |>
 #| fig-align: center
 #| fig-width: 12
 #| fig-height: 8
+#| fig-responsive: false
 
 study_thematic_analysis_results$Weaknesses |>
   dplyr::pull(themes) |>
@@ -466,10 +509,16 @@ study_thematic_analysis_results$Weaknesses |>
     Weaknesses = factor(
       x = Weaknesses,
       levels = as.character(Weaknesses)
-    )
+    ),
+    Proportion = n / nrow(study_review_data)
   ) |>
   ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = Weaknesses)) +
-  ggplot2::geom_col(fill = oxthema::get_oxford_colour("mauve"), alpha = 0.9) +
+  ggplot2::geom_col(fill = oxthema::get_oxford_colour("mauve"), alpha = 0.8) +
+  ggplot2::geom_text(
+    mapping = ggplot2::aes(label = scales::percent_format(accuracy = 1)(Proportion)),
+    nudge_x = 0.5,
+    size = 4
+  ) +
   ggplot2::scale_x_continuous(
     breaks = seq(from = 0, to = 16, by = 4), limits = c(0, 16)
   ) +
@@ -486,6 +535,7 @@ study_thematic_analysis_results$Weaknesses |>
 #| fig-align: center
 #| fig-width: 12
 #| fig-height: 8
+#| fig-responsive: false
 
 study_thematic_analysis_results$Opportunities |>
   dplyr::pull(themes) |>
@@ -499,12 +549,18 @@ study_thematic_analysis_results$Opportunities |>
     Opportunities = factor(
       x = Opportunities,
       levels = as.character(Opportunities)
-    )
+    ),
+    Proportion = n / nrow(study_review_data)
   ) |>
   ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = Opportunities)) +
-  ggplot2::geom_col(fill = oxthema::get_oxford_colour("mauve"), alpha = 0.9) +
+  ggplot2::geom_col(fill = oxthema::get_oxford_colour("mauve"), alpha = 0.8) +
+  ggplot2::geom_text(
+    mapping = ggplot2::aes(label = scales::percent_format(accuracy = 1)(Proportion)),
+    nudge_x = 0.5,
+    size = 4
+  ) +
   ggplot2::scale_x_continuous(
-    breaks = seq(from = 0, to = 12, by = 4), limits = c(0, 12)
+    breaks = seq(from = 0, to = 18, by = 4), limits = c(0, 18)
   ) +
   oxthema::theme_oxford(grid = "Xx")  
 ```
@@ -519,6 +575,7 @@ study_thematic_analysis_results$Opportunities |>
 #| fig-align: center
 #| fig-width: 12
 #| fig-height: 8
+#| fig-responsive: false
 
 study_thematic_analysis_results$Threats |>
   dplyr::pull(themes) |>
@@ -532,12 +589,18 @@ study_thematic_analysis_results$Threats |>
     Threats = factor(
       x = Threats,
       levels = as.character(Threats)
-    )
+    ),
+    Proportion = n / nrow(study_review_data)
   ) |>
   ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = Threats)) +
-  ggplot2::geom_col(fill = oxthema::get_oxford_colour("mauve"), alpha = 0.9) +
+  ggplot2::geom_col(fill = oxthema::get_oxford_colour("mauve"), alpha = 0.8) +
+  ggplot2::geom_text(
+    mapping = ggplot2::aes(label = scales::percent_format(accuracy = 1)(Proportion)),
+    nudge_x = 0.5,
+    size = 4
+  ) +
   ggplot2::scale_x_continuous(
-    breaks = seq(from = 0, to = 16, by = 4), limits = c(0, 16)
+    breaks = seq(from = 0, to = 20, by = 4), limits = c(0, 20)
   ) +
   oxthema::theme_oxford(grid = "Xx")  
 ```
@@ -546,4 +609,77 @@ study_thematic_analysis_results$Threats |>
 
 `r study_thematic_analysis_summary$summary[study_thematic_analysis_summary$topic == "Threats"]`
 
+## Discussion {.center background-color="#002147"}
+
+## Academic Achievement and Cognitive Outcomes
+
+* the evidence is nuanced, suggesting that hardware alone is insufficient for academic gains
+
+* Sweden: presence of laptops does not automatically translate to higher national standardised test scores
+
+* UAE: the use of specific web-based learning platforms showed a more positive impact on mathematics achievement compared to traditional teaching methods
+
+## Academic Achievement and Cognitive Outcomes
+
+* effectiveness of digital tools depends on subject and the age of learner
+
+* positive correlation between digital resources and academic performance when teaching adopts gamification and project-based learning
+
+* impact of computer-assisted instruction greatest in pre-school and kindergarten children; modest in elementary school
+
+## Role of the Teacher and Professional Development
+
+* teachers' role shifts from primary source of knowledge to a facilitator of learning requiring significant ***digipedagogical*** competence
+
+* Singapore: training of pre-service teachers important for them to integrate technology meaningfully
+
+* Challenges faced by teachers: lack of resources, lack of skills
+
+* Digitisation vs Digitalisation
+
+## Student Engagement, Motivation, and Creativity
+
+* fosters student engagement and higher-order thinking skills
+
+* Ireland: increase students' mathematical confidence and behavioural engagement
+
+* Finland: ***invention pedagogy*** within STEAM education encouraged multidisciplinary, creative processes
+
+* However, some students' engagement remains *perfunctory* when ICT use in school is not well-integrated
+
+## Inclusion and Accessibility {.smaller}
+
+* offer transformative potential for students with Special Educational Needs and Disabilities (SEND) and those in vulnerable socio-economic positions
+
+* *integrating link* for students with motor disabilities, increasing their opportunity to be included in mainstream education and improving their ability to concentrate
+
+* programme in Angola provided *hardware suitcases* and teacher training to children in vulnerable areas, resulting in increased student motivation and a positive effect on Science test scores
+
+* AI tutoring bots in Seychellois Creole highlights the movement toward linguistically inclusive digital tools, ensuring that language barriers do not hinder mathematical learning
+
+## Systemic Implementation and Curriculum Frameworks
+
+* impact of technology is heavily mediated by the national and institutional frameworks within which it is deployed
+
+* *integrated* vs *discrete* ICT models
+
+* *whole-school approach* appears to be the most sustainable model
+
+* technology is used as an enabler for pedagogical reform, rather than a *bolt-on* addition, shifts the school culture toward student-centred learning
+
+## Conclusion
+
+* impact of digital school models on primary education is not a direct result of technology acquisition, but rather a product of the interaction between *tools, pedagogy, and professional competence*
+
+* significantly enhances student engagement, foster creativity, and provide essential accessibility for students with SEND
+
+* impact on standardised academic achievement is inconsistent and highly dependent on the instructional strategies employed.
+
+## Conclusion
+
+* success of any digital model is predicated on the teacher's ability to move beyond the mere use of devices toward a sophisticated *digipedagogical* approach
+
+* move away from isolated ICT lessons toward an integrated, whole-school culture of innovation. 
+
+* transition from *digitisation (converting analog tasks to digital)* to *digitalisation (reimagining learning through digital possibilities)*
 
