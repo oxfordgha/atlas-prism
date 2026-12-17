@@ -699,6 +699,11 @@ review_targets <- tar_plan(
   ),
 
   tar_target(
+    name = study_pico_summary_flattened,
+    command = flatten_pico_summary(pico_summary = study_pico_summary)
+  ),
+
+  tar_target(
     name = study_literature_review_prompt_file,
     command = "prompts/literature_review_prompt.md",
     format = "file"
@@ -776,7 +781,7 @@ output_targets <- tar_plan(
     name = study_review_data_flattened_csv,
     command = output_to_csv(
       df = study_review_data_flattened,
-      file_path = "data/study_review_data.xlsx"
+      file_path = "data/study_review_data.csv"
     ),
     format = "file"
   ),
@@ -819,17 +824,52 @@ output_targets <- tar_plan(
     command = output_to_xlsx(
       df = study_thematic_analysis_summary,
       file_path = "outputs/study_thematic_analysis_summary.xlsx"
-    )
+    ),
+    format = "file"
+  ),
+
+  ### Output PICO summary to CSV ----
+  tar_target(
+    name = study_pico_summary_csv,
+    command = output_to_csv(
+      df = study_pico_summary_flattened,
+      file_path = "data/study_pico_summary.csv"
+    ),
+    format = "file"
+  ),
+
+  ### Output PICO summary to XLSX ----
+  tar_target(
+    name = study_pico_summary_xlsx,
+    command = output_to_xlsx(
+      df = study_pico_summary_flattened,
+      file_path = "data/study_pico_summary.xlsx"
+    ),
+    format = "file"
   )
 )
 
 
 ## Reporting targets ----
 report_targets <- tar_plan(
-  ### Render slide deck ----
+  ### Render preliminary slide deck ----
   tar_quarto(
     name = study_preliminary_results_deck,
     path = "presentations/preliminary-results.qmd",
+    working_directory = here::here()
+  ),
+
+  ### Render final slide deck ----
+  tar_quarto(
+    name = study_final_deck,
+    path = "presentations/final-presentation.qmd",
+    working_directory = here::here()
+  ),
+
+  ### Render review report ----
+  tar_quarto(
+    name = study_literature_review_report,
+    path = "reports/rapid-literature-review-report.qmd",
     working_directory = here::here()
   )
 )

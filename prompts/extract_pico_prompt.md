@@ -11,7 +11,6 @@ You are an experienced researcher performing a literature review on **the impact
 ## JSON schema definition
 You must populate the following JSON object.
 
-* `country` (String): **Required.** Country in which the study is set.
 * `population` (String): **Required.** The defined population from which groups of subjects were studied defined by traits like age, condition, setting, or eligibility criteria.
 * `outcomes` (String): **Required.** The outcomes that were measured by the study.
 * `intervention` (String): **Required.** A planned action or treatment introduced by the researcher specifically for the study or any factor that may influence an outcome.
@@ -22,9 +21,6 @@ You must populate the following JSON object.
 ```json
 [
   {
-    "country": [
-      "Singapore"
-    ],
     "population": [
       "preschool children aged between two and six years old"
     ],

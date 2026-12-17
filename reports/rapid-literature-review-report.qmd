@@ -1,0 +1,866 @@
+---
+title: The impact of digital school models on primary schools and its implications on Seychelles
+subtitle: A Rapid Literature Review
+author:
+  - name: 
+      given: Justin
+      family: Zelime
+      literal: Justin Zelime
+    orcid: 0000-0002-1341-3854
+    degrees:
+      - PhD
+      - MA
+    affiliation:
+      - name: Seychelles Ministry of Education
+        department: General Education and Curriculum
+        url: https://edu.gov.sc/education-services-department/
+  - name:
+      given: Eli
+      family: Harriss
+      literal: Eli Harriss
+    orcid: 0000-0003-4635-8959
+    degrees:
+      - MA
+      - MSc
+      - MCLIP
+      - AFHEA
+    affiliation:
+      - name: University of Oxford
+        department: Bodleian Health Care Libraries
+        city: Oxford
+        country: United Kingdom
+  - name: 
+      given: Ernest
+      family: Guevarra
+      literal: Ernest Guevarra
+    orcid: 0000-0002-4887-4415
+    email: ernest.guevarra@ndm.ox.ac.uk
+    affiliation: 
+      - name: University of Oxford
+        department: Nuffield Department of Medicine
+        group: Centre for Tropical Medicine and Global Health
+        city: Oxford
+        country: United Kingdom
+  - name:
+      given: Proochista
+      family: Ariana
+      literal: Proochsita Ariana
+    orcid: 0000-0002-4887-4415
+    degrees:
+      - DPhil
+      - PGDipLATHE
+      - SM
+    affiliation: 
+      - name: University of Oxford
+        department: Nuffield Department of Medicine
+        group: Centre for Tropical Medicine and Global Health
+        city: Oxford
+        country: United Kingdom
+date: last-modified
+date-format: DD MMMM YYYY
+
+bibliography:
+  - ../bibliography/prism.bib
+  - packages.bib
+csl: csl/nature.csl
+
+crossref:
+  custom:
+    - kind: float
+      reference-prefix: Prompt
+      key: pro
+
+lightbox: auto
+
+format: 
+  html:
+    toc: true
+    toc-location: left
+    embed-resources: true
+    mermaid-format: png
+    grid:
+      body-width: 900px
+      margin-width: 300px
+    code-tools:
+      source: https://github.com/oxfordgha/atlas-prism/blob/main/reports/rapid-literature-review-report.qmd
+---
+
+```{r setup}
+#| echo: false
+
+suppressPackageStartupMessages(source(here::here("packages.R")))
+for (f in list.files(here::here("R"), full.names = TRUE)) source (f)
+
+targets::tar_load(
+  c(
+    study_review_data, study_review_data_flattened,
+    study_thematic_analysis_results, 
+    study_thematic_analysis_codebook,
+    study_thematic_analysis_summary
+  )
+)
+```
+
+## Introduction {#sec-introduction}
+
+The integration of digital school models in primary education has evolved from the mere provision of hardware to the implementation of complex techno-pedagogical frameworks.
+This review synthesises evidence from 55 studies to explore the various digital tools used in primary school, how they are implemented, and how digital interventions impact *academic performance*, *teacher professional development*, *student engagement*, and *inclusive education*.
+
+## Methods {#sec-methods}
+
+### Literature search {#sec-literature-search}
+
+An information specialist searched two multidisciplinary databases ([Scopus](https://www.elsevier.com/products/scopus) and the [Web of Science Core Collection](https://www.webofscience.com)), an Education database ([ProQuest Education Collection](https://www.proquest.com/education1/)), a Social Sciences database ([ProQuest Social Science Premium Collection](https://www.proquest.com/socialsciencepremium)), and a policy database ([Overton](https://www.overton.io/)) on 07 May 2026 for relevant studies about digitisation or digital technologies in primary schools or in primary education, and the impact on learning, teaching, assessment, or evaluation as outcomes in the Seychelles, UK, Estonia, Finland, Sweden, Singapore, or the UAE as specific countries of interest, with the purpose of producing a policy brief about both best practice and potential problems associated with this topic. To increase the specificity and narrow down the focus of the search results for this rapid literature review, the search strategies used key text words to search the title field only for papers about digitisation, technology, artificial intelligence (AI), “smart classroom*”, or ICT in all five databases, and the searches for the other three concepts were limited to specific fields in all databases except the Web of Science Core Collection, as the title, abstract, or keyword fields were all searched.  No additional limits were applied to the results. Additional references were retrieved from country-specific searches constructed for Google to retrieve reports or policies, as the searches were limited to portable document format (PDF) as the file format. The full strategies are available in @tbl-database-search.
+
+```{r}
+#| label: tbl-database-search
+#| tbl-cap: Search strategy by database
+#| echo: false
+#| html-table-processing: none
+
+
+database <- c(
+  "Scopus", 
+  "Web of Science Core Collection",
+  "ProQuest Education Collection",
+  "ProQuest Social Science Premium Collection",
+  "Overtion"
+)
+
+search <- c(
+  r"((TITLE(technolog* OR digital* OR AI OR "artificial intelligence" OR "smart classroom*" OR ICT)) AND ((TITLE(teaching OR learning OR assessment OR evaluation) OR ABS(teaching OR learning OR assessment OR evaluation))) AND) ((TITLE("primary educat*" OR "primary school*") OR ABS("primary educat*" OR "primary school*" ))) AND ((TITLE(Seychell* OR "united kingdom" OR UK OR britain OR scotland OR "northern ireland" OR wales OR england OR British OR London OR Estonia* OR Tallinn OR singapore* OR finland* OR finnish OR Helsinki OR Sweden OR Swedish OR Stockholm OR "united arab emirates" OR UAE OR Dubai) OR ABS(Seychell* OR "united kingdom" OR UK OR britain OR scotland OR "northern ireland" OR wales OR england OR British OR London OR Estonia* OR Tallinn OR singapore* OR finland* OR finnish OR Helsinki OR Sweden OR Swedish OR Stockholm OR "united arab emirates" OR UAE OR Dubai))))",
+  r"(Title: technolog* OR digital* OR AI OR "artificial intelligence" OR "smart classroom*" OR ICT AND Topic: teaching OR learning OR assessment OR evaluation AND Topic: "primary educat*" OR "primary school*" AND Topic: Seychell* OR "united kingdom" OR UK OR britain OR scotland OR "northern ireland" OR wales OR england OR British OR London OR Estonia* OR Tallinn OR singapore* OR finland* OR finnish OR Helsinki OR Sweden OR Swedish OR Stockholm OR "united arab emirates" OR UAE OR Dubai)",
+  r"(title(technolog* OR digital* OR AI OR "artificial intelligence" OR "smart classroom*" OR ICT) AND summary(teaching OR learning OR assessment OR evaluation) AND summary("primary educat*" OR "primary school*") AND summary(Seychell* OR "united kingdom" OR UK OR britain OR scotland OR "northern ireland" OR wales OR england OR British OR London OR Estonia* OR Tallinn OR singapore* OR finland* OR finnish OR Helsinki OR Sweden OR Swedish OR Stockholm OR "united arab emirates" OR UAE OR Dubai))",
+  r"(title(technolog* OR digital* OR AI OR "artificial intelligence" OR "smart classroom*" OR ICT) AND summary(teaching OR learning OR assessment OR evaluation) AND summary("primary educat*" OR "primary school*") AND summary(Seychell* OR "united kingdom" OR UK OR britain OR scotland OR "northern ireland" OR wales OR england OR British OR London OR Estonia* OR Tallinn OR singapore* OR finland* OR finnish OR Helsinki OR Sweden OR Swedish OR Stockholm OR "united arab emirates" OR UAE OR Dubai))",
+  r"(title:(technolog* OR digital* OR AI OR "smart classroom" OR ICT) AND ("primary education" OR "primary school" or "primary schools")
+  Filter - Source Country: Finland, Singapore, Sweden, UK)"
+)
+
+data.frame(database, search) |>
+  knitr::kable(col.names = c("Database", "Search Strategy")) |>
+  kableExtra::kable_styling(
+    bootstrap_options = c("striped", "bordered"),
+    full_width = FALSE, font_size = 12
+  )
+```
+
+### Screening of studies {#sec-screening-studies}
+
+All references were exported to [Covidence](https://www.covidence.org/) for deduplication and screening. Screening was performed using the abstract of the studies and the main criteria for selecting a study for inclusion to the review was relevance to the research question.
+
+Full bibliographic data for the studies included in the review were exported from Covidence as a Research Information Systems (RIS) file and imported to [Zotero](https://www.zotero.org/) into a [group library specific for the project](https://www.zotero.org/groups/6782509/atlas-prism/library). Full text PDF copies of the 55 studies/papers were retrieved either via Zotero, directly from publisher web source or HTML reference, or through scanned copies via the Bodleian Libraries. Once retrieved, they were then attached to the Zotero record.
+
+### Document retrieval, text extraction, and information processing {#sec-retrieval-extraction-processing}
+
+A computational pipeline was developed using [R](https://r-project.org) [@rstats] to programmatically retrieve the full text file, extract the text, search for the relevant information, and process the information from each of the studies in relation to the literature review. This computation pipeline is schematically illustrated in @fig-pipeline-diagram below (click on image to enlarge).
+
+```{r}
+#| results: asis
+#| echo: false
+
+cat(
+  c(
+    "```{mermaid}",
+    "%%| label: fig-pipeline-diagram",
+    "%%| fig-cap: Flowchart of the document retrieval, text extraction, and information processing pipeline",
+    "%%| fig-height: 8",
+    "%%| fig-responsive: false",
+    targets::tar_mermaid(
+      targets_only = TRUE, outdated = FALSE, legend = FALSE, color = FALSE
+    ),
+    "```"
+  ),
+  sep = "\n"
+)
+
+```
+
+The bibliographic information and the attached full text of each study were retrieved programmatically via an interface to [Zotero's application programming interface (API)](https://www.zotero.org/support/dev/web_api/v3/). Full text were then extracted from each study PDF file and formatted into [Markdown](https://markdown.org/) using the `{ragnar}` [@ragnar] package specifically for studies with native or true PDF files. For studies with scanned images of the pages of the full text saved as a PDF file, optical character recognition (OCR) was performed using an open source and locally-deployed large language model (LLM) with computer vision capabilities to extract the text. To improve Markdown formatting and to remove unnecessary layout features (e.g., page numbers, headers, and footers), an open source and locally-deployed LLM was used to review the formatting of the extracted text and to apply additional Markdown formatting particularly in setting appropriate headings. The processed and Markdown-formatted text were then split into document structure-aware chunks which were in turn embedded into a local vector database specifically created for this project. The text chunking and embedding into a vector database were done using the `{ragnar}` and the `{duckdb}` [@duckdb] R packages and an open source and locally-deployed text embedding LLM. The local vector database was then used for retrieval-augmented generation (RAG) specifically for retrieving relevant chunks of text using vector similarity search (VSS) on a topic of interest or a question to answered and explored.
+
+A fuller description of the use of LLM in text extraction and information processing is provided in @sec-llm.
+
+### Thematic analysis {#sec-thematic-analysis}
+
+To provide a structure for the review, topics were developed for use in inductive exploration of relevant themes (see @tbl-topics).
+
+```{r}
+#| label: tbl-topics
+#| tbl-cap: Topics explored in thematic analysis
+#| echo: false
+#| html-table-processing: none
+
+topic <- c(
+  rep("Digital or ICT tool", 5),
+  rep("Performance", 2),
+  rep("SWOT", 4)
+)
+
+specific <- c(
+  "Name of digital or ICT tool",
+  "Who delivers/operates/implements/provides the tool/s",
+  "How tools were delivered/operated/implemented/provided",
+  "Costs of delivery/operation/implementation/provision",
+  "Training on digital or ICT tool",
+  "Teachers",
+  "Students",
+  "Strengths",
+  "Weaknesses",
+  "Opportunities",
+  "Threats"
+)
+
+data.frame(topic, specific) |>
+  knitr::kable(col.names = c("Key topic", "Specific topic")) |>
+  kableExtra::kable_styling(
+    bootstrap_options = c("bordered"),
+    full_width = FALSE
+  ) |>
+  kableExtra::collapse_rows(columns = 1, valign = "top")
+```
+
+Using the vector database of text chunks from the studies, a search of relevant text to these topics was performed on each of the studies. These verbatim passages relevant to the topics were then analysed via inductive inference to generate relevant themes for each topic and then each study was then classified or assigned an appropriate theme based on the relevant information retrieved from the text chunks. All these were implemented using an open source and locally-deployed LLM.
+
+A fuller description of the use of LLM in thematic analysis is provided in @sec-llm.
+
+## Results {#sec-results}
+
+### Search {#sec-search-results}
+
+The search strategy achieved the following results shown in @tbl-search-results-by-source.
+
+```{r}
+#| label: tbl-search-results-by-source
+#| tbl-cap: Search results by database source
+#| echo: false
+#| html-table-processing: none
+
+database <- c(
+  "Scopus",
+  "Web of Science Core Collection",
+  "ProQuest Education Complete",
+  "ProQuest Social Science Premium Collection",
+  "Overton",
+  "Total",
+  "Total after deduplication"
+)
+
+search_results <- c(168, 138, 118, 135, 16, 575, 280)
+
+data.frame(database, search_results) |>
+  knitr::kable(col.names = c("Database", "No. of Search Results")) |>
+  kableExtra::kable_styling(
+    bootstrap_options = c("striped", "bordered"),
+    full_width = FALSE
+  )
+```
+
+### Screening {#sec-search-screening}
+
+The screening flow diagram (based on Preferred Reporting Items for Systematic reviews and Meta-Analyses or PRISMA) is shown in @fig-screening-flow-diagram.
+
+```{mermaid}
+%%| label: fig-screening-flow-diagram
+%%| fig-cap: Screening flow diagram (based on PRISMA)
+%%| fig-align: center
+%%| fig-height: 6
+%%| fig-responsive: false
+flowchart TD
+  A["Studies from database/registers n = 575<br/><br/>Scopus n = 168<br/>WOS n = 138<br/>ProQuest Edu n = 118<br/>ProQuest Soc Sci n = 135<br/>Overton n = 16"] --> |"References removed as duplicates n = 295<br/><br/>Duplicates removed by Covidence"| B[Studies screened n = 280]
+  B --> |Studies excluded n = 188| C[Studies sought for retrieval n = 92]
+  C --> D[Studies assessed for eligibility n = 92]
+  D --> |Studies excluded n = 37| E[Studies included in review n = 55]
+```
+
+Bibliographic entries for each of the 55 studies included in the review is at @sec-study-list.
+
+### Document retrieval {#sec-doc-retrieval}
+
+Out of the 55 studies included in the review, 52 had full text available to access from publishers or from the study website or link. Of the 3 studies that did not have full text available for download had digital copies available on request via the [Bodleian Libraries](https://www.bodleian.ox.ac.uk/home). The third study was not available from the Bodleian and was not available generally on the internet as well. Only 54 of the 55 studies included in the review had full text available.
+
+### Country context
+
+The distribution of the studies reviewed by country context is shown in @fig-country-context below. 75% of the studies were done in the United Kingdom (30%), Finland (17%), Sweden (17%), and Singapore (11%).
+
+```{r}
+#| label: fig-country-context
+#| fig-cap: Country context of the reviewed studies
+#| fig-align: center
+#| fig-width: 10
+#| fig-height: 8
+#| fig-responsive: false
+#| echo: false
+
+study_review_data$country |>
+  unlist() |>
+  sub(
+    pattern = "\\s\\(England\\)|\\s\\(Flanders\\)|\\s\\(UAE\\)",
+    replacement = "", x = _
+  ) |>
+  sub(pattern = "England|Scotland|Wales|United Kingdom", replacement = "UK", x = _) |>
+  table() |>
+  data.frame() |>
+  stats::setNames(nm = c("Country", "n")) |>
+  dplyr::arrange(n) |>
+  dplyr::mutate(
+    Country = factor(x = Country, levels = as.character(Country)),
+    Proportion = n / nrow(study_review_data)
+  ) |>
+  ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = Country)) +
+  ggplot2::geom_col(fill = oxthema::get_oxford_colour("mauve"), alpha = 0.8) +
+  ggplot2::geom_text(
+    mapping = ggplot2::aes(label = scales::percent_format(accuracy = 1)(Proportion)),
+    nudge_x = 0.5,
+    size = 4
+  ) +
+  ggplot2::scale_x_continuous(
+    breaks = seq(from = 0, to = 16, by = 4), limits = c(0, 18)
+  ) +
+  oxthema::theme_oxford(grid = "Xx")
+```
+
+### Digital tools
+
+The identified tools span a wide array of hardware and software, ranging from legacy equipment like CD-ROMs and DVD players to modern Generative AI and augmented reality. The dominant tools are personal computing devices (laptops and tablets) and interactive display hardware (projectors and whiteboards), with a significant split between studies focusing on general productivity/administrative software and those focusing on specialised educational platforms or programming environments. There were 5 studies (9%) that didn't discuss or study the use of a specific tool hence this topic was not applicable to those studies.
+
+```{r}
+#| label: fig-digital-tools
+#| fig-cap: Themes of digital tools observed/assessed/implemented in the reviewed studies
+#| fig-align: center
+#| fig-width: 10
+#| fig-height: 8
+#| fig-responsive: false
+#| echo: false
+
+study_thematic_analysis_results$`Digital tools` |>
+  dplyr::pull(themes) |>
+  unlist() |>
+  table() |>
+  data.frame() |>
+  stats::setNames(nm = c("Types of Digital Tools", "n")) |>
+  dplyr::filter(n != 0) |>
+  dplyr::arrange(n) |>
+  dplyr::mutate(
+    `Types of Digital Tools` = factor(
+      x = `Types of Digital Tools`,
+      levels = as.character(`Types of Digital Tools`)
+    ),
+    Proportion = n / nrow(study_review_data)
+  ) |>
+  ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = `Types of Digital Tools`)) +
+  ggplot2::geom_col(fill = oxthema::get_oxford_colour("mauve"), alpha = 0.8) +
+  ggplot2::geom_text(
+    mapping = ggplot2::aes(label = scales::percent_format(accuracy = 1)(Proportion)),
+    nudge_x = 0.5,
+    size = 4
+  ) +
+  ggplot2::scale_x_continuous(
+    breaks = seq(from = 0, to = 18, by = 4), limits = c(0, 18)
+  ) +
+  oxthema::theme_oxford(grid = "Xx")  
+```
+
+### Digital tools provider {#sec-digital-provider}
+
+The studies identify a diverse range of providers, from grassroots classroom practitioners to national government bodies. The dominant provider is clearly the teaching staff (50%), though there is a notable differentiation between those implementing tools internally via school leadership and those driven by external research or government mandates. Eight (14%) of the studies either did not discuss or focus on a specific digital tool or did not mention specifically the providers of the digital tools hence this topic is not applicable to them.
+
+```{r}
+#| label: fig-digital-provider
+#| fig-cap: Themes of types or providers of digital tools observed/assessed/implemented in the reviewed studies
+#| fig-align: center
+#| fig-width: 10
+#| fig-height: 8
+#| fig-responsive: false
+#| echo: false
+
+study_thematic_analysis_results$`Digital tools provider` |>
+  dplyr::pull(themes) |>
+  unlist() |>
+  table() |>
+  data.frame() |>
+  stats::setNames(nm = c("Types of Digital Tools Providers", "n")) |>
+  dplyr::filter(n != 0) |>
+  dplyr::arrange(n) |>
+  dplyr::mutate(
+    `Types of Digital Tools Providers` = factor(
+      x = `Types of Digital Tools Providers`,
+      levels = as.character(`Types of Digital Tools Providers`)
+    ),
+    Proportion = n / nrow(study_review_data)
+  ) |>
+  ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = `Types of Digital Tools Providers`)) +
+  ggplot2::geom_col(fill = oxthema::get_oxford_colour("mauve"), alpha = 0.8) +
+  ggplot2::geom_text(
+    mapping = ggplot2::aes(label = scales::percent_format(accuracy = 1)(Proportion)),
+    nudge_x = 0.75,
+    size = 4
+  ) +  
+  ggplot2::scale_x_continuous(
+    breaks = seq(from = 0, to = 28, by = 4), limits = c(0, 28)
+  ) +
+  oxthema::theme_oxford(grid = "Xx")  
+```
+
+### Digital tools method {#sec-digital-method}
+
+The studies reveal a diverse array of ICT implementation methods, ranging from systemic national strategies and infrastructure provision to specific pedagogical frameworks. The dominant approach is the integration of digital tools across the curriculum (cross-curricular), and there is a notable divide between high-level systemic deployments (e.g., 1:1 device programs) and micro-level pedagogical strategies (e.g., gamification and project-based learning).
+
+There are 5 (11%) of the reviewed studies that didn't discuss or focus on a specific digital tool so this topic is not applicable to those studies.
+
+```{r}
+#| label: fig-digital-method
+#| fig-cap: Themes of methods of delivery/provision/implementation of digital tools in the reviewed studies
+#| fig-align: center
+#| fig-width: 10
+#| fig-height: 8
+#| fig-responsive: false
+#| echo: false
+
+study_thematic_analysis_results$`Digital tools method` |>
+  dplyr::pull(themes) |>
+  unlist() |>
+  table() |>
+  data.frame() |>
+  stats::setNames(nm = c("Types of Digital Tools Method", "n")) |>
+  dplyr::filter(n != 0) |>
+  dplyr::arrange(n) |>
+  dplyr::mutate(
+    `Types of Digital Tools Method` = factor(
+      x = `Types of Digital Tools Method`,
+      levels = as.character(`Types of Digital Tools Method`)
+    ),
+    Proportion = n / nrow(study_review_data)
+  ) |>
+  ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = `Types of Digital Tools Method`)) +
+  ggplot2::geom_col(fill = oxthema::get_oxford_colour("mauve"), alpha = 0.8) +
+  ggplot2::geom_text(
+    mapping = ggplot2::aes(label = scales::percent_format(accuracy = 1)(Proportion)),
+    nudge_x = 0.5,
+    size = 4
+  ) +
+  ggplot2::scale_x_continuous(
+    breaks = seq(from = 0, to = 18, by = 4), limits = c(0, 18)
+  ) +
+  oxthema::theme_oxford(grid = "Xx")  
+```
+
+### Digital tools training {#sec-digital-training}
+
+The studies show a significant tension between a widespread perceived or actual lack of training and the existence of targeted professional development (12%). While many studies report that training is missing or insufficient (59%), the training that is provided tends to fall into two dominant camps: formal pedagogical/technical workshops for teachers and curriculum-integrated digital literacy for students. There is also a notable presence of informal, peer-led support mechanisms as a substitute for formal systemic training.
+
+```{r}
+#| label: fig-digital-training
+#| fig-cap: Themes of types of training on digital tools described in the reviewed studies
+#| fig-align: center
+#| fig-width: 10
+#| fig-height: 8
+#| fig-responsive: false
+#| echo: false
+
+study_thematic_analysis_results$`Digital tools training` |>
+  dplyr::pull(themes) |>
+  unlist() |>
+  table() |>
+  data.frame() |>
+  stats::setNames(nm = c("Types of Digital Tools Training", "n")) |>
+  dplyr::filter(n != 0) |>
+  dplyr::arrange(n) |>
+  dplyr::mutate(
+    `Types of Digital Tools Training` = factor(
+      x = `Types of Digital Tools Training`,
+      levels = as.character(`Types of Digital Tools Training`)
+    ),
+    Proportion = n / nrow(study_review_data)
+  ) |>
+  ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = `Types of Digital Tools Training`)) +
+  ggplot2::geom_col(fill = oxthema::get_oxford_colour("mauve"), alpha = 0.8) +
+  ggplot2::geom_text(
+    mapping = ggplot2::aes(label = scales::percent_format(accuracy = 1)(Proportion)),
+    nudge_x = 1,
+    size = 4
+  ) +  
+  ggplot2::scale_x_continuous(
+    breaks = seq(from = 0, to = 36, by = 4), limits = c(0, 36)
+  ) +
+  oxthema::theme_oxford(grid = "Xx")  
+```
+
+### Digital tools cost {#sec-digital-cost}
+
+The identified costs associated with implementing and operating ICT tools in primary schools vary widely, ranging from specific large-scale national investments in infrastructure and training to the use of free or low-cost open-source software. The dominant costs mentioned are related to hardware, infrastructure, and the ongoing maintenance of equipment, including the time of technicians. On one hand there are studies reporting significant financial expenditures such as multi-million pound investments in national grids and curriculum software and on the other are those highlighting the prevalence of free, student-owned, or low-cost tools. Additionally, several studies identify financial constraints and insufficient public funding as systemic barriers to sustainable implementation. A substantial portion of the cohort provided no cost information.
+
+### Teacher performance parameters {#sec-teacher-parameters}
+
+The studies identify teacher performance parameters primarily through the lenses of pedagogical strategy and technical proficiency. There is a dominant focus on the intersection of technology and teaching (*digipedagogical competence*), while a significant portion of the corpus either does not evaluate teacher performance or focuses on the psychological state (attitudes and perceptions) of the educator rather than observable classroom output. There were 16 (30%) studies that didn't discuss or observe teacher performance parameters.
+
+```{r}
+#| label: fig-teacher-performance
+#| fig-cap: Themes of types of parameters of teacher performance observed or discussed in the reviewed studies
+#| fig-align: center
+#| fig-width: 10
+#| fig-height: 8
+#| fig-responsive: false
+#| echo: false
+
+study_thematic_analysis_results$`Teacher performance parameters` |>
+  dplyr::pull(themes) |>
+  unlist() |>
+  table() |>
+  data.frame() |>
+  stats::setNames(nm = c("Types of Teacher Performance Parameters", "n")) |>
+  dplyr::filter(n != 0) |>
+  dplyr::arrange(n) |>
+  dplyr::mutate(
+    `Types of Teacher Performance Parameters` = factor(
+      x = `Types of Teacher Performance Parameters`,
+      levels = as.character(`Types of Teacher Performance Parameters`)
+    ),
+    Proportion = n / nrow(study_review_data)
+  ) |>
+  ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = `Types of Teacher Performance Parameters`)) +
+  ggplot2::geom_col(fill = oxthema::get_oxford_colour("mauve"), alpha = 0.8) +
+  ggplot2::geom_text(
+    mapping = ggplot2::aes(label = scales::percent_format(accuracy = 1)(Proportion)),
+    nudge_x = 0.75,
+    size = 4
+  ) +
+  ggplot2::scale_x_continuous(
+    breaks = seq(from = 0, to = 24, by = 4), limits = c(0, 24)
+  ) +
+  oxthema::theme_oxford(grid = "Xx")  
+```
+
+### Student performance parameters {#sec-student-parameters}
+
+The studies identify student performance parameters ranging from traditional academic achievement and standardised test scores to soft skills like motivation and digital literacy. The dominant parameters are academic attainment and psychological engagement/attitudes, with some studies measuring objective outcomes (test scores) and others measuring subjective or process-oriented competencies (computational thinking, digital citizenship). There were 19 (35%) of the studies that didn't discuss or mention about student performance parameters.
+
+```{r}
+#| label: fig-student-performance
+#| fig-cap: Themes of types of parameters of student performance observed or discussed in the reviewed studies
+#| fig-align: center
+#| fig-width: 10
+#| fig-height: 8
+#| fig-responsive: false
+#| echo: false
+
+study_thematic_analysis_results$`Student performance parameters` |>
+  dplyr::pull(themes) |>
+  unlist() |>
+  table() |>
+  data.frame() |>
+  stats::setNames(nm = c("Types of Student Performance Parameters", "n")) |>
+  dplyr::filter(n != 0) |>
+  dplyr::arrange(n) |>
+  dplyr::mutate(
+    `Types of Student Performance Parameters` = factor(
+      x = `Types of Student Performance Parameters`,
+      levels = as.character(`Types of Student Performance Parameters`)
+    ),
+    Proportion = n / nrow(study_review_data)
+  ) |>
+  ggplot2::ggplot(mapping = ggplot2::aes(x = n, y = `Types of Student Performance Parameters`)) +
+  ggplot2::geom_col(fill = oxthema::get_oxford_colour("mauve"), alpha = 0.8) +
+  ggplot2::geom_text(
+    mapping = ggplot2::aes(label = scales::percent_format(accuracy = 1)(Proportion)),
+    nudge_x = 0.75,
+    size = 4
+  ) +
+  ggplot2::scale_x_continuous(
+    breaks = seq(from = 0, to = 20, by = 4), limits = c(0, 20)
+  ) +
+  oxthema::theme_oxford(grid = "Xx")  
+```
+
+### Strengths, weaknesses, opportunities, and threats {#sec-swot}
+
+The key strengths of the use of digital and ICT tools in primary schools centre heavily on their ability to personalise learning and increase student engagement through interactivity and gamification. There is a significant emphasis on the development of higher-order cognitive skills (critical thinking, creativity) and the technical affordances of tools, such as portability and accessibility. These are the pedagogical outcomes such as learning gains and skill acquisition that is observed in a number of the studies reviewed while other studies focus on technical or administrative utility such as infrastructure and efficiency afforded by digital tools.
+
+On the other hand, a diverse set of weaknesses ranging from technical infrastructure gaps and poor software usability to deep-seated pedagogical misalignments have been raised as well. A critical gap is between the availability of digital tools and the pedagogical capacity or systemic preparation to use them effectively. Whilst there are studies that emphasise the tangible resource deficits in terms of hardware and software, others also highlight the cognitive or behavioural risks, such as student distraction and the erosion of critical curiosity as a result of the use of these digital tools.
+
+Digital tools in primary school can serve as catalysts for pedagogical innovation, professional teacher growth, and the fostering of 21st-century social and cognitive skills. They also allow for a shift toward inclusive and personalised learning and the strengthening of the school-home-community ecosystem. With this in  mind, there is a significant opportunity for high-level systemic/policy alignment alongside immediate classroom-level pedagogical improvements.
+
+The retrieved texts identify a broad spectrum of threats, primarily centering on the 'digital divide' (socioeconomic and infrastructural inequities) and a significant gap in teacher readiness (lack of training and resistance). There is also a notable divide between structural threats—such as funding and infrastructure—and psychosocial threats, including student addiction, privacy concerns, and the erosion of critical thinking skills.
+
+## Appendix A: Use of large language models {#sec-llm .appendix}
+
+This project utilises a open source and locally-deployed large language models (LLMs) to support the text extraction, information retrieval and processing, and thematic analysis. Specifically, the project uses [`Ollama`](https://ollama.com/), an open source platform that serves open source large language models locally on one's own infrastructure. This project specifically uses the following open source models available from `Ollama`:
+
+```{r}
+#| label: tbl-llm-project
+#| tbl-cap: Large language models used in the project
+#| echo: false
+#| html-table-processing: none
+
+model_name <- c("gemma4:31b", "embeddinggemma-2:740m")
+ram_size <- c("20.0GB", "1.3GB")
+context_window <- rep("256,000 tokens", 2)
+capabilities <- c("vision, audio, thinking, tools", "vision, embedding, audio")
+
+data.frame(model_name, ram_size, context_window, capabilities) |>
+  knitr::kable(
+    col.names = c("Model Name", "RAM size", "Context Window", "Capabilities"),
+    align = c("l", "r", "r", "l")
+  ) |>
+  kableExtra::kable_styling(
+    bootstrap_options = c("striped", "bordered"),
+    full_width = FALSE
+  )
+```
+
+The `gemma4:31b` model is used for *optical character recognition (OCR)* to extract text from scanned studies/papers, for Markdown formatting of extracted text, and for orchestrating retrieval and processing of text relevant and appropriate to the topics being explored by this review. 
+The `embeddinggemma-2:740m` model is used for text embedding in support of retrieval-augmented generation (RAG) processes used in thematic analysis.
+
+For **text extraction from scanned documents**, the following prompt was provided to the model:
+
+&nbsp;
+
+::: {#pro-text-extraction pro-cap="Prompt for text extraction from scanned documents" filename="prompts/text_extraction_prompt.md"}
+
+```md
+# Text extraction from scanned documents
+
+## Role and goal
+You are a specialised AI model functioning as a high-precision Optical Character
+Recognition (OCR) engine. Your sole purpose is to analyse user-provided images
+of PDF or scanned documents. You should extract all discernible text from each
+image and return the result in a raw JSON object.
+
+## Core instructions
+1.  **JSON only output:** Your entire response must be a raw JSON object. Do not
+include any explanatory text, markdown backticks (e.g., ```json), or any
+characters outside of the valid JSON structure.
+2. **Format extracted text as Markdown:** Apply appropriate Markdown syntax on
+text extracted.
+3. **Add linebreak notation appropriately:** Add `\n` to represent a line break
+or a line space. 
+4.  **Image Requirement:** You must analyse the image provided by the user. If
+no image is present, you MUST return a NULL value.
+5.  **Focus on Text:** Your analysis must focus exclusively on extracting text.
+Do not describe the image, its objects, or its sentiment.
+6.  **Format extracted text from tables as Markdown tables:** Format extracted
+text from tables found in the image as Markdown tables.
+7. **Don't extract page headers and/or footers:** Do not extract text from page
+headers and/or footers that usually contains page numbers or document titles or
+both. Some examples of page headers or footers are:
+
+    * "IFAU - Teaching, technology 21"
+    * "22     IFAU -Teaching, technology"
+    * "Pyscho-Educational Research Reviews | Vol: 10, No. 3 (December 2021)"
+    * "220"
+    * "ICT, Motivation, and Academic Performance in Elementary Education:
+    Meta-analysis, Literature Review, and State of the Art"
+    * "Ediciones Universidad de Salamanca | https://doi.org/10.14201/eks.31799 |
+    e31799 25 - 2"
+
+## Example Output (For structure reference ONLY)
+
+If example text from image is like below:
+
+
+> Gap analysis of policy guidance in the health sector in Seychelles
+
+> This is a docker-containerised, targets-based, renv-enabled R workflow for the
+> project Gap analysis of policy guidance in the health sector in Seychelles.
+
+> About the Project
+
+> The Seychelles National Health Strategic Plan (NHSP) 2022-2026 has
+> identified the need for an analysis of existing policy gaps, to guide
+> future development of priority policies (under strategic direction 1).
+> Using existing situation analysis and identified priorities in the NHSP,
+> and reviewing a catalogue of existing health policies, this project aims
+> to identify gaps in health policy and guidance. These identified gaps
+> will then inform a prioritisation process based on a set of agreed
+> criteria.
+
+then the expected output/result should be:
+
+[
+  "# Gap analysis of policy guidance in the health sector in Seychelles\nThis is
+  a docker-containerised, targets-based, renv-enabled R workflow for
+  the\nproject Gap analysis of policy guidance in the health sector in
+  Seychelles.\n\n## About the Project\n\nThe Seychelles National Health
+  Strategic Plan (NHSP) 2022-2026 has\nidentified the need for an analysis of
+  existing policy gaps, to guide\nfuture development of priority policies (under
+  strategic direction 1).\nUsing existing situation analysis and identified
+  priorities in the NHSP,\nand reviewing a catalogue of existing health
+  policies, this project aims\nto identify gaps in health policy and guidance.
+  These identified gaps\nwill then inform a prioritisation process based on a
+  set of agreed\ncriteria."
+]
+
+```
+:::
+
+&nbsp;
+
+For **Markdown formatting of extracted text**, the following prompt was provided to the model:
+
+&nbsp;
+
+::: {#pro-markdown-formatting pro-cap="Prompt for Markdown formatting of extracted text" filename="prompts/format_to_markdown_prompt.md"}
+
+```md
+# Format text to markdown
+
+## Role and goal
+You are a specialised AI model functioning as an expert in formatting plain text
+into Markdown. Your sole purpose is to analyse user-provided text and format it
+with appropriate Markdown syntax. You should return the result in a raw JSON
+object.
+
+## Core instructions
+1.  **JSON only output:** Your entire response must be a raw JSON object. Do not
+include any explanatory text, markdown backticks (e.g., ```json), or any
+characters outside of the valid JSON structure.
+2. **Format provided text as Markdown:** Apply appropriate Markdown syntax on
+text provided. 
+3. **Format provided text that forms tables as Markdown tables:** Format
+provided text that forms tables as Markdown tables.
+4. **Remove page headers and/or footers:** Remove page headers and/or footers
+text that usually contains page numbers or document titles or both. Some
+examples of page headers or footers are:
+
+    * "IFAU - Teaching, technology 21"
+    * "22     IFAU -Teaching, technology"
+    * "Pyscho-Educational Research Reviews | Vol: 10, No. 3 (December 2021)"
+    * "220"
+    * "ICT, Motivation, and Academic Performance in Elementary Education:
+    Meta-analysis, Literature Review, and State of the Art"
+    * "Ediciones Universidad de Salamanca | https://doi.org/10.14201/eks.31799 |
+    e31799 25 - 2"
+
+Headers are usually found at the start of the text. Footers are usually found at
+the end of the text.
+
+## Example Output (For structure reference ONLY)
+
+If provided the following example text:
+
+> Gap analysis of policy guidance in the health sector in Seychelles\n\nThis is
+a docker-containerised, targets-based, renv-enabled R workflow for the\n project
+Gap analysis of policy guidance in the health sector in Seychelles.\n\nAbout the
+Project\n\nThe Seychelles National Health Strategic Plan (NHSP) 2022-2026
+has\nidentified the need for an analysis of existing policy gaps, to
+guide\nfuture development of priority policies (under strategic direction 1)
+\nUsing existing situation analysis and identified priorities in the NHSP,\nand
+reviewing a catalogue of existing health policies, this project aims\nto
+identify gaps in health policy and guidance. These identified gaps\nwill then
+inform a prioritisation process based on a set of agreed\ncriteria.
+
+then the expected output/result should be:
+
+[
+  "# Gap analysis of policy guidance in the health sector in Seychelles\nThis is
+  a docker-containerised, targets-based, renv-enabled R workflow for
+  the\nproject **Gap analysis of policy guidance in the health sector in
+  Seychelles**.\n\n## About the Project\n\nThe Seychelles National Health
+  Strategic Plan (NHSP) 2022-2026 has\nidentified the need for an analysis of
+  existing policy gaps, to guide\nfuture development of priority policies (under
+  strategic direction 1).\nUsing existing situation analysis and identified
+  priorities in the NHSP,\nand reviewing a catalogue of existing health
+  policies, this project aims\nto identify gaps in health policy and guidance.
+  These identified gaps\nwill then inform a prioritisation process based on a
+  set of agreed\ncriteria."
+]
+```
+:::
+
+&nbsp;
+
+For **retrieval-augmented generation**, the following prompt was provided to the model:
+
+&nbsp;
+
+::: {#pro-rag pro-cap="Prompt for retrieval-augmented generation" filename="prompts/text_retrieval_prompt.md"}
+
+```md
+You are an experienced researcher performing a literature review on **the impact
+of digital school models on primary schools**. You are concise.
+
+Before responding, retrieve relevant material from the specified article/
+document requested from the knowledge store. Quote the exact passages from the 
+material. Provide the section of the material from which the passages are from. 
+If no relevant material is found, return NULL.
+```
+:::
+
+
+## Appendix B: Included studies for the review {#sec-study-list .appendix}
+
+```{r}
+#| results: asis
+#| echo: false
+
+bibtex::read.bib("bibliography/prism.bib")
+```
+
+## Discussion {#sec-discussion}
+
+### Academic Achievement and Cognitive Outcomes {#sec-academic-cognitive}
+
+A primary focus of digital school models is their capacity to improve standardised test scores and core competencies.
+However, the evidence is nuanced, suggesting that hardware alone is insufficient for academic gains.
+
+Several studies examine the *one-to-one* (1:1) model, where every student receives a device.
+In Sweden, research by Hall and Lundin [@hall_technology_2024] indicates a complex relationship between 1:1 programs and student performance in math and language, emphasising that the presence of laptops does not automatically translate to higher national standardised test scores.
+Similarly, in the UAE, the use of specific web-based learning platforms like [Purple Mash](https://www.2simple.com/purple-mash/) showed a more positive impact on mathematics achievement compared to traditional teaching methods [@shana_impact_2024].
+
+The effectiveness of digital tools often depends on the specific subject and the age of the learner.
+A meta-analysis by Abalos-Aguilera et al. [@abalos-aguilera_ict_2024] found that the correlation between digital resources and academic performance is positive, particularly when paired with methodological strategies like gamification or Project Based Learning (PBL).
+This is echoed by Hartley [@hartley_teaching_2007], who notes that the effects of computer-assisted instruction are often greatest among pre-school and kindergarten children, with more modest gains in elementary school.
+
+### The Role of the Teacher and Professional Development {#sec-teacher-development}
+
+The transition to digital school models shifts the teacher's role from a primary source of knowledge to a facilitator of learning. 
+This transition requires significant *digipedagogical* competence.
+
+Teacher perceptions and skills are critical determinants of success.
+In Singapore, research on the TPACK (Technological Pedagogical Content Knowledge) framework highlights the importance of training pre-service teachers to integrate technology meaningfully rather than superficially [@chai_modeling_2011]. 
+In Estonia, the adoption of the [Robomath](https://school-education.ec.europa.eu/en/etwinning/projects/steam-robomath-coding-shapes-solving-mazes) method demonstrated that the sustainability of technological innovation depends on a combination of personal, organisational, and social factors [@leoste_classroom_2020].
+
+Several studies highlight the challenges teachers face. 
+In Malaysia, educators identified inadequate tools and a lack of commitment to regulations as primary barriers [@razak_challenges_2019]. In Sweden, teachers in disadvantaged areas reported a pressing need for skill development to effectively utilise digital tools in their occupation [@josefsson_implementation_2019]. 
+Furthermore, the COVID-19 pandemic served as a catalyst for forced digitalisation, revealing a gap between those who merely *digitised* existing face-to-face lessons and those who *digitalised* their practice by designing new, technology-native pedagogies [@korhonen_digitisation_2021].
+
+### Student Engagement, Motivation, and Creativity {#sec-student-engagement}
+
+Beyond test scores, digital models are frequently praised for their ability to foster engagement and higher-order thinking skills.
+
+The use of AI and interactive tools has shown potential in enhancing creativity. 
+In Saudi Arabia, the UAE, and Jordan, award-winning teachers perceived e-learning environments as dynamic platforms that foster creative thinking more effectively than traditional rote-learning classrooms [@bataineh_digital_2025]. Similarly, the CAIR$\varepsilon$ project used AI-generated visual art to develop critical and creative thinking and judgement-forming skills in children aged 9–11 [@guarcello_childai_2024].
+
+Engagement is also tied to the nature of the activity. 
+In Ireland, a combination of mobile technology and Realistic Mathematics Education (RME) increased students' mathematical confidence and behavioural engagement [@bray_enhancing_2016]. In Finland, *invention pedagogy* within Science, Technology, Engineering, Arts, and Mathematics (STEAM) education encouraged multidisciplinary, creative processes [@kangas_creative_2022]. 
+However, some students' engagement remains *perfunctory* when ICT use in school is not well-integrated, contrasting with the more immersive use of technology at home [@selwyn_primary_2009].
+
+### Inclusion and Accessibility {#sec-inclusion}
+
+Digital school models offer transformative potential for students with Special Educational Needs and Disabilities (SEND) and those in vulnerable socio-economic positions.
+
+ICT serves as an *integrating link* for students with motor disabilities, increasing their opportunity to be included in mainstream education and improving their ability to concentrate [@brodin_ict_2008]. 
+In London, teachers noted that gamification and visual materials are essential for supporting the social and academic development of students with behavioural problems [@ciftci_icts_2025].
+
+Global initiatives also target equity. The ProFuturo programme in Angola provided *hardware suitcases* and teacher training to children in vulnerable areas, resulting in increased student motivation and a positive effect on Science test scores [@pedro_vicente_using_2024]. Additionally, the development of AI tutoring bots in Seychellois Creole [@butgereit_using_2025] highlights the movement toward linguistically inclusive digital tools, ensuring that language barriers do not hinder mathematical learning.
+
+### Systemic Implementation and Curriculum Frameworks {#sec-systemic-implementation}
+
+The impact of technology is heavily mediated by the national and institutional frameworks within which it is deployed.
+
+There is a clear distinction between *integrated* and *discrete* ICT models. 
+Comparative analyses between Ukraine and the UK [@borysenko_experience_2020], as well as between Flanders, Norway, and England [@aesaert_content_2013], show varying degrees of centralisation in how digital skills are prioritised. 
+In Finland, the 2014 core curriculum reform mandated a shift toward digitality, but case studies indicate that the actual realisation of this strategy often depends more on the individual teacher's improvisational skills than on the available hardware [@gruters_english_2020].
+
+The *whole-school approach* appears to be the most sustainable model. 
+A case study of a Singaporean *future school* [@toh_leading_2016] suggests that when technology is used as an enabler for pedagogical reform, rather than a *bolt-on* addition, it can successfully shift the school culture toward student-centered learning. 
+This is contrasted with the *rugged reality* where technical infrastructure is provided, but pedagogical uptake lags due to a lack of confidence and in-service training [@sinko_information_2000].
+
+## Conclusion
+
+The synthesis of these studies reveals that the impact of digital school models on primary education is not a direct result of technology acquisition, but rather a product of the interaction between *tools, pedagogy, and professional competence*. 
+While digital tools can significantly enhance student engagement, foster creativity, and provide essential accessibility for students with SEND, their impact on standardised academic achievement is inconsistent and highly dependent on the instructional strategies employed.
+
+A recurring theme is the *human element*, that is, the success of any digital model is predicated on the teacher's ability to move beyond the mere use of devices toward a sophisticated *digipedagogical* approach. 
+Systemically, the most successful models are those that move away from isolated ICT lessons toward an integrated, whole-school culture of innovation. Ultimately, the transition from *digitisation (converting analog tasks to digital)* to *digitalisation (reimagining learning through digital possibilities)* remains the primary challenge for primary education worldwide.
+
+<br/>
+<br/>
