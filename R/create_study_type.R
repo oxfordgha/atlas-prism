@@ -6,10 +6,6 @@ create_study_type <- function() {
   ellmer::type_array(
     ellmer::type_object(
       .description = "The PICO framework details",
-      country = ellmer::type_array(
-        items = ellmer::type_string("Country in which study is set."),
-        description = "Country/countries in which study is set."
-      ),
       population = ellmer::type_array(
         items = ellmer::type_string("The defined population from which groups of subjects were studied defined by traits like age, condition, setting, or eligibility criteria."),
         description = "The defined population from which groups of subjects were studied defined by traits like age, condition, setting, or eligibility criteria."

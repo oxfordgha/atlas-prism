@@ -27,6 +27,7 @@ jobs:
         run: |
           rsync -av --progress presentations/*.html docs/
           rsync -av --progress presentations/styles.css docs/
+          rsync -av --progress reports/*.html docs/
 
       - name: Deploy 🚀
         uses: JamesIves/github-pages-deploy-action@v4
