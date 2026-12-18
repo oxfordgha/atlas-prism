@@ -240,6 +240,8 @@ Once the workflow is completed, the following outputs are produced:
 6. **Thematic analysis summaries** - `outputs/study_thematic_analysis_summary.xlsx`
 7. **Thematic analysis results** - `outputs/study_thematic_analysis_results.xlsx`
 8. **ATLAS-PRISM knowledge store** - `prism-store-local.duckdb` and `prism-store.duckdb`
+9. **Review results presentation** - `presentations/final-presentation.html`; https://oxgha.org/atlas-prism/final-presentation.html
+10. **Review report** - `reports/rapid-literature-review-report.html`; https://oxgha.org/atlas-prism/rapid-literature-review-report.html
 
 The project makes available the following outputs at every [project release](https://github.com/oxfordgha/atlas-prism/releases):
 
@@ -248,7 +250,6 @@ The project makes available the following outputs at every [project release](htt
 3. **Thematic analysis codebook** - `outputs/study_thematic_analysis_codebook.xlsx`
 3. **Thematic analysis summaries** - `outputs/study_thematic_analysis_summary.xlsx`
 4. **Thematic analysis results** - `outputs/study_thematic_analysis_results.xlsx`
-
 
 For those that would like to use the exact outputs that we produced through this workflow, the outputs in the release will be useful.
 

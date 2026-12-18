@@ -76,6 +76,7 @@ csl: csl/nature.csl
 
 citation:
   url: https://oxgha.org/atlas-prism/rapid-literature-review-report.html
+  doi: 10.5281/zenodo.25369841
 
 license: "CC BY"
 

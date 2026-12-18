@@ -366,8 +366,8 @@ graph LR
     xba597cd142706396(["local_gemma_model"]):::skipped --> x27176b5902005e16(["gemma_formatter"]):::queued
     xba597cd142706396(["local_gemma_model"]):::skipped --> x192d1fd18677f908(["gemma_literature_reviewer"]):::queued
     x342ae42301cda5d7(["study_literature_review_prompt"]):::queued --> x192d1fd18677f908(["gemma_literature_reviewer"]):::queued
-    xba597cd142706396(["local_gemma_model"]):::skipped --> xbfa5c7379b3ec193(["gemma_pico_extractor"]):::queued
-    x6067fe27db6fa6b3(["study_pico_summary_prompt"]):::queued --> xbfa5c7379b3ec193(["gemma_pico_extractor"]):::queued
+    xba597cd142706396(["local_gemma_model"]):::skipped --> xbfa5c7379b3ec193(["gemma_pico_extractor"]):::skipped
+    x6067fe27db6fa6b3(["study_pico_summary_prompt"]):::skipped --> xbfa5c7379b3ec193(["gemma_pico_extractor"]):::skipped
     xba597cd142706396(["local_gemma_model"]):::skipped --> x4b92330182f1db6e(["gemma_retriever"]):::skipped
     x8842019bf013918c(["text_retrieval_prompt"]):::completed --> x4b92330182f1db6e(["gemma_retriever"]):::skipped
     xae064552bef96c28["study_markdown_chunks"]:::queued --> x05203fe0667f0da2(["prism_store"]):::queued
@@ -392,10 +392,10 @@ graph LR
     x7310293124ee3c04["query_performance_response"]:::skipped --> xd43b5ba4757d2d8e["query_responses"]:::skipped
     x6c59f012695205e7["query_country_response"]:::skipped --> xd43b5ba4757d2d8e["query_responses"]:::skipped
     xe1ceade1c50cb6a1["query_swot_response"]:::skipped --> xd43b5ba4757d2d8e["query_responses"]:::skipped
-    x145580be8cb8c0d2(["zotero_prism_download_titles"]):::skipped --> x5f1411de4c26fed6(["query_study_prompt"]):::queued
-    x5f1411de4c26fed6(["query_study_prompt"]):::queued --> xdd7a27322bd095b5["query_study_responses"]:::queued
-    xb3673c2e967d65fb(["prism_store_location"]):::skipped --> xdd7a27322bd095b5["query_study_responses"]:::queued
-    x4b92330182f1db6e(["gemma_retriever"]):::skipped --> xdd7a27322bd095b5["query_study_responses"]:::queued
+    x145580be8cb8c0d2(["zotero_prism_download_titles"]):::skipped --> x5f1411de4c26fed6(["query_study_prompt"]):::skipped
+    x5f1411de4c26fed6(["query_study_prompt"]):::skipped --> xdd7a27322bd095b5["query_study_responses"]:::skipped
+    xb3673c2e967d65fb(["prism_store_location"]):::skipped --> xdd7a27322bd095b5["query_study_responses"]:::skipped
+    x4b92330182f1db6e(["gemma_retriever"]):::skipped --> xdd7a27322bd095b5["query_study_responses"]:::skipped
     x145580be8cb8c0d2(["zotero_prism_download_titles"]):::skipped --> xb70340da73056706(["query_swot_prompt"]):::skipped
     xb3673c2e967d65fb(["prism_store_location"]):::skipped --> xe1ceade1c50cb6a1["query_swot_response"]:::skipped
     x4b92330182f1db6e(["gemma_retriever"]):::skipped --> xe1ceade1c50cb6a1["query_swot_response"]:::skipped
@@ -407,13 +407,13 @@ graph LR
     xcba97af52d991923(["study_thematic_analysis_summary"]):::skipped --> x9b3d92bdb0fb11f3(["study_final_deck"]):::queued
     x551e7cc3f9de21cc(["study_thematic_analysis_results"]):::skipped --> x9b3d92bdb0fb11f3(["study_final_deck"]):::queued
     x192d1fd18677f908(["gemma_literature_reviewer"]):::queued --> x1e254fcbc97eb41f(["study_literature_review"]):::queued
-    xdd7a27322bd095b5["query_study_responses"]:::queued --> x1e254fcbc97eb41f(["study_literature_review"]):::queued
+    xdd7a27322bd095b5["query_study_responses"]:::skipped --> x1e254fcbc97eb41f(["study_literature_review"]):::queued
     x3ed00a354afed622(["study_literature_review_prompt_file"]):::queued --> x342ae42301cda5d7(["study_literature_review_prompt"]):::queued
-    xcba97af52d991923(["study_thematic_analysis_summary"]):::skipped --> xd62f166e5139c621(["study_literature_review_report"]):::completed
-    x2e458a6ffdab53e6["study_review_data"]:::skipped --> xd62f166e5139c621(["study_literature_review_report"]):::completed
-    x3c880d2d6f652b39(["study_thematic_analysis_codebook"]):::skipped --> xd62f166e5139c621(["study_literature_review_report"]):::completed
-    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> xd62f166e5139c621(["study_literature_review_report"]):::completed
-    x551e7cc3f9de21cc(["study_thematic_analysis_results"]):::skipped --> xd62f166e5139c621(["study_literature_review_report"]):::completed
+    xcba97af52d991923(["study_thematic_analysis_summary"]):::skipped --> xd62f166e5139c621(["study_literature_review_report"]):::queued
+    x2e458a6ffdab53e6["study_review_data"]:::skipped --> xd62f166e5139c621(["study_literature_review_report"]):::queued
+    x3c880d2d6f652b39(["study_thematic_analysis_codebook"]):::skipped --> xd62f166e5139c621(["study_literature_review_report"]):::queued
+    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> xd62f166e5139c621(["study_literature_review_report"]):::queued
+    x551e7cc3f9de21cc(["study_thematic_analysis_results"]):::skipped --> xd62f166e5139c621(["study_literature_review_report"]):::queued
     x6eba5a4f0f05f2bc["study_text"]:::queued --> x8950dc8310d000b7["study_markdown"]:::queued
     x27176b5902005e16(["gemma_formatter"]):::queued --> x8950dc8310d000b7["study_markdown"]:::queued
     x52f8ae6b5446a6b3["study_markdown_origins"]:::queued --> xae064552bef96c28["study_markdown_chunks"]:::queued
@@ -421,13 +421,13 @@ graph LR
     xab5d98523a9d7272["zotero_prism_downloads"]:::skipped --> xc0e2c12e139caabf["study_markdown_file"]:::queued
     x8950dc8310d000b7["study_markdown"]:::queued --> x52f8ae6b5446a6b3["study_markdown_origins"]:::queued
     xab5d98523a9d7272["zotero_prism_downloads"]:::skipped --> x52f8ae6b5446a6b3["study_markdown_origins"]:::queued
-    x2be04b2d135404d1(["study_pico_summary_type"]):::queued --> xfa2c8474493a617f["study_pico_summary"]:::queued
-    xbfa5c7379b3ec193(["gemma_pico_extractor"]):::queued --> xfa2c8474493a617f["study_pico_summary"]:::queued
-    xdd7a27322bd095b5["query_study_responses"]:::queued --> xfa2c8474493a617f["study_pico_summary"]:::queued
-    x5120ad6bf9ec238c(["study_pico_summary_flattened"]):::queued --> x89992595e250838b(["study_pico_summary_csv"]):::queued
-    xfa2c8474493a617f["study_pico_summary"]:::queued --> x5120ad6bf9ec238c(["study_pico_summary_flattened"]):::queued
-    x2039f37acdcb5fe9(["study_pico_summary_prompt_file"]):::queued --> x6067fe27db6fa6b3(["study_pico_summary_prompt"]):::queued
-    x5120ad6bf9ec238c(["study_pico_summary_flattened"]):::queued --> x1006fd8fea232655(["study_pico_summary_xlsx"]):::queued
+    x2be04b2d135404d1(["study_pico_summary_type"]):::skipped --> xfa2c8474493a617f["study_pico_summary"]:::skipped
+    xbfa5c7379b3ec193(["gemma_pico_extractor"]):::skipped --> xfa2c8474493a617f["study_pico_summary"]:::skipped
+    xdd7a27322bd095b5["query_study_responses"]:::skipped --> xfa2c8474493a617f["study_pico_summary"]:::skipped
+    x5120ad6bf9ec238c(["study_pico_summary_flattened"]):::skipped --> x89992595e250838b(["study_pico_summary_csv"]):::queued
+    xfa2c8474493a617f["study_pico_summary"]:::skipped --> x5120ad6bf9ec238c(["study_pico_summary_flattened"]):::skipped
+    x2039f37acdcb5fe9(["study_pico_summary_prompt_file"]):::skipped --> x6067fe27db6fa6b3(["study_pico_summary_prompt"]):::skipped
+    x5120ad6bf9ec238c(["study_pico_summary_flattened"]):::skipped --> x1006fd8fea232655(["study_pico_summary_xlsx"]):::skipped
     x2e458a6ffdab53e6["study_review_data"]:::skipped --> xdcb7fe04ae8f3a9c(["study_preliminary_results_deck"]):::queued
     x551e7cc3f9de21cc(["study_thematic_analysis_results"]):::skipped --> xdcb7fe04ae8f3a9c(["study_preliminary_results_deck"]):::queued
     xcba97af52d991923(["study_thematic_analysis_summary"]):::skipped --> xdcb7fe04ae8f3a9c(["study_preliminary_results_deck"]):::queued
@@ -438,11 +438,11 @@ graph LR
     x2e458a6ffdab53e6["study_review_data"]:::skipped --> x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped
     x145580be8cb8c0d2(["zotero_prism_download_titles"]):::skipped --> x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped
     x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> x4a537f6c4fe24cba(["study_review_data_flattened_csv"]):::queued
-    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> x39594f52d87c3541(["study_review_data_flattened_xlsx"]):::queued
+    x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> x39594f52d87c3541(["study_review_data_flattened_xlsx"]):::completed
     xbdacf1efe57d11ba(["gemma_extractor"]):::queued --> x6eba5a4f0f05f2bc["study_text"]:::queued
     xab5d98523a9d7272["zotero_prism_downloads"]:::skipped --> x6eba5a4f0f05f2bc["study_text"]:::queued
     xb8001576718ddd5f["study_thematic_analysis_themes"]:::skipped --> x3c880d2d6f652b39(["study_thematic_analysis_codebook"]):::skipped
-    x3c880d2d6f652b39(["study_thematic_analysis_codebook"]):::skipped --> xddd30a6714aee281(["study_thematic_analysis_codebook_xlsx"]):::queued
+    x3c880d2d6f652b39(["study_thematic_analysis_codebook"]):::skipped --> xddd30a6714aee281(["study_thematic_analysis_codebook_xlsx"]):::completed
     x116f88f3d72bdd03(["coding_prompt_files"]):::skipped --> xe419a8588a7be984["study_thematic_analysis_codes"]:::skipped
     xb8001576718ddd5f["study_thematic_analysis_themes"]:::skipped --> xe419a8588a7be984["study_thematic_analysis_codes"]:::skipped
     x36bfdd04ae23d9ce(["study_review_data_flattened"]):::skipped --> xe419a8588a7be984["study_thematic_analysis_codes"]:::skipped
@@ -451,9 +451,9 @@ graph LR
     xab5d98523a9d7272["zotero_prism_downloads"]:::skipped --> x551e7cc3f9de21cc(["study_thematic_analysis_results"]):::skipped
     xe419a8588a7be984["study_thematic_analysis_codes"]:::skipped --> x551e7cc3f9de21cc(["study_thematic_analysis_results"]):::skipped
     x145580be8cb8c0d2(["zotero_prism_download_titles"]):::skipped --> x551e7cc3f9de21cc(["study_thematic_analysis_results"]):::skipped
-    x551e7cc3f9de21cc(["study_thematic_analysis_results"]):::skipped --> x7595e51d2f0abe89(["study_thematic_analysis_results_xlsx"]):::queued
+    x551e7cc3f9de21cc(["study_thematic_analysis_results"]):::skipped --> x7595e51d2f0abe89(["study_thematic_analysis_results_xlsx"]):::completed
     xb8001576718ddd5f["study_thematic_analysis_themes"]:::skipped --> xcba97af52d991923(["study_thematic_analysis_summary"]):::skipped
-    xcba97af52d991923(["study_thematic_analysis_summary"]):::skipped --> x5ece57a59f828faa(["study_thematic_analysis_summary_xlsx"]):::queued
+    xcba97af52d991923(["study_thematic_analysis_summary"]):::skipped --> x5ece57a59f828faa(["study_thematic_analysis_summary_xlsx"]):::completed
     x0ecaacb325a44261(["themes_creation_type"]):::skipped --> xb8001576718ddd5f["study_thematic_analysis_themes"]:::skipped
     xb1e299e24b5e613f(["thematic_analysis_topics"]):::skipped --> xb8001576718ddd5f["study_thematic_analysis_themes"]:::skipped
     xba597cd142706396(["local_gemma_model"]):::skipped --> xb8001576718ddd5f["study_thematic_analysis_themes"]:::skipped
@@ -518,6 +518,11 @@ Once the workflow is completed, the following outputs are produced:
     `outputs/study_thematic_analysis_results.xlsx`
 8.  **ATLAS-PRISM knowledge store** - `prism-store-local.duckdb` and
     `prism-store.duckdb`
+9.  **Review results presentation** -
+    `presentations/final-presentation.html`;
+    <https://oxgha.org/atlas-prism/final-presentation.html>
+10. **Review report** - `reports/rapid-literature-review-report.html`;
+    <https://oxgha.org/atlas-prism/rapid-literature-review-report.html>
 
 The project makes available the following outputs at every [project
 release](https://github.com/oxfordgha/atlas-prism/releases):
