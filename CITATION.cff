@@ -1,4 +1,5 @@
 cff-version: 1.2.0
+message: "If you use the code, written text, or data in this repository, please cite it using these metadata:"
 authors:
   - family-names: Zelime
     given-names: Justin
@@ -19,7 +20,6 @@ repository-code: https://github.com/oxfordgha/atlas-prism
 license: GPL-3.0-or-later
 date-released: 2026-12-17
 version: 1.0.0
-message: "If you use the code, written text, or data in this repository, please cite it using these metadata:"
 identifiers:
   - type: doi
     value: 10.5281/zenodo.24822760
