@@ -1,0 +1,30 @@
+name: Slides to PDF
+
+on:
+  workflow_dispatch:
+    inputs:
+      input:
+        description: Decks to convert (.qmd, .html, folders, URLs or globs)
+        required: true
+        default: presentations/*.html
+      size:
+        description: Slide size, e.g. 1920x1080 (empty for decktape's default)
+        required: false
+        default: ''
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Convert slides to PDF
+        id: slides
+        uses: ./.github/actions/slides-to-pdf
+        with:
+          input: ${{ inputs.input }}
+          size: ${{ inputs.size }}
+          output-dir: pdf
+
+      - name: List PDFs
+        run: echo "${{ steps.slides.outputs.pdfs }}"

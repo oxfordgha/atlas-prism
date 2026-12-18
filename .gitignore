@@ -26,3 +26,6 @@ outputs/*.xlsx
 bibliography/*.ris
 bibliography/*.bib
 bibliography/*.csv
+
+*.sh
+!.github/actions/**/*.sh
