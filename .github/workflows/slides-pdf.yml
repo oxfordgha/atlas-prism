@@ -24,7 +24,7 @@ jobs:
         with:
           input: ${{ inputs.input }}
           size: ${{ inputs.size }}
-          output-dir: pdf
+          output-dir: presentations
 
       - name: List PDFs
         run: echo "${{ steps.slides.outputs.pdfs }}"
